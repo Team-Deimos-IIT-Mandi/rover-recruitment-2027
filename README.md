@@ -1,17 +1,15 @@
-# Rover recruitment 2027: the website
+# Ten days on Mars: join the software team of our Mars rover
 
-This is the finished website for the software team's recruitment. It's exactly what participants see:
-the pages, the films, and the zips with their starter files.
+**Website: https://team-deimos-iit-mandi.github.io/rover-recruitment-2027/**
 
-To look at it on your own computer:
+We're Team Deimos, the Mars rover team of IIT Mandi, and we're looking for new people in the software
+team. For ten days a rover on Mars is yours. You can do everything from home, and you may use any AI
+you like. The story, the challenges, the rules and all starter files are on the website.
 
-    git clone git@github.com:Team-Deimos-IIT-Mandi/rover-recruitment-2027.git
+Would you rather have it on your own computer?
+
+    git clone https://github.com/Team-Deimos-IIT-Mandi/rover-recruitment-2027.git
     cd rover-recruitment-2027
     python3 -m http.server 8000
 
 Then open http://localhost:8000 in your browser.
-
-**Please don't add any hidden tests, answers or scoring programs here.** They're kept somewhere else on
-purpose, so this folder can be shown to participants as it is.
-
-The pages are made by a program, so changes made by hand here get lost with the next update.
