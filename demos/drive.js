@@ -48,7 +48,7 @@
     addEventListener("blur", () => { if (held) { release(held); held = null; } });
   }
 
-  /* ---------------------------------------------------------------- sound, if somebody has turned it on: film.js knows */
+  /* ---------------------------------------------------------------- sound, as long as it is on: film.js knows */
   let motor = null;
   function beep(high = 0) {
     const s = window.marsSound?.(); if (!s) return;

@@ -1,9 +1,10 @@
 /* The website as a film. Every .shot is a scene: its picture fades in from black, its clip plays once, the rover and
-   Earth say their lines, and the text rolls over the darkened picture. The sound stays off until somebody turns it on.
+   Earth say their lines, and the text rolls over the darkened picture. The sound comes on with the first click, tap or key,
+   on every page, and stays on: only the button in the menu turns it off. Pages without scenes just get the music.
    Without this file, or if somebody prefers less motion, all pictures and texts are simply there. */
 "use strict";
 (() => {
-  const shots = [...document.querySelectorAll(".shot")]; if (!shots.length) return;
+  const shots = [...document.querySelectorAll(".shot")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tall = matchMedia("(max-aspect-ratio: 4/5)");
   const clamp = (v) => Math.min(1, Math.max(0, v)), sleep = (ms) => new Promise((done) => setTimeout(done, ms));
   const SECONDS = { mars: 6.25, antenna: 4.07, show: 2.21, delay: 3.84, drive: 1.78, dust: 5.2, catch: 1.2, valley: 4.04, why: 1.3, ball: 3.75, home: 2.25, cant: .92, win1: 1.34, win2: 1.36, win3: 1.15, win4: 1.3, win5: 2.21, still: 1.13, name: 1.79 };
@@ -49,11 +50,16 @@
   }
 
   /* ---------------------------------------------------------------- sound */
-  const sound = { on: false, box: null, bed: null, beds: {}, voices: {}, out: null, now: null };
+  // wanted: nobody has turned it off. on: the browser really plays it.
+  const sound = { wanted: true, on: false, box: null, bed: null, beds: {}, since: {}, voices: {}, out: null, now: null };
+  const LOOP = { day: 32, winter: 24 }, first = shots[0]?.dataset.bed || "day";
+  const keep = (key, value) => { try { sessionStorage.setItem(key, value); } catch { /* private window */ } };
+  const kept = (key) => { try { return sessionStorage.getItem(key); } catch { return null; } };
+  let place = {}; try { place = JSON.parse(kept("music")) || {}; } catch { /* then from the start */ }
   const button = document.createElement("button"); button.type = "button"; button.className = "sound";
   const label = () => { button.textContent = sound.on ? "Turn sound off" : "Turn sound on"; button.setAttribute("aria-pressed", sound.on); };
   async function get(name) {
-    if (!sound.voices[name]) sound.voices[name] = fetch(`sound/${name}.mp3`).then((a) => a.arrayBuffer()).then((b) => new Promise((ok, no) => sound.box.decodeAudioData(b, ok, no))).then((b) => (sound.voices[name].ready = b)).catch(() => null);
+    if (!sound.voices[name]) sound.voices[name] = fetch(`sound/${name}.mp3`).then((a) => a.arrayBuffer()).then((b) => new Promise((ok, no) => sound.box.decodeAudioData(b, ok, no))).then((b) => (sound.voices[name].ready = b)).catch(() => { delete sound.voices[name]; return null; });   // next time again
     return sound.voices[name];
   }
   function hush() { try { sound.now?.stop(); } catch { /* it was over already */ } sound.now = null; }
@@ -66,29 +72,42 @@
   }
   async function bed(name) {                                 // the music: each loop has half a second more on both sides
     if (!sound.on || sound.bed === name) return; sound.bed = name;
-    const buffer = await get(name); if (!buffer || !sound.on || sound.bed !== name) return;
+    const buffer = await get(name); if (!buffer && sound.bed === name) sound.bed = null; if (!buffer || !sound.on || sound.bed !== name) return;
     if (!sound.beds[name]) {
       const s = sound.box.createBufferSource(), g = sound.box.createGain(); g.gain.value = 0;
-      s.buffer = buffer; s.loop = true; s.loopStart = .25; s.loopEnd = .25 + (name === "day" ? 32 : 24); s.connect(g).connect(sound.out); s.start(0, .25); sound.beds[name] = g;
+      const at = place[name] || 0;                           // the last page was here
+      s.buffer = buffer; s.loop = true; s.loopStart = .25; s.loopEnd = .25 + LOOP[name]; s.connect(g).connect(sound.out); s.start(0, .25 + at); sound.beds[name] = g; sound.since[name] = sound.box.currentTime - at;
     }
-    for (const [n, g] of Object.entries(sound.beds)) g.gain.setTargetAtTime(n === name ? .55 : 0, sound.box.currentTime, 1.1);
+    for (const [n, g] of Object.entries(sound.beds)) g.gain.setTargetAtTime(n === name ? .55 : 0, sound.box.currentTime, name in place ? .25 : 1.1);
+    place = {};
   }
   window.marsSound = () => (sound.on && sound.box ? sound : null);   // for the motors in drive.js
-  async function turn(on) {
-    sound.on = on; label(); try { sessionStorage.setItem("sound", on ? "on" : "off"); } catch { /* private window */ }
-    if (!on) { hush(); sound.bed = null; sound.box?.suspend(); return; }
-    if (!sound.box) { sound.box = new (window.AudioContext || window.webkitAudioContext)(); sound.out = sound.box.createGain(); sound.out.connect(sound.box.destination); }
-    sound.box.resume(); const s = scenes.find((x) => x.on);
-    bed(s ? s.bed : scenes[0].shot.dataset.bed || "day");
+  function begin() {                                         // the browser plays: music, and whoever is on the screen may speak
+    if (sound.on || !sound.wanted || sound.box.state !== "running") return;
+    sound.on = true; label(); const s = scenes.find((x) => x.on);
+    bed(s ? s.bed : first);
     for (const x of scenes) x.said = false;                  // now everybody may say it aloud
-    if (s) { await Promise.all(s.lines.map((p) => get(p.dataset.voice))); if (s.on && sound.on) talk(s); }
+    if (s) Promise.all(s.lines.map((p) => get(p.dataset.voice))).then(() => { if (s.on && sound.on) talk(s); });
   }
+  function wake() {                                          // on the first page browsers wait for a click, so we ask until it plays
+    if (!sound.wanted || document.hidden || (sound.on && sound.box.state === "running")) return;
+    if (!sound.box) {
+      sound.box = new (window.AudioContext || window.webkitAudioContext)(); sound.out = sound.box.createGain(); sound.out.connect(sound.box.destination);
+      sound.box.addEventListener("statechange", () => (sound.box.state === "running" ? begin() : wake()));   // a phone call is over, for example
+    }
+    sound.box.resume().then(begin, () => {});
+  }
+  function off() { sound.on = false; label(); hush(); for (const g of Object.values(sound.beds)) g.gain.value = 0; sound.bed = null; sound.box.suspend(); }
   if (window.AudioContext || window.webkitAudioContext) {
-    button.addEventListener("click", () => turn(!sound.on)); label(); document.querySelector(".top")?.append(button);
-    let before = null; try { before = sessionStorage.getItem("sound"); } catch { /* private window */ }
-    // Browsers want a click or a key on every new page before they play anything.
-    if (before === "on") { const go = (e) => { removeEventListener("pointerdown", go); removeEventListener("keydown", go); if (e.target !== button && !sound.on) turn(true); }; addEventListener("pointerdown", go); addEventListener("keydown", go); }
-    document.addEventListener("visibilitychange", () => { if (sound.on) document.hidden ? sound.box.suspend() : sound.box.resume(); });
+    button.addEventListener("click", () => { sound.wanted = !(sound.on && sound.box.state === "running"); keep("sound", sound.wanted ? "on" : "off"); if (sound.wanted) wake(); else off(); });
+    label(); document.querySelector(".top")?.append(button); sound.wanted = kept("sound") !== "off";
+    // A finger counts only when it lifts, a mouse when it presses. We never stop listening, in case something interrupts us.
+    for (const kind of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(kind, (e) => { if (!button.contains(e.target)) wake(); }, { capture: true, passive: true });
+    addEventListener("blur", () => setTimeout(wake));        // a click into one of the games
+    addEventListener("pageshow", wake);
+    addEventListener("pagehide", () => { if (sound.on) keep("music", JSON.stringify(Object.fromEntries(Object.entries(sound.since).map(([n, t]) => [n, (sound.box.currentTime - t) % LOOP[n]])))); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); else if (sound.on) sound.box.suspend(); });
+    if (sound.wanted) { wake(); if (!navigator.connection?.saveData) addEventListener("load", () => setTimeout(() => sound.box && get(first), 1200)); }   // so that it starts at once
   }
 
   /* ---------------------------------------------------------------- the wheel tracks at the edge: how far you have come */

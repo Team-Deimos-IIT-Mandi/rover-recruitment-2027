@@ -2,6 +2,10 @@
 
 **Website: https://team-deimos-iit-mandi.github.io/rover-recruitment-2027/**
 
+[![Watch our trailer: Ten Days on Mars](https://i.ytimg.com/vi/rpMsYnmneF8/maxresdefault.jpg)](https://youtu.be/rpMsYnmneF8)
+
+**[▶ Watch the trailer on YouTube](https://youtu.be/rpMsYnmneF8)**
+
 We're Team Deimos, the Mars rover team of IIT Mandi, and we're looking for new people in the software
 team. For ten days a rover on Mars is yours. You can do everything from home, and you may use any AI
 you like. The story, the challenges, the rules and all starter files are on the website.
