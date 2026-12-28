@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cave (Lost in the dark), Team Deimos</title>
+<meta name="description" content="Chapter 9, one of four optional advanced chapters by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-bed="winter" style="--x: 0%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/dark-cave-tall.webp"><img src="film/dark-cave.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The cave</h1><p class="which">Challenge 9: Lost in the dark</p>
+<p class="say rover" data-voice="win5"><b>Rover</b> <span>And in the cave, I don&rsquo;t know where I am.</span></p></div></div></div>
+<nav class="route page loose" aria-label="Chapters"><ol><li><a href="frozen-nodes.html"><b>6</b> <span>The first frost</span></a></li><li><a href="night-eyes.html"><b>7</b> <span>The polar night</span></a></li><li><a href="frozen-wheel.html"><b>8</b> <span>The frozen wheel</span></a></li><li><a href="dark-cave.html" aria-current=page><b>9</b> <span>The cave</span></a></li></ol></nav>
+<div class="page story"><p>It&rsquo;s too cold outside now. Your rover has found a cave and wants to spend the rest of the winter in there. But there&rsquo;s
+no GPS under the rock and no light, and the floor is covered with ice. The frost has crept over the window
+of its laser too. <strong>Of 180 beams, only 12 still get through.</strong></p>
+<p>It has driven around in there for five minutes. Where has it been?</p></div>
+<div class="demo"><div class="page"><h2>Drag the time and watch the map grow. Then switch from the wheels to the true way.</h2>
+<canvas id="cave" class="cave" role="img" aria-label="A map made of laser points, and the way of the rover"></canvas>
+<input type="range" id="time" min="1" value="1" aria-label="Second of the drive">
+<div class="buttons"><button class="button light" id="wheels" aria-pressed="true">What the wheels say</button><button class="button light" id="truth" aria-pressed="false">Where it really was</button></div>
+<p class="answer" id="answer" role="status"></p>
+<script src="demos/cave-data.js"></script>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), canvas = get("cave"), n = CAVE.wheels.length, ways = { truth: CAVE.truth, wheels: [] }; let which = "wheels", now = 1, playing = true, old = 0;
+  let x = 0, y = 0, h = 0; CAVE.wheels.forEach(([go, turn], i) => { if (i) { x += go * Math.cos(h + turn / 2); y += go * Math.sin(h + turn / 2); h += turn; } ways.wheels.push([x, y, h]); });
+  const beams = CAVE.laser[0].length, clouds = {}; for (const k in ways) clouds[k] = ways[k].map(([a, b, c], i) => CAVE.laser[i].map((r, j) => r ? [a + r * Math.cos(c + j * 2 * Math.PI / beams), b + r * Math.sin(c + j * 2 * Math.PI / beams)] : null).filter(Boolean));
+  const edge = {}; for (const k in ways) edge[k] = [0, 1].flatMap((i) => { const v = ways[k].map((p) => p[i]); return [Math.min(...v) - 2.5, Math.max(...v) + 2.5]; }); get("time").max = n - 1;
+  function draw() {
+    const by = window.devicePixelRatio || 1, w = canvas.clientWidth, tall = canvas.clientHeight, g = canvas.getContext("2d"); if (canvas.width !== Math.round(w * by)) { canvas.width = Math.round(w * by); canvas.height = Math.round(tall * by); }
+    const [x0, x1, y0, y1] = edge[which], k = Math.min(canvas.width / (x1 - x0), canvas.height / (y1 - y0)); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(k, 0, 0, -k, canvas.width / 2 - k * (x0 + x1) / 2, canvas.height / 2 + k * (y0 + y1) / 2);
+    const i = Math.floor(now), size = 1.8 * by / k; g.fillStyle = "#fff"; for (let j = 0; j <= i; j += 1) clouds[which][j].forEach(([a, b]) => g.fillRect(a, b, size, size));
+    g.beginPath(); for (let j = 0; j <= i; j += 1) g.lineTo(ways[which][j][0], ways[which][j][1]); g.lineWidth = 2 * by / k; g.strokeStyle = "#ff8a5c"; g.stroke(); const [a, b] = ways[which][i]; g.beginPath(); g.arc(a, b, 5 * by / k, 0, 7); g.fillStyle = "#ff8a5c"; g.fill();
+    const off = Math.hypot(ways.wheels[i][0] - ways.truth[i][0], ways.wheels[i][1] - ways.truth[i][1]); get("time").value = i;
+    get("answer").textContent = which === "wheels" ? `Second ${Math.round(i / 2)}: the wheels are wrong by ${off.toFixed(1)} metres. ${i > n * .6 ? "Nobody would find the way out with this map." : "Every white dot is one laser beam."}` : `Second ${Math.round(i / 2)}: this is where the rover really was, and there’s the cave. Your program has to find this way.`;
+  }
+  get("time").oninput = () => { playing = false; now = Number(get("time").value); draw(); };
+  for (const k in ways) get(k).onclick = () => { which = k; for (const o in ways) get(o).setAttribute("aria-pressed", String(o === k)); draw(); };
+  new ResizeObserver(draw).observe(canvas);
+  function tick(clock) { const gap = Math.min(100, clock - old) / 1000; old = clock; if (playing && now < n - 1) { now = Math.min(n - 1, now + gap * 60); draw(); } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#what-you-get">What you get</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<p>You get the whole drive: what the laser saw, and what the wheels thought. Work out where the rover was, for every
+single moment. If you do it right, you get a map of the cave for free.</p>
+<h2 id="start">Start</h2>
+<pre><code>pip install numpy pillow
+python cave.py score where.py
+</code></pre>
+<p>Now open <code>map_practice_1.png</code>. The way that you calculated is red, the true one is green, and every laser point is
+black. That&rsquo;s not a cave yet, is it? Our starter only believes the wheels, and it&rsquo;s off by about 7 metres. Get
+<code>test.npz</code> from our Kaggle competition and run</p>
+<pre><code>python cave.py submit where.py test.npz
+</code></pre>
+<p>Then upload <code>submission.csv</code>, and you&rsquo;re on the leaderboard.</p>
+<h2 id="what-you-get">What you get</h2>
+<p><code>find_way(time, wheels, laser)</code> in <code>where.py</code> gets three tables with one line for every half second:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What&rsquo;s in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code></td>
+<td>seconds since the start</td>
+</tr>
+<tr>
+<td><code>wheels</code></td>
+<td>how far the wheels say you&rsquo;ve driven since the line before (metres), and how far you&rsquo;ve turned (radians, + is left)</td>
+</tr>
+<tr>
+<td><code>laser</code></td>
+<td>12 distances in metres. Beam 0 looks ahead, and then it goes around to the left in steps of 30 degrees. 0 means that nothing came back</td>
+</tr>
+</tbody>
+</table></div>
+<p>It returns x, y and heading for every line. The rover starts at 0, 0 and looks along x.</p>
+<p>And here&rsquo;s what makes it hard:</p>
+<ul>
+<li><strong>The wheels slip.</strong> Sometimes they claim a third more than you&rsquo;ve really driven, and one side is a little smaller.</li>
+<li><strong>The ice is worse.</strong> Now and then the rover slides along for three seconds while its wheels stand still.</li>
+<li>With 12 beams, two scans next to each other have almost nothing in common. Most of what you&rsquo;ll read about
+  this problem was made for hundreds of beams, and an AI will happily write it for you. Try it, and look at the map.</li>
+<li>But the rover passes through some places <strong>twice</strong>.</li>
+</ul>
+<p>You get the whole drive at once, so you may look into the future.</p>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>Look at the map after every change. You&rsquo;ll see at once what a number doesn&rsquo;t tell you.</li>
+<li>What do you know after 10 seconds that you didn&rsquo;t know after one?</li>
+<li>When have you been here before? If you get that wrong once, the whole map breaks. How sure do you want to be?</li>
+<li><code>practice.npz</code> has two caves. That&rsquo;s not many. <code>truth</code> shows you what a good drive looks like, so you can build more
+  caves on your own.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your best submission on Kaggle, and your <code>where.py</code> with everything it needs. We&rsquo;ll run it again on one of the caves.
+Any library is fine here.</p>
+<h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
+<p>We have six caves for you on Kaggle. Your score there is the average error of x and y in metres. An error of 4 metres is
+worth 0 points, and 40 centimetres are worth 10. In between it counts how often you halve it. We&rsquo;ve solved every one of
+these caves ourselves, so we know that it&rsquo;s possible.</p></article><aside><a class="button" href="files/dark-cave.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/t/5a221552cef4424caa19941df01dd218">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. Only your best winter chapter counts. <a href="winter.html#what-we-give-points-for">See all points</a></dd></dl></aside></div>
+<div class="next"><p>You&rsquo;ve found the way out. And look, outside the sun is rising again.</p><a class="button" href="rules.html#what-you-hand-in">Hand in your work</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

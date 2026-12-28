@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The polar night (New eyes), Team Deimos</title>
+<meta name="description" content="Chapter 7, one of four optional advanced chapters by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-clip="night-eyes" data-bed="winter" style="--x: 0%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/night-eyes-tall.webp"><img src="film/night-eyes.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The polar night</h1><p class="which">Challenge 7: New eyes</p>
+<p class="say rover" data-voice="win3"><b>Rover</b> <span>The sun is gone.</span></p></div></div></div>
+<nav class="route page loose" aria-label="Chapters"><ol><li><a href="frozen-nodes.html"><b>6</b> <span>The first frost</span></a></li><li><a href="night-eyes.html" aria-current=page><b>7</b> <span>The polar night</span></a></li><li><a href="frozen-wheel.html"><b>8</b> <span>The frozen wheel</span></a></li><li><a href="dark-cave.html"><b>9</b> <span>The cave</span></a></li></ol></nav>
+<div class="page story"><p>The sun set a week ago, and it won&rsquo;t come back for months. Your rover has only one small lamp left. All summer long
+its neural network has told it what&rsquo;s lying ahead, but it learned that from pictures taken by day. Now there&rsquo;s a
+small circle of light, a lot of darkness, and ice on the lens.</p>
+<p><strong>Your network has never seen a night.</strong> Can you teach it?</p></div>
+<div class="demo"><div class="page"><h2>This is what your rover sees at night. What&rsquo;s in front of it?</h2>
+<div class="pair near">
+  <div class="nightview" id="view" role="img" aria-label="A dark picture with 48 by 48 pixels"></div>
+  <div><div class="things" id="things"></div><p class="answer" id="answer" role="status">There&rsquo;s exactly one of these six things in every picture.</p><p class="buttons"><button class="button" id="other">Next picture</button></p></div>
+</div>
+<script src="demos/night-data.js"></script>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), names = ["nothing", "rock", "crater", "crate", "flag", "solar panel"]; let now = 0, right = 0, seen = 0, done = false;
+  get("things").innerHTML = names.map((n, i) => `<button class="button light" data-i="${i}">${n}</button>`).join("");
+  function show() { done = false; get("view").style.backgroundPosition = `${now / (NIGHTS.length - 1) * 100}% 0`; get("things").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false")); }
+  get("things").querySelectorAll("button").forEach((b) => { b.onclick = () => {
+    if (done) return; done = true; seen += 1; const ok = Number(b.dataset.i) === NIGHTS[now]; right += ok; b.setAttribute("aria-pressed", "true");
+    get("answer").textContent = `${ok ? "Right!" : `Not quite, it’s ${["nothing at all", "a rock", "a crater", "a crate", "a flag", "a solar panel"][NIGHTS[now]]}.`} That’s ${right} of ${seen} for you. A network that has only learned from day pictures gets about 1 in 4, and our starter 6 in 10.`;
+  }; });
+  get("other").onclick = () => { now = (now + 1) % NIGHTS.length; show(); }; show();
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#part-1-see-at-night-kaggle">Part 1</a><a href="#part-2-the-frost-duel-eyesonnx-against-frostpng">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<p>Every picture has 48 x 48 pixels, and there&rsquo;s exactly one of six things in it: <code>nothing</code>, <code>rock</code>, <code>crater</code>, <code>crate</code>,
+<code>flag</code> or <code>panel</code> (that&rsquo;s a solar panel). First you build a network that also gets it right at night. Then you switch
+sides and paint a little patch of frost that blinds the networks of the others.</p>
+<h2 id="start">Start</h2>
+<pre><code>pip install torch onnx onnxruntime pillow
+python night.py show
+python night.py learn
+</code></pre>
+<p>That takes one or two minutes, even without a graphics card. If you want a faster computer, Kaggle and Google Colab lend
+you a graphics card for free. Now get the big files <code>train.npz</code> and <code>test.npz</code> from our Kaggle competition and run</p>
+<pre><code>python night.py learn --train train.npz --test test.npz
+</code></pre>
+<p>Then upload <code>submission.csv</code>. You&rsquo;ll have around 60 % right, and you&rsquo;re in!</p>
+<h2 id="part-1-see-at-night-kaggle">Part 1: see at night (Kaggle)</h2>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">In <code>train.npz</code></th><th role="columnheader">How many</th><th role="columnheader">What you should know</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>day</code>, <code>day_label</code></td><td role="cell" data-label="How many">4000</td><td role="cell" data-label="What you should know">easy to see, but about one in eight labels is wrong. Whoever typed them in was tired</td></tr>
+<tr role="row"><td role="cell"><code>night</code>, <code>night_label</code></td><td role="cell" data-label="How many">60</td><td role="cell" data-label="What you should know">ten of each thing. We checked every single one</td></tr>
+<tr role="row"><td role="cell"><code>night_unlabelled</code></td><td role="cell" data-label="How many">3000</td><td role="cell" data-label="What you should know">nobody has had the time to look at them</td></tr>
+</tbody></table></div>
+<p><code>test.npz</code> has 2000 more nights. For each one, tell us what&rsquo;s in it. Your score is the share that you get right.</p>
+<p><code>eyes.py</code> is the part that you change. In there you&rsquo;ll find the network and <code>learn</code>, which trains it. Our starter
+doesn&rsquo;t use the 3000 unlabelled pictures at all, and it has no idea what makes the night different from the day.</p>
+<p>On Kaggle you can use networks of any size, but please don&rsquo;t label the test pictures by hand.</p>
+<h2 id="part-2-the-frost-duel-eyesonnx-against-frostpng">Part 2: the frost duel (<code>eyes.onnx</code> against <code>frost.png</code>)</h2>
+<p>Now your network has to fit into the rover&rsquo;s small computer, so <code>eyes.onnx</code> may have at most 200 kB. And there&rsquo;s a
+patch of frost on the lens, painted by somebody else: 10 x 10 pixels, always near the edge, never in the middle.</p>
+<p>You paint one too. Its colours are up to you, and it goes onto the lenses of all the others.</p>
+<pre><code>python night.py duel eyes.onnx frost.png
+</code></pre>
+<p>The <code>frost.png</code> that we give you is just colourful noise. You&rsquo;ll be surprised how much a well-made one can do to a
+network that you&rsquo;ve never even seen.</p>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>Before you train anything, look at the pictures. What exactly is different at night? And what stays the same?</li>
+<li>You only have 60 nights to test with. How sure can you be about a number that you measured on 24 pictures?</li>
+<li>The leaderboard only shows part of the test. The other part decides at the end.</li>
+<li>Build eyes and frost together. Your own frost shows you where your eyes are weak.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your best submission on Kaggle, and <code>eyes.py</code>, <code>eyes.onnx</code> and <code>frost.png</code>, together with everything else that you
+need to train the network again. The network takes pictures as (1, 3, 48, 48), with numbers from 0 to 1, and gives six
+numbers in the order above. If you use <code>night.py</code>, that&rsquo;s all done for you.</p>
+<h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
+<p>Your final Kaggle score gives you up to 6 points: 55 % is worth 0, and 90 % is worth 6. The duel gives you up to 4
+more. There your eyes look through the frost of others at pictures that nobody has seen, and your frost sits on
+their lenses.</p></article><aside><a class="button" href="files/night-eyes.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/t/63d6197ba0e44d0f8c1c3e82a20f8459">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and duels with the others</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. Only your best winter chapter counts. <a href="winter.html#what-we-give-points-for">See all points</a></dd></dl></aside></div>
+<div class="next"><p>Your rover can see in the dark. Then comes the coldest night of all.</p><a class="button" href="frozen-wheel.html">Next chapter: The frozen wheel</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

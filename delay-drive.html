@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first drive (Drive with a delay), Team Deimos</title>
+<meta name="description" content="Chapter 2 of Ten days on Mars, five online challenges by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-clip="delay-drive" style="--x: 100%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/delay-drive-tall.webp"><img src="film/delay-drive.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The first drive</h1><p class="which">Challenge 2: Drive with a delay</p>
+<p class="say rover" data-voice="delay"><b>Rover</b> <span>The way is clear. But everything you see happened five seconds ago.</span></p>
+<p class="say earth" data-voice="drive"><b>Earth</b> <span>Then drive anyway.</span></p></div></div></div>
+<nav class="route page" aria-label="Chapters"><ol><li class=been><a href="one-kilobyte-photo.html"><b>1</b> <span>The landing</span></a></li><li><a href="delay-drive.html" aria-current=page><b>2</b> <span>The first drive</span></a></li><li><a href="lying-sensor.html"><b>3</b> <span>Dust everywhere</span></a></li><li><a href="crash-detective.html"><b>4</b> <span>The valley of lost rovers</span></a></li><li><a href="mars-football.html"><b>5</b> <span>The last evening</span></a></li></ol></nav>
+<div class="page story"><p>Thanks to your pictures we know which way is clear, so let&rsquo;s go! There&rsquo;s a flat, sunny spot 40 metres ahead where
+your rover can charge its batteries.</p>
+<p>There&rsquo;s just one problem. Mars is far away, so <strong>every picture you see is five seconds old</strong>, even though your
+commands get there at once. (On the real Mars you&rsquo;d wait for minutes. We wanted to be nice.) If you drive as you
+would in a video game, you&rsquo;ll hit a rock that you won&rsquo;t even see until five seconds later.</p></div>
+<div class="demo"><div class="page"><h2>This is the challenge itself. We made the cockpit bad on purpose, so go ahead and try it!</h2>
+<iframe src="play/delay-drive/index.html" title="Drive with a delay" class="game" id="game"></iframe>
+<div class="keys pad" id="pad"><button class="button light" data-key="ArrowLeft">Left</button><button class="button" data-key="ArrowUp">Forward</button><button class="button light" data-key="ArrowRight">Right</button><i></i><button class="button light" data-key="ArrowDown">Back</button></div>
+<p>On a computer you drive with your arrow keys. On a phone, press Start and then hold the buttons below the picture. <a href="play/delay-drive/index.html">Open it in the whole window</a></p>
+<script>
+"use strict";
+(() => {
+  // On a phone our buttons press the arrow keys of the cockpit, and its texts make room for them.
+  const game = document.getElementById("game");
+  const press = (kind, key) => game.contentWindow.dispatchEvent(new KeyboardEvent(kind, { key, cancelable: true }));
+  for (const b of document.querySelectorAll("#pad button")) {
+    b.addEventListener("pointerdown", (e) => { b.setPointerCapture(e.pointerId); press("keydown", b.dataset.key); });
+    for (const kind of ["pointerup", "pointercancel"]) b.addEventListener(kind, () => press("keyup", b.dataset.key));
+    b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+  function fit() {
+    const page = game.contentDocument; if (!page?.head || page.getElementById("fit")) return;
+    const style = page.createElement("style"); style.id = "fit";
+    style.textContent = "@media (max-width: 540px) { main { padding: 10px; } input#code { width: 6.4em; } #result { font-size: 15px; margin: 10px 0; min-height: 3em; } #cockpit p { font-size: 14px; margin: 8px 0; } } @media (hover: none) { .info + p { display: none; } }";
+    page.head.append(style);
+  }
+  game.addEventListener("load", fit); if (game.contentDocument?.readyState === "complete") fit();
+})();
+</script>
+</div></div>
+<div class="page">
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#some-ideas-to-get-you-going">Some ideas to get you going</a><a href="#a-few-tips">A few tips</a><a href="#how-we-test-it-with-you">How we test it with you</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="your-task">Your task</h2>
+<p>Build a cockpit that lets people drive fast anyway. The rover itself stays as it is.</p>
+<h2 id="start">Start</h2>
+<p>Open <code>index.html</code> in Chrome, Edge or Firefox, press Start and drive with the arrow keys. Please suffer through one
+round before you build anything. It really helps to feel the problem first.</p>
+<p>The only file you change is <strong><code>cockpit.js</code></strong>. The comment at the top tells you how it works, and <code>world.js</code>
+explains everything the rover tells you. Whenever you&rsquo;ve changed something, reload the page to see it.</p>
+<p>Every course has a name, and the same name always gives you the same rocks. So type <code>practice</code>, <code>monday</code> or
+whatever you like into the field.</p>
+<h2 id="some-ideas-to-get-you-going">Some ideas to get you going</h2>
+<p>You don&rsquo;t have to use any of these. They&rsquo;re just questions that we&rsquo;d ask ourselves:</p>
+<ul>
+<li>Where is the rover <em>right now</em>? You have an old picture, and you know every command you&rsquo;ve sent since then.</li>
+<li>Where will it be if you keep pressing this key?</li>
+<li>Do people have to steer with keys at all? Maybe they could click a path.</li>
+<li>What does the rover remember about rocks that are out of sight?</li>
+</ul>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>The wheels slip, and the ground pulls the rover to one side. So whatever you calculate slowly drifts away from
+  the truth. The next picture tells you by how much.</li>
+<li><code>world.js</code> runs in your browser, so you could peek inside it for the hidden position of the rover. Please
+  don&rsquo;t, because we can&rsquo;t accept a cockpit that does that. Stick to what the comment at the top of <code>world.js</code>
+  lists.</li>
+<li>Let someone else use your cockpit while you watch and say nothing. It&rsquo;s the most useful test there is.</li>
+</ul>
+<h2 id="how-we-test-it-with-you">How we test it with you</h2>
+<p>We do this in a call, with two participants at a time.</p>
+<ol>
+<li>First you drive. We only tell you the name of the course at that moment.</li>
+<li><strong>Then the other participant drives with your cockpit</strong>, on another new course. You have one minute to explain
+   it to them. After that you swap, and you drive with theirs.</li>
+</ol>
+<p>For each drive we take the seconds you needed and add 60 for every rock you touched. After 7 minutes we stop.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80 or less</td>
+<td>10</td>
+</tr>
+<tr>
+<td>230</td>
+<td>5</td>
+</tr>
+<tr>
+<td>380 or more</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>What counts for you is the average of the two drives with your cockpit.</p>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your <code>cockpit.js</code> and any other files it needs. It has to work without internet, so please don&rsquo;t load libraries
+from other servers.</p></article><aside><a class="button" href="files/delay-drive.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>A live drive with us in a call</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake of the AI that you caught. <a href="index.html#points">See all points</a></dd></dl></aside></div>
+<div class="next"><p>Your rover gets further every day. But so does the dust.</p><a class="button" href="lying-sensor.html">Next chapter: Dust everywhere</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

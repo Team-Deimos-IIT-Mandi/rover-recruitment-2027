@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive with a delay</title>
+<style>
+  body { margin: 0; background: #000; color: #fff; font: 16px/1.5 "JetBrains Mono", Consolas, monospace; }
+  main { max-width: 1000px; margin: auto; padding: 12px; }
+  canvas { max-width: 100%; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, button { font: inherit; padding: 8px 12px; border-radius: 4px; border: 1px solid #666; background: #1a1a1a; color: #fff; }
+  button { cursor: pointer; }
+  #result { font-size: 20px; }
+</style>
+<main>
+  <form id="start">
+    <label>Course <input id="code" value="practice" maxlength="30" size="14"></label>
+    <button>Start</button> <span id="clock"></span>
+  </form>
+  <p id="result" role="status">Try to reach the finish line, 40 m ahead of you. Every rock you touch costs you 60 seconds.</p>
+  <div id="cockpit"></div>
+</main>
+<script src="options.js"></script>
+<script src="world.js"></script>
+<script src="cockpit.js"></script>
+<script>
+"use strict";
+let timer = null;
+document.getElementById("start").onsubmit = (event) => {
+  event.preventDefault();
+  clearInterval(timer);
+  const code = document.getElementById("code").value.trim().toLowerCase() || "practice";
+  const world = new MarsWorld(code, window.WORLD_OPTIONS), begin = performance.now();
+  let waiting = true;
+  const shown = { rover: world.rover, send: world.send, picture: world.picture, time: world.time, drawCamera: world.drawCamera, result: () => world.result() && true };
+  const cockpit = document.getElementById("cockpit"); cockpit.innerHTML = "";
+  document.getElementById("result").textContent = "Hang on, the first picture is on its way.";
+  document.activeElement.blur();
+  timer = setInterval(() => {
+    world.advance((performance.now() - begin) / 1000 - world.time());
+    document.getElementById("clock").textContent = world.time().toFixed(0) + " s";
+    if (waiting && world.picture()) { waiting = false; document.getElementById("result").textContent = "Off you go! Every rock you touch costs you 60 seconds."; }
+    const r = world.result();
+    if (r) {
+      clearInterval(timer);
+      document.getElementById("result").textContent = (r.there ? "You made it!" : "Time's up.") + " Course " + r.code + ": " +
+        r.seconds + " s + " + r.touched + " touched rocks x 60 s = " + r.points + " points (fewer is better)";
+    }
+  }, 30);
+  window.startCockpit(shown, cockpit);
+};
+</script>
+</html>

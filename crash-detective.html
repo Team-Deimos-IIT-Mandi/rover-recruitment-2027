@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The valley of lost rovers (Crash detective), Team Deimos</title>
+<meta name="description" content="Chapter 4 of Ten days on Mars, five online challenges by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-clip="crash-detective" style="--x: 20%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/crash-detective-tall.webp"><img src="film/crash-detective.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The valley of lost rovers</h1><p class="which">Challenge 4: Crash detective</p>
+<p class="say rover" data-voice="valley"><b>Rover</b> <span>There are others here. They came before me. None of them got any further.</span></p>
+<p class="say earth" data-voice="why"><b>Earth</b> <span>Find out why.</span></p></div></div></div>
+<nav class="route page" aria-label="Chapters"><ol><li class=been><a href="one-kilobyte-photo.html"><b>1</b> <span>The landing</span></a></li><li class=been><a href="delay-drive.html"><b>2</b> <span>The first drive</span></a></li><li class=been><a href="lying-sensor.html"><b>3</b> <span>Dust everywhere</span></a></li><li><a href="crash-detective.html" aria-current=page><b>4</b> <span>The valley of lost rovers</span></a></li><li><a href="mars-football.html"><b>5</b> <span>The last evening</span></a></li></ol></nav>
+<div class="page story"><p>Your rover knows again which sensors it can trust, and it climbs over the next hill. Behind it lies a valley full
+of rovers. They came here before yours, and none of them got any further. The flags, crates and solar panels in
+your very first photos? They must have been theirs.</p>
+<p>Their memory cards still work. Before your rover drives on, we&rsquo;d like to know what stopped the others, so that
+the same thing doesn&rsquo;t happen to yours.</p></div>
+<div class="demo"><div class="page"><h2>This is one of the lost rovers. Drag the time and find the moment when it began to go wrong.</h2>
+<div class="log">
+  <canvas id="map" role="img" aria-label="The way of the rover, seen from above"></canvas>
+  <div><canvas id="curves" role="img" aria-label="Five curves from the log of the rover"></canvas></div>
+</div>
+<input type="range" id="time" min="0" value="0" aria-label="Second of the drive">
+<div class="buttons"><button class="button" id="here">It began here</button><span id="clock"></span></div>
+<p class="answer" id="answer" role="status">So when did it begin? Careful: two other things in this log look bad, but they did no harm.</p>
+<script src="demos/crash-data.js"></script>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), map = get("map"), curves = get("curves"), slider = get("time"), L = CRASH, n = L.time.length;
+  const names = [["amps", "strongest motor current, A"], ["hot", "hottest motor, °C"], ["volt", "battery, V"], ["radio", "radio, dBm"], ["shock", "shock, g"]];
+  slider.max = n - 1; slider.value = Math.round(n * 0.3); let solved = false;
+  const x0 = Math.min(...L.x), x1 = Math.max(...L.x), y0 = Math.min(...L.y), y1 = Math.max(...L.y);
+  function sharp(canvas) {                               // as many pixels as the screen shows
+    const by = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight, g = canvas.getContext("2d");
+    canvas.width = Math.round(w * by); canvas.height = Math.round(h * by); g.scale(by, by); g.font = "13px 'JetBrains Mono', monospace";
+    return [g, w, h];
+  }
+  function draw() {
+    const k = Number(slider.value), css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--ink"), line = css.getPropertyValue("--line"), mars = css.getPropertyValue("--mars"), soft = css.getPropertyValue("--soft");
+    let [g, W, H] = sharp(map); const s = Math.min((W - 60) / (x1 - x0), (H - 60) / (y1 - y0));
+    const X = (v) => W / 2 + (v - (x0 + x1) / 2) * s, Y = (v) => H / 2 - (v - (y0 + y1) / 2) * s;
+    g.lineWidth = 2.5; g.lineJoin = "round";
+    for (const [to, colour] of [[n, line], [k + 1, ink]]) { g.strokeStyle = colour; g.beginPath(); for (let i = 0; i < to; i++) g[i ? "lineTo" : "moveTo"](X(L.x[i]), Y(L.y[i])); g.stroke(); }
+    g.save(); g.translate(X(L.x[k]), Y(L.y[k])); g.rotate(-L.way[k] * Math.PI / 180); g.fillStyle = mars; g.beginPath(); g.moveTo(14, 0); g.lineTo(-9, 9); g.lineTo(-9, -9); g.closePath(); g.fill(); g.restore();
+    g.fillStyle = soft; g.fillText("start", X(L.x[0]) + 9, Y(L.y[0]) + 5);
+    [g, W, H] = sharp(curves); const row = H / names.length;
+    names.forEach(([key, label], r) => {
+      const v = L[key], low = Math.min(...v), high = Math.max(...v), top = r * row + 25, tall = row - 36;
+      g.strokeStyle = line; g.lineWidth = 1; g.strokeRect(0.5, r * row + 0.5, W - 1, row - 6);
+      g.fillStyle = soft; g.textAlign = "left"; g.fillText(label, 8, r * row + 17); g.textAlign = "right"; g.fillText(v[k], W - 8, r * row + 17);
+      g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); v.forEach((a, i) => g[i ? "lineTo" : "moveTo"](i / (n - 1) * W, top + tall - (a - low) / (high - low || 1) * tall)); g.stroke();
+    });
+    g.fillStyle = mars; g.fillRect(k / (n - 1) * W - 1, 0, 2, H);
+    get("clock").textContent = "second " + Math.round(L.time[k]);
+  }
+  const pick = (e) => { if (e.buttons || e.type === "pointerdown") { const b = curves.getBoundingClientRect(); slider.value = Math.round((e.clientX - b.left) / b.width * (n - 1)); draw(); } };
+  curves.addEventListener("pointerdown", pick); curves.addEventListener("pointermove", pick); slider.oninput = draw;
+  get("here").onclick = () => {
+    const off = Math.round(L.time[slider.value] - L.begin), near = L.leads.find((a) => L.time[slider.value] >= a.when - 4 && L.time[slider.value] < a.when + 24);
+    get("answer").textContent = Math.abs(off) <= 5 ? "Yes, that’s it! At second " + L.begin + " a stone jams a wheel. Its motor pulls far too much current and burns out about a minute later."
+      : near ? "That looks suspicious, but it’s innocent: " + near.what + "." : off > 0 ? "Something was already wrong before this. Try to find the first thing, even if it’s a quiet one." : "At this moment everything is still fine. Look a bit later.";
+  };
+  draw(); addEventListener("resize", draw); document.fonts?.ready.then(draw); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+})();
+</script>
+</div></div>
+<div class="page">
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#whats-in-the-table">What&rsquo;s in the table</a><a href="#part-1-solve-the-crashes-kaggle">Part 1</a><a href="#part-2-tell-the-story-of-your-rover">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<p>For each of these rovers you get the log of its last drive, which is a table with one line for every second. Find
+out <strong>what happened, when it began, and what only looks guilty.</strong> We&rsquo;ve already solved 80 crashes for you to
+learn from. The other 200 are waiting for you on Kaggle.</p>
+<p>One of the 200 is yours alone. We&rsquo;ll tell you its number, and you tell us its story in a short film.</p>
+<h2 id="start">Start</h2>
+<pre><code>python look.py example/log.csv
+</code></pre>
+<p>Open <code>curves.html</code> and take a look at our example. Try to solve it on your own first, and then read
+<code>example/solution/answer.json</code>. If you&rsquo;d like to practise on another one, there&rsquo;s a second crash in the folder
+<code>second_case</code>. (These two have five lines per second.)</p>
+<p>Now let&rsquo;s get you onto the leaderboard. Download the files from the Kaggle competition and run</p>
+<pre><code>python first_guess.py test_logs.csv
+</code></pre>
+<p>Then upload <code>submission.csv</code> to Kaggle. It&rsquo;s a terrible guess, but you&rsquo;re in! If you want to see one of the
+crashes from the big files as curves, run</p>
+<pre><code>python look.py test_logs.csv B007
+</code></pre>
+<h2 id="whats-in-the-table">What&rsquo;s in the table</h2>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Column</th><th role="columnheader">Meaning</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>time</code></td><td role="cell">seconds since the start</td></tr>
+<tr role="row"><td role="cell"><code>mode</code></td><td role="cell"><code>auto</code>: driving on its own, <code>free</code>: trying to get free, <code>sleep</code>: waiting for help</td></tr>
+<tr role="row"><td role="cell"><code>speed_command</code>, <code>turn_command</code></td><td role="cell">what the computer wanted: m/s, and degrees per second (+ is left)</td></tr>
+<tr role="row"><td role="cell"><code>wheel_speed</code></td><td role="cell">how fast the wheels turn, in m/s over the ground if nothing slips</td></tr>
+<tr role="row"><td role="cell"><code>gps_x</code>, <code>gps_y</code>, <code>satellites</code></td><td role="cell">position in metres, number of GPS satellites</td></tr>
+<tr role="row"><td role="cell"><code>compass</code></td><td role="cell">direction in degrees, 0 is the x-axis, + is left</td></tr>
+<tr role="row"><td role="cell"><code>roll</code>, <code>pitch</code></td><td role="cell">leaning to the side and forwards or backwards, in degrees</td></tr>
+<tr role="row"><td role="cell"><code>shock</code></td><td role="cell">strongest acceleration, in g. Standing still is 1</td></tr>
+<tr role="row"><td role="cell"><code>current_...</code>, <code>temperature_...</code></td><td role="cell">amperes and °C of each wheel motor</td></tr>
+<tr role="row"><td role="cell"><code>voltage</code></td><td role="cell">battery. 25 is full, below 17 everything switches off</td></tr>
+<tr role="row"><td role="cell"><code>computer_temperature</code></td><td role="cell">°C</td></tr>
+<tr role="row"><td role="cell"><code>radio</code></td><td role="cell">signal in dBm. -50 is strong, -90 is almost nothing</td></tr>
+</tbody></table></div>
+<h2 id="part-1-solve-the-crashes-kaggle">Part 1: solve the crashes (Kaggle)</h2>
+<p>We ask you two questions about each crash. Your score is the share of them that you get right.</p>
+<ul>
+<li><code>B007_cause</code>: what went wrong first? Please answer with exactly one of these words:</li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>The first thing that went wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wheel</code></td>
+<td>a wheel got stuck</td>
+</tr>
+<tr>
+<td><code>slope</code></td>
+<td>the ground was too steep</td>
+</tr>
+<tr>
+<td><code>gps</code></td>
+<td>the position was wrong</td>
+</tr>
+<tr>
+<td><code>battery</code></td>
+<td>the battery failed</td>
+</tr>
+<tr>
+<td><code>radio</code></td>
+<td>only the radio went silent, the rover is fine</td>
+</tr>
+<tr>
+<td><code>sand</code></td>
+<td>the rover dug itself in</td>
+</tr>
+<tr>
+<td><code>compass</code></td>
+<td>the direction was wrong</td>
+</tr>
+<tr>
+<td><code>computer</code></td>
+<td>the computer got too hot</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>B007_block</code>: in which 10 seconds did it <strong>begin</strong>? Block 0 is second 0 to 9, and block 23 is second 230 to
+  239. Careful, we don&rsquo;t mean the moment when the rover stopped! At least you don&rsquo;t have to worry about close
+  calls: no crash begins near the edge of a block.</li>
+</ul>
+<p>The 80 crashes that we&rsquo;ve already solved are in <code>train_logs.csv</code>, and their solutions are in <code>train_answers.csv</code>. Don&rsquo;t let
+them trick you: every log also has things that look bad but did no harm, like a bump, a weak radio or a short
+climb.</p>
+<h2 id="part-2-tell-the-story-of-your-rover">Part 2: tell the story of your rover</h2>
+<p>Make a video of at most one minute, or a web page that opens with a double click. Imagine you&rsquo;re showing it to
+someone who knows nothing about your crash. At the end they should understand what happened, and why the innocent
+things are innocent. Please make the film from the log and not from your imagination.</p>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>The loudest curve is often just a result. Ask yourself what was strange <em>first</em>.</li>
+<li>The cause is the easy half. An AI gets most causes right at the first try, but it has a hard time finding out
+  when they began.</li>
+<li>The leaderboard only shows part of the test. The other part decides at the end.</li>
+<li>Ask the AI for a second explanation, and then check both of them against the data.</li>
+<li>A rover believes its sensors. So if a sensor is wrong, the commands still look perfectly reasonable.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your best submission on Kaggle, your film, and the tools you wrote.</p>
+<h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
+<p>Your final Kaggle score gives you up to 7 points: 30 % is worth 0, and 90 % is worth 7. Your film gives you up to
+3 more. We show it to people who don&rsquo;t know the crash and ask them what happened.</p></article><aside><a class="button" href="files/crash-detective.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/t/81b6dd0510654904950b51f28296cb35">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and people who watch your film</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake of the AI that you caught. <a href="index.html#points">See all points</a></dd></dl></aside></div>
+<div class="next"><p>You know what stopped the others. Your rover drives on.</p><a class="button" href="mars-football.html">Next chapter: The last evening</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

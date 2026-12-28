@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first frost (The rover that won&rsquo;t give up), Team Deimos</title>
+<meta name="description" content="Chapter 6, one of four optional advanced chapters by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-clip="frozen-nodes" data-bed="winter" style="--x: 100%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/frozen-nodes-tall.webp"><img src="film/frozen-nodes.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The first frost</h1><p class="which">Challenge 6: The rover that won&rsquo;t give up</p>
+<p class="say rover" data-voice="win2"><b>Rover</b> <span>My programs freeze.</span></p></div></div></div>
+<nav class="route page loose" aria-label="Chapters"><ol><li><a href="frozen-nodes.html" aria-current=page><b>6</b> <span>The first frost</span></a></li><li><a href="night-eyes.html"><b>7</b> <span>The polar night</span></a></li><li><a href="frozen-wheel.html"><b>8</b> <span>The frozen wheel</span></a></li><li><a href="dark-cave.html"><b>9</b> <span>The cave</span></a></li></ol></nav>
+<div class="page story"><p>It&rsquo;s the first really cold morning, and something in your rover has frozen. It&rsquo;s thawing again already, but now
+something else doesn&rsquo;t work. Yesterday it was the laser, today it&rsquo;s one of your own programs. Nobody can drive to Mars
+and press the reset button.</p>
+<p>So your rover has to do what every good robot does: notice that something is wrong, say what it is, and
+<strong>keep driving anyway</strong>.</p></div>
+<div class="demo"><div class="page"><h2>Your rover is driving, and every now and then a sensor freezes. Pick it as soon as you notice!</h2>
+<div class="pair close">
+  <canvas id="map" class="square" role="img" aria-label="The rover drives between rocks, seen from above"></canvas>
+  <div class="sensors" id="sensors"></div>
+</div>
+<p class="answer" id="answer" role="status">Watch the four numbers. All four sensors are fine at the moment.</p>
+<script src="demos/morning.js"></script>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), map = get("map"), box = get("sensors"), film = MORNING.film, sick = MORNING.frosts;
+  const names = { scan: "laser", wheels: "wheel sensor", imu: "gyro", gps: "GPS" }, last = {}, news = {}; let time = 0, old = 0, step = -1, found = -1, right = 0, missed = 0;
+  box.innerHTML = Object.keys(names).map((n) => `<button data-name="${n}"><b>${names[n]}</b><span></span></button>`).join("");
+  const noise = (size) => (Math.random() - .5) * size, now = () => sick.findIndex((f) => time >= f[0] && time < f[1]);
+  function pose(t) { const i = Math.min(film.length - 2, Math.floor(t * 2)), part = t * 2 - i, a = film[i], b = film[i + 1], turn = Math.atan2(Math.sin(b[2] - a[2]), Math.cos(b[2] - a[2])); return [a[0] + part * (b[0] - a[0]), a[1] + part * (b[1] - a[1]), a[2] + part * turn, Math.hypot(b[0] - a[0], b[1] - a[1]) * 2, turn * 2, a[3]]; }
+  function nearest(x, y) { return Math.min(...MORNING.rocks.map(([a, b, r]) => Math.hypot(a - x, b - y) - r)); }
+  function read() {
+    const [x, y, , v, w] = pose(time), i = now(), frozen = i < 0 ? "" : sick[i][3], kind = i < 0 ? "" : sick[i][2];
+    const value = { scan: `rock at ${(nearest(x, y) + noise(.04)).toFixed(2)} m`, wheels: `${(v + noise(.03)).toFixed(2)} m/s`, imu: `${((w + noise(.03)) * 57.3).toFixed(1)} °/s`, gps: `${(x + noise(.2)).toFixed(2)}, ${(y + noise(.2)).toFixed(2)}` };
+    for (const n in names) { if (n !== frozen) { last[n] = value[n]; news[n] = time; } const quiet = n === frozen && kind === "silent" ? ` (${Math.round(time - news[n])} s ago)` : ""; box.querySelector(`[data-name=${n}] span`).textContent = last[n] + quiet; }
+  }
+  function draw() {
+    const by = window.devicePixelRatio || 1, size = map.clientWidth, g = map.getContext("2d"), [x, y, h, , , reached] = pose(time);
+    if (map.width !== Math.round(size * by)) map.width = map.height = Math.round(size * by);
+    const k = map.width / 24; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, map.width, map.width); g.setTransform(k, 0, 0, -k, 12 * k, 12 * k);
+    const disc = (a, b, r, c) => { g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = c; g.fill(); };
+    MORNING.rocks.forEach(([a, b, r]) => disc(a, b, r, "#3b2018")); const goal = MORNING.places[reached]; if (goal) disc(goal[0], goal[1], .5, "#fff");
+    g.beginPath(); for (let i = 0; i <= time * 2; i += 1) g.lineTo(film[i][0], film[i][1]); g.lineTo(x, y); g.lineWidth = .07; g.strokeStyle = "#000"; g.stroke();
+    g.translate(x, y); g.rotate(h); g.fillStyle = "#fff"; g.fillRect(-.45, -.32, .9, .64); g.fillStyle = "#000"; g.fillRect(.18, -.15, .18, .3);
+  }
+  box.querySelectorAll("button").forEach((b) => { b.onclick = () => {
+    const i = now(); box.querySelectorAll("button").forEach((o) => o.classList.remove("right", "wrong"));
+    if (i >= 0 && sick[i][3] === b.dataset.name && found !== i) { found = i; right += 1; b.classList.add("right"); get("answer").textContent = `Right, the ${names[b.dataset.name]} is frozen! You noticed after ${(time - sick[i][0]).toFixed(1)} seconds. Your program has three.`; }
+    else if (found !== i || i < 0) { b.classList.add("wrong"); get("answer").textContent = i < 0 ? "No, they’re all fine right now. Your program may not cry wolf either." : `No, the ${names[b.dataset.name]} is fine. But something else isn’t!`; }
+  }; });
+  let before = -1;
+  function tick(clock) {
+    const gap = Math.min(100, clock - old) / 1000; old = clock; time += gap * 1.5;
+    if (time > film.length / 2 - 1) { time = 0; found = -1; before = -1; }
+    const i = now(); if (before >= 0 && i !== before) { box.querySelectorAll("button").forEach((o) => o.classList.remove("right", "wrong")); if (found !== before) { missed += 1; get("answer").textContent = `Did you see it? The ${names[sick[before][3]]} was frozen for 12 seconds. It’s fine again now.`; } else get("answer").textContent = `It’s thawed again. ${right} noticed, ${missed} missed. Keep watching!`; } before = i;
+    if (Math.floor(time * 4) !== step) { step = Math.floor(time * 4); read(); } draw(); requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#part-1-the-doctors-exam-kaggle">Part 1</a><a href="#part-2-the-morning">Part 2</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<p>There are two parts, and what you learn in the first one makes your rover better in the second:</p>
+<ol>
+<li><strong>The doctor&rsquo;s exam.</strong> We&rsquo;ve recorded 40 frosty mornings. For every second you tell us which sensors were frozen.
+   There&rsquo;s a leaderboard on Kaggle, and you don&rsquo;t need ROS for it.</li>
+<li><strong>The morning.</strong> Now it&rsquo;s live. Your rover has to reach six goals between the rocks. While it&rsquo;s driving, the frost
+   strikes: a sensor goes silent, or it keeps repeating its last value, or one of your nodes is killed. In the end we
+   look at two things. How many goals did you reach? And did your rover say correctly which sensors were frozen?</li>
+</ol>
+<h2 id="part-1-the-doctors-exam-kaggle">Part 1: the doctor&rsquo;s exam (Kaggle)</h2>
+<pre><code>pip install numpy
+python3 mornings.py score my_doctor.py
+</code></pre>
+<p>Our starter only notices a silent laser, so it&rsquo;s right less than half of the time. Get <code>train.npz</code> and <code>test.npz</code> from our
+Kaggle competition and run</p>
+<pre><code>python3 mornings.py submit my_doctor.py test.npz
+</code></pre>
+<p>Then upload <code>submission.csv</code>, and you&rsquo;re on the leaderboard.</p>
+<p>Your <code>diagnose(morning)</code> gets everything that was sent on that morning, and returns 160 sets of names, one for every
+second. You get the whole morning at once, so you may look into the future.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One line for every message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scan</code></td>
+<td>120 distances in metres, and <code>inf</code> if there&rsquo;s nothing within 8 metres</td>
+</tr>
+<tr>
+<td><code>wheels</code></td>
+<td>speed (m/s) and turning (rad/s), as the wheels see them</td>
+</tr>
+<tr>
+<td><code>imu</code></td>
+<td>turning (rad/s)</td>
+</tr>
+<tr>
+<td><code>gps</code></td>
+<td>x and y in metres</td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>speed and turning that the rover was told to drive</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>scan_time</code>, <code>wheels_time</code> and so on tell you when each message was sent. In <code>train.npz</code> there&rsquo;s also <code>frozen</code>, the truth
+for every second.</p>
+<p>It&rsquo;s easy to get nearly everything right in <code>train.npz</code>. <strong>But in the test, the frost does things that aren&rsquo;t in there.</strong>
+You won&rsquo;t be told what. How can you find out that your doctor is wrong when nobody tells you the truth? Here&rsquo;s
+a hint: five tables tell you about the same drive.</p>
+<h2 id="part-2-the-morning">Part 2: the morning</h2>
+<p>You need ROS 2 Humble or newer. On Ubuntu, just open a terminal in this folder and run</p>
+<pre><code>python3 mars.py rover/launch.py --calm
+python3 mars.py rover/launch.py
+</code></pre>
+<p>You don&rsquo;t have Ubuntu? Then install Docker, and start this in the same folder. (On Windows, write <code>%cd%</code> instead
+of <code>$PWD</code>.)</p>
+<pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
+python3 mars.py rover/launch.py
+</code></pre>
+<p>Then open <code>replay.html</code> in your browser. On the calm morning our starter reaches all six goals. On frosty ones it
+usually gets no further than two to four.</p>
+<h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
+<p><code>mornings.py</code> and <code>my_doctor.py</code> belong to part 1. <code>mars.py</code> is Mars: the rover&rsquo;s body, the ground and the frost. It only
+talks to your nodes through topics. In <code>rover/</code> you&rsquo;ll find three small nodes that already work, and the <code>launch.py</code> that starts them:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>where.py</code></td>
+<td>works out where the rover is, from wheels, gyro and GPS</td>
+</tr>
+<tr>
+<td><code>drive.py</code></td>
+<td>drives to the goal and around the rocks</td>
+</tr>
+<tr>
+<td><code>doctor.py</code></td>
+<td>says what&rsquo;s frozen. So far it only notices a silent laser</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can change all of them, add new ones, or start over in C++. All we need is a <code>launch.py</code>.</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>/scan</code></td><td role="cell">LaserScan</td><td role="cell" data-label="What it is">120 beams all around, 5 times per second, best effort</td></tr>
+<tr role="row"><td role="cell"><code>/wheels</code></td><td role="cell">Odometry</td><td role="cell" data-label="What it is">only <code>twist</code>: speed and turning as the wheels see it. They&rsquo;re always a bit off</td></tr>
+<tr role="row"><td role="cell"><code>/imu</code></td><td role="cell">Imu</td><td role="cell" data-label="What it is">only <code>angular_velocity.z</code>, best effort</td></tr>
+<tr role="row"><td role="cell"><code>/gps</code></td><td role="cell">PointStamped</td><td role="cell" data-label="What it is">your position once per second, 15 cm accurate, without a direction</td></tr>
+<tr role="row"><td role="cell"><code>/goal</code></td><td role="cell">PointStamped</td><td role="cell" data-label="What it is">the next goal. It&rsquo;s only sent once, but it&rsquo;s kept for nodes that come later</td></tr>
+<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell">Clock</td><td role="cell" data-label="What it is">the time on Mars. It runs three times as fast as yours</td></tr>
+<tr role="row"><td role="cell"><code>/cmd_vel</code></td><td role="cell">Twist</td><td role="cell" data-label="What it is"><strong>from you</strong>: up to 0.8 m/s, and up to 1.2 rad/s. Without news for 0.6 seconds the rover stops</td></tr>
+<tr role="row"><td role="cell"><code>/frozen</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>from you</strong>: the frozen sensors, like <code>scan</code> or <code>scan,gps</code>, or an empty text if all is well</td></tr>
+</tbody></table></div>
+<p>Every morning begins at x = 0, y = 0, looking along x.</p>
+<h2 id="how-we-count">How we count</h2>
+<p>A morning brings up to 100 points: 60 for the six goals and 40 for the diagnosis. Every rock you hit costs you 3.</p>
+<p>For the diagnosis we look twice a second at what you say on <code>/frozen</code>, and it has to be exactly right. After every
+change you get 3 seconds to notice. Always saying &ldquo;all is well&rdquo; brings nothing, and neither does always crying wolf.
+A killed node isn&rsquo;t a frozen sensor, so you don&rsquo;t have to report it.</p>
+<p>Try <code>--hard</code> too: there, two things freeze at almost the same time.</p>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>What does your rover still know after <code>where.py</code> was killed and started again?</li>
+<li>A frozen sensor doesn&rsquo;t have to be silent. How do you notice one that keeps talking?</li>
+<li><code>ros2 topic hz</code>, <code>ros2 topic echo</code> and <code>ros2 node list</code> show you more than any AI can guess. Use the same
+  <code>ROS_DOMAIN_ID</code> for <code>mars.py</code> and for your second terminal.</li>
+<li>Your computer isn&rsquo;t always equally fast, so the same morning won&rsquo;t always give the same result. Never trust a single
+  run.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your best submission on Kaggle, your <code>my_doctor.py</code>, and the folder with your <code>launch.py</code> and everything it starts. If you use C++, add the workspace with its sources and tell
+us how to build it.</p>
+<h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
+<p>Your final Kaggle score gives you up to 4 points: 55 % is worth 0, and 90 % is worth 4.</p>
+<p>The live mornings give you up to 6 more. We drive every rover through the same eight mornings, all of them with
+<code>--hard</code>, and in some of them the frost does things that you&rsquo;ve never seen, not on Kaggle either. We start
+<code>ros2 launch launch.py</code> in the container <code>ros:humble</code>, without internet. An average of 20 is worth 0 points, and 75 is
+worth 6.</p></article><aside><a class="button" href="files/frozen-nodes.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/t/dc9c373ce7ad49b8b7f2ec21aba9d06d">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and eight frosty mornings on our computer</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. Only your best winter chapter counts. <a href="winter.html#what-we-give-points-for">See all points</a></dd></dl></aside></div>
+<div class="next"><p>Your rover copes with the frost. But now the sun doesn&rsquo;t rise any more.</p><a class="button" href="night-eyes.html">Next chapter: The polar night</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>
