@@ -13,15 +13,14 @@
 <body class="front">
 <header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
 <main>
-<div class="shot opening" style="--x: 55%">
+<div class="shot opening" data-clip="iroc-swarm" style="--x: 55%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/iroc-swarm-tall.webp"><img src="film/iroc-swarm.webp" alt="" width="1600" height="670"></picture></div>
 <div class="page over"><div class="name"><h1>The sky above the canyon</h1><p class="which">Challenge 11: Canyon swarm (ISRO IRoC-U)</p>
 <p class="say rover"><b>Rover</b> <span>The link is back—and something just dropped out of the clouds above the canyon.</span></p>
 <p class="say earth"><b>Earth</b> <span>Your eyes in the air. Neither of you has GPS—guide each other out, and don&rsquo;t let its battery die before it lands back on your deck.</span></p></div></div></div>
 <nav class="route page loose three" aria-label="Chapters"><ol><li><a href="kibo-inspection.html"><b>10</b> <span>The relay in orbit</span></a></li><li><a href="iroc-swarm.html" aria-current=page><b>11</b> <span>The sky above the canyon</span></a></li><li><a href="lunabotics-dig.html"><b>12</b> <span>Before the solar flare</span></a></li></ol></nav>
 <div class="page story"><p>The orbital relay wakes up—and Earth drops a small aerial scout from the resupply pod to pull your rover out of the canyon where the cave let out.</p>
-<p>Ahead lie steep boulder-strewn walls, four extraction beacons, and still no GPS at all. The scout can fly over rocks and spot safe flat landing pads and beacons from above, while your rover carries the solar battery that keeps it alive on the ground.</p>
-<p>Your ROS 2 nodes control <strong>both</strong> machines—but they may only talk through a short-range, 64-byte radio topic. Map all four beacons, touch down safely on a flat pad, and meet back up for an autonomous power transfer before the scout&rsquo;s battery dies.</p></div>
+<p>Ahead lie dense boulders, deceptive sunlit ridges, four extraction beacons, and still no GPS at all. Worse: canyon walls cut your radio down to <strong>10.5 metres</strong> (<code>8.5 m</code> in <code>--hard</code>), strong wind pushes the scout off course, and its battery drains fast. Your ground rover cannot sit at the start—it has to drive through the boulders to stay within radio range, verify at least <strong>two</strong> beacons on the ground, and meet the scout mid-canyon to recharge it.</p></div>
 <div class="demo"><div class="page"><h2>Sweep the canyon with your scout and pick a flat landing pad—steep slopes fool simple sensors.</h2>
 <div class="pair">
   <canvas id="canyon" class="cave" style="background:#5a2d1b" role="img" aria-label="Canyon map with scout, rover, slopes, landing pads, and beacons"></canvas>
@@ -87,35 +86,16 @@
 <pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
 python3 canyon.py rover/launch.py
 </code></pre>
-<p>Open <code>replay.html</code> in your browser afterwards. Our starter flies out in a straight line until its battery dies and drops onto the first rock underneath.</p>
+<p>Open <code>replay.html</code> in your browser afterwards. Try <code>--hard</code> too—stronger cross-winds, tighter <code>8.5 m</code> radio range, and faster battery drain.</p>
 <h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
-<p><code>canyon.py</code> simulates the canyon, wind, scout flight, rover driving, and the radio link. In <code>rover/</code> you&rsquo;ll find two separate nodes and <code>launch.py</code>:</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Node</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>scout.py</code></td>
-<td>flies the aerial scout using <code>/scout/*</code> topics only</td>
-</tr>
-<tr>
-<td><code>rover.py</code></td>
-<td>drives the ground rover using <code>/rover/*</code> topics only</td>
-</tr>
-</tbody>
-</table></div>
-<p>Both nodes may talk to each other <strong>only</strong> via <code>/radio/tx</code> and <code>/radio/rx</code> (we check in the secret test that they don&rsquo;t share files or memory).</p>
+<p><code>canyon.py</code> simulates the canyon, wind gusts, scout flight, rover driving, and range-limited radio. In <code>rover/</code> you&rsquo;ll find <code>scout.py</code>, <code>rover.py</code>, and <code>launch.py</code>. Both nodes may talk to each other <strong>only</strong> via <code>/radio/tx</code> and <code>/radio/rx</code>.</p>
 <h2 id="topics">Topics</h2>
 <p>The canyon is <code>40 x 40</code> m (<code>x, y</code> in <code>[-20, 20]</code>). Both machines start at <code>(0, 0)</code> facing <code>+x</code>.</p>
 <div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell">Clock</td><td role="cell" data-label="What it is">canyon time</td></tr>
+<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell">Clock</td><td role="cell" data-label="What it is">canyon time (<code>180</code> seconds max)</td></tr>
 <tr role="row"><td role="cell"><code>/scout/down_cam</code></td><td role="cell">Image</td><td role="cell" data-label="What it is"><code>48 x 48</code> RGB patch (<code>6 x 6</code> m ground view below the scout)</td></tr>
-<tr role="row"><td role="cell"><code>/scout/flow</code></td><td role="cell">TwistStamped</td><td role="cell" data-label="What it is">body-frame ground velocity (<code>m/s</code>), with wind drift and noise</td></tr>
+<tr role="row"><td role="cell"><code>/scout/flow</code></td><td role="cell">TwistStamped</td><td role="cell" data-label="What it is">body-frame ground velocity (<code>m/s</code>), with wind drift and scale noise</td></tr>
 <tr role="row"><td role="cell"><code>/scout/imu</code></td><td role="cell">Imu</td><td role="cell" data-label="What it is">scout yaw rate (<code>angular_velocity.z</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/scout/alt</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">height above ground (<code>m</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/scout/battery</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">scout battery (<code>0</code> to <code>100</code> %)</td></tr>
@@ -126,23 +106,24 @@ python3 canyon.py rover/launch.py
 <tr role="row"><td role="cell"><code>/rover/imu</code></td><td role="cell">Imu</td><td role="cell" data-label="What it is">rover yaw rate (<code>angular_velocity.z</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/rover/battery</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">rover main battery (<code>%</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/rover/cmd_vel</code></td><td role="cell">Twist</td><td role="cell" data-label="What it is"><strong>from rover</strong>: <code>linear.x</code> (<code>&lt;= 1.0</code> m/s) and <code>angular.z</code></td></tr>
-<tr role="row"><td role="cell"><code>/radio/tx</code> &amp; <code>/rx</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>64-byte packets</strong>, max 2 Hz, dropped beyond <code>20 m</code> (closer in <code>--hard</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/radio/tx</code> &amp; <code>/rx</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>64-byte packets</strong>, max 2 Hz, dropped beyond <code>10.5 m</code> (<code>8.5 m</code> in <code>--hard</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/report/targets</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>from you</strong>: JSON list <code>[[x, y], ...]</code> of target coordinates you found</td></tr>
 </tbody></table></div>
 <h2 id="how-we-count">How we count</h2>
 <p>A mission brings up to 100 points:</p>
 <ul>
-<li><strong>40 points</strong> for target coordinates within <code>1.8 m</code> of the 4 true targets (<code>-5</code> per false extra)</li>
-<li><strong>25 points</strong> for at least one safe landing on a flat pad (<code>slope &lt; 7°</code>, clear of boulders)</li>
-<li><strong>25 points</strong> for an autonomous power transfer (landing within <code>1.0 m</code> of the rover after dropping below <code>75 %</code> and recharging <code>+15 %</code> or more)</li>
-<li><strong>10 points</strong> for finishing cleanly within <code>180</code> seconds</li>
-<li><strong>Penalties</strong>: <code>-4</code> per boulder hit by the rover, <code>-15</code> for tipping on an unsafe landing, <code>-20</code> if the scout drains to <code>0 %</code> mid-air</li>
+<li><strong>25 points</strong> for target coordinates within <code>1.8 m</code> of the 4 true targets (<code>-5</code> per false extra)</li>
+<li><strong>20 points</strong> for the ground rover physically reaching within <code>1.8 m</code> of at least <strong>2</strong> targets (using <code>/rover/scan</code> to clear boulders)</li>
+<li><strong>20 points</strong> for at least one safe landing on a flat pad (<code>slope &lt; 7°</code>, clear of boulders)</li>
+<li><strong>25 points</strong> for autonomous power transfers (recharging at least <code>+25 %</code> total on the rover&rsquo;s deck after dropping below <code>75 %</code>)</li>
+<li><strong>10 points</strong> for canyon coverage within <code>180</code> seconds</li>
+<li><strong>Penalties</strong>: <code>-5</code> per boulder hit by the rover, <code>-15</code> for tipping on an unsafe landing, <code>-25</code> if the scout drains to <code>0 %</code> mid-air</li>
 </ul>
 <h2 id="a-few-tips">A few tips</h2>
 <ul>
-<li>Some slopes look smooth in brightness, but shade gradients reveal steep angles. Test both texture variance and directional slope before landing!</li>
-<li>Watch the wind: <code>/scout/flow</code> drifts slightly with wind and noise. Re-anchoring to the rover when you meet resets drift.</li>
-<li>Keep radio packets tiny and compact (e.g. <code>"S:x,y"</code> or <code>"T:x,y"</code>). Anything over 64 bytes is cut off.</li>
+<li>Sunlit silica patches look pale like landing pads, and pale glare spots look bright—check both color contrast and gradient smoothness, and watch out for boulders on the edge of a patch.</li>
+<li>Have the rover slow down or pause when the scout calls in to land on its deck; landing on a moving rover misses the <code>1.0 m</code> docking circle.</li>
+<li>Re-anchor your scout&rsquo;s odometry whenever it docks on the rover so wind drift doesn&rsquo;t accumulate across the whole 3 minutes.</li>
 </ul>
 <h2 id="what-you-hand-in">What you hand in</h2>
 <p>Your folder with <code>launch.py</code> and everything it starts, plus your <code>EXPERIMENT.md</code> and prompts as explained in <a href="rules.html">the rules</a>.</p></article><aside><a class="button" href="files/iroc-swarm.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Our secret canyon maps in ROS 2</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret ROS 2 test, and 10 for an experiment of your own. <a href="missions.html#how-they-are-judged">See how it works</a></dd></dl></aside></div>

@@ -13,15 +13,15 @@
 <body class="front">
 <header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
 <main>
-<div class="shot opening" style="--x: 50%">
+<div class="shot opening" data-clip="lunabotics-dig" style="--x: 50%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/lunabotics-dig-tall.webp"><img src="film/lunabotics-dig.webp" alt="" width="1600" height="670"></picture></div>
 <div class="page over"><div class="name"><h1>Before the solar flare</h1><p class="which">Challenge 12: The lunar dig (NASA Lunabotics)</p>
 <p class="say earth"><b>Earth</b> <span>A solar flare is hours out. The lunar staging shelter has to be buried before your crew can dock.</span></p>
 <p class="say rover"><b>Rover</b> <span>Every scoop pulls me deeper into the dust—let&rsquo;s finish the shield.</span></p></div></div></div>
 <nav class="route page loose three" aria-label="Chapters"><ol><li><a href="kibo-inspection.html"><b>10</b> <span>The relay in orbit</span></a></li><li><a href="iroc-swarm.html"><b>11</b> <span>The sky above the canyon</span></a></li><li><a href="lunabotics-dig.html" aria-current=page><b>12</b> <span>Before the solar flare</span></a></li></ol></nav>
 <div class="page story"><p>You made it out of the canyon—just as space-weather satellites spot a massive solar flare hours away.</p>
-<p>Before the return crew can dock at the lunar south pole staging base, its shelter still needs a protective regolith shield. Your rover&rsquo;s ROS 2 stack is uploaded to the heavy lunar excavator on site: cross a field of boulders and craters, dig dense lunar soil without burning out the motor breakers on buried rocks, haul the heavy load back through loose dust, and dump it into the hopper before your Watt-hours run out.</p>
-<p>Every scoop makes your rover heavier, and the dust slips more under your wheels the fuller your hopper gets. Seal the shelter in time.</p></div>
+<p>Before the return crew can dock at the lunar south pole staging base, its shelter needs a heavy regolith shield: <strong>55 kilograms</strong> hauled across craters, boulders, and invisible soft-dust sinkholes that bog down heavy loads. Worse, the hopper sits inside a concrete berm chute—you have to approach straight from the east (<code>heading ~ 180°</code>) to dump—and buried rocks in the dig zone trip your motor breaker in <strong>0.4 seconds</strong> if you push too deep.</p>
+<p>Every scoop makes your rover heavier, pulls its steering sideways, and increases wheel slip under load.</p></div>
 <div class="demo"><div class="page"><h2>Dig lunar regolith, watch for buried rocks, and haul the load back to the hopper.</h2>
 <div class="pair">
   <canvas id="moon" class="cave" style="background:#26272b" role="img" aria-label="Lunar excavation yard with craters, boulders, dig zone, and hopper"></canvas>
@@ -82,37 +82,37 @@
 <pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
 python3 lunaryard.py rover/launch.py
 </code></pre>
-<p>Open <code>replay.html</code> in your browser afterwards. Our starter plunges straight ahead with its blade all the way down, hits the first boulder, and never brings back a single kilogram.</p>
+<p>Open <code>replay.html</code> in your browser afterwards. Try <code>--hard</code> too—deeper dust traps, asymmetric loaded steering pull, denser craters, and tighter breaker margins.</p>
 <h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
-<p><code>lunaryard.py</code> simulates the lunar yard, craters, buried rocks, load-dependent wheel slip, and battery budget. In <code>rover/</code> you&rsquo;ll find <code>digger.py</code> and <code>launch.py</code>. You can add more nodes or write in C++—only <code>launch.py</code> is started.</p>
+<p><code>lunaryard.py</code> simulates the lunar yard, craters, soft dust pits, buried rocks, loaded yaw pull, and Watt-hour budget. In <code>rover/</code> you&rsquo;ll find <code>digger.py</code> and <code>launch.py</code>. You may add more nodes or write in C++—only <code>launch.py</code> is started.</p>
 <h2 id="topics">Topics</h2>
 <p>The yard runs from <code>x = -12</code> to <code>12</code> m and <code>y = -8</code> to <code>8</code> m. You start at the hopper <code>(-9.5, 0)</code> facing <code>+x</code>.</p>
 <div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><td role="cell"><code>/clock</code></td><td role="cell" data-label="Type">Clock</td><td role="cell" data-label="What it is">yard time (<code>180</code> seconds max)</td></tr>
-<tr role="row"><td role="cell"><code>/scan</code></td><td role="cell" data-label="Type">LaserScan</td><td role="cell" data-label="What it is"><code>120</code> beams around the rover (<code>10</code> m range), seeing boulders and crater rims</td></tr>
-<tr role="row"><td role="cell"><code>/wheels</code></td><td role="cell" data-label="Type">Odometry</td><td role="cell" data-label="What it is">wheel speed and turn rate (overestimates speed when loaded or digging in dust)</td></tr>
-<tr role="row"><td role="cell"><code>/imu</code></td><td role="cell" data-label="Type">Imu</td><td role="cell" data-label="What it is">yaw rate (<code>angular_velocity.z</code>) and vibration/tilt (<code>linear_acceleration</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/scan</code></td><td role="cell" data-label="Type">LaserScan</td><td role="cell" data-label="What it is"><code>120</code> beams around the rover (<code>10</code> m range), seeing boulders, craters, and the hopper berm walls</td></tr>
+<tr role="row"><td role="cell"><code>/wheels</code></td><td role="cell" data-label="Type">Odometry</td><td role="cell" data-label="What it is">wheel speed and turn rate (overestimates motion when loaded, digging, or stuck in dust)</td></tr>
+<tr role="row"><td role="cell"><code>/imu</code></td><td role="cell" data-label="Type">Imu</td><td role="cell" data-label="What it is">yaw rate (<code>angular_velocity.z</code>) and tilt/vibration (<code>linear_acceleration</code>)</td></tr>
 <tr role="row"><td role="cell"><code>/arm/status</code></td><td role="cell" data-label="Type">Vector3</td><td role="cell" data-label="What it is"><code>[dig_depth, motor_current_amps, hopper_kg]</code> (<code>max 25</code> kg)</td></tr>
-<tr role="row"><td role="cell"><code>/power</code></td><td role="cell" data-label="Type">Vector3</td><td role="cell" data-label="What it is"><code>[bus_voltage, wh_used, breaker_lockout_sec]</code> (<code>budget 120</code> Wh)</td></tr>
+<tr role="row"><td role="cell"><code>/power</code></td><td role="cell" data-label="Type">Vector3</td><td role="cell" data-label="What it is"><code>[bus_voltage, wh_used, breaker_lockout_sec]</code> (<code>budget 105</code> Wh)</td></tr>
 <tr role="row"><td role="cell"><code>/goal_zones</code></td><td role="cell" data-label="Type">String</td><td role="cell" data-label="What it is">JSON (<code>TRANSIENT_LOCAL</code>) with <code>hopper</code>, <code>dig_zone</code>, <code>wh_budget</code></td></tr>
 <tr role="row"><td role="cell"><code>/cmd_vel</code></td><td role="cell" data-label="Type">Twist</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>linear.x</code> (<code>&lt;= 0.9</code> m/s) and <code>angular.z</code> (<code>&lt;= 1.3</code> rad/s)</td></tr>
 <tr role="row"><td role="cell"><code>/dig_depth</code></td><td role="cell" data-label="Type">Float32</td><td role="cell" data-label="What it is"><strong>from you</strong>: blade depth from <code>0.0</code> (raised) to <code>1.0</code> (deep dig)</td></tr>
-<tr role="row"><td role="cell"><code>/dump</code></td><td role="cell" data-label="Type">Bool</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>true</code> to empty the hopper when parked at the dump bin</td></tr>
+<tr role="row"><td role="cell"><code>/dump</code></td><td role="cell" data-label="Type">Bool</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>true</code> to empty the hopper when aligned inside the hopper chute</td></tr>
 </tbody></table></div>
 <h2 id="how-we-count">How we count</h2>
 <p>A run brings up to 100 points:</p>
 <ul>
-<li><strong>75 points</strong> for regolith deposited into the hopper (<code>45 kg</code> earns the full <code>75</code> points)</li>
-<li><strong>15 points</strong> for saving battery Watt-hours (once at least <code>10 kg</code> is delivered)</li>
-<li><strong>10 points</strong> for a clean run with zero collisions, crater tips, or breaker trips</li>
-<li><strong>Penalties</strong>: <code>-5</code> per boulder hit, <code>-10</code> per crater rim fall, <code>-8</code> per motor breaker trip (<code>&gt; 40 A</code> for <code>0.6 s</code> locks the rover for <code>10 s</code>)</li>
+<li><strong>75 points</strong> for regolith deposited into the hopper (<code>55 kg</code> earns the full <code>75</code> points)</li>
+<li><strong>15 points</strong> for saving battery Watt-hours (once at least <code>15 kg</code> is delivered)</li>
+<li><strong>10 points</strong> for a clean run with zero collisions, crater falls, or breaker trips</li>
+<li><strong>Penalties</strong>: <code>-5</code> per boulder or berm hit, <code>-10</code> per crater rim fall, <code>-10</code> per motor breaker trip (<code>&gt; 38 A</code> for <code>0.4 s</code> locks the rover for <code>12 s</code>)</li>
 </ul>
 <h2 id="a-few-tips">A few tips</h2>
 <ul>
-<li>Your wheel encoders don&rsquo;t know how full your hopper is. Compensate for load-dependent slip, or use landmarks and your gyro when returning to the hopper.</li>
-<li>Buried rocks hide under the regolith in the dig zone. Watch <code>/arm/status.y</code> (motor current) and lift the blade at once when it spikes.</li>
-<li>Try <code>python3 lunaryard.py rover/launch.py --hard</code>: deeper dust, more craters, and harder subsurface rocks.</li>
+<li>The hopper is walled on the north, south, and west sides—stage east of <code>(-7.2, 0)</code> and drive straight west into the chute, using <code>/scan</code> wall distances to cancel loaded wheel slip.</li>
+<li>Watch <code>/arm/status.y</code> (motor current) continuously while digging and lift the blade the instant a buried rock spikes it.</li>
+<li>Soft dust pits don&rsquo;t show up on <code>/scan</code>, but they drag down speed and shake <code>/imu</code>.</li>
 </ul>
 <h2 id="what-you-hand-in">What you hand in</h2>
 <p>Your folder with <code>launch.py</code> and everything it starts, plus your <code>EXPERIMENT.md</code> and prompts as explained in <a href="rules.html">the rules</a>.</p></article><aside><a class="button" href="files/lunabotics-dig.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Our secret lunar yard runs in ROS 2</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret ROS 2 test, and 10 for an experiment of your own. <a href="missions.html#how-they-are-judged">See how it works</a></dd></dl></aside></div>
