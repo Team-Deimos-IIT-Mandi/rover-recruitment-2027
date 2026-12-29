@@ -283,3 +283,4 @@ footer .page { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: 
   .drive { padding: 0 0 6px; gap: 8px 20px; } .drive h2 { font-size: 26px; } #said { font-size: 14px; min-height: 0; } .drive .button { padding: 10px 16px; min-width: 96px; } .meter b { font-size: 34px; }
 }
 @media (hover: none) { .keyboard { display: none; } .tracks a:hover { background: #000; color: #fff; } .tracks a[aria-current]:hover { background: var(--mars); color: #000; } .button:hover, .nights a:hover h3 { text-decoration: none; } .button:active { background: var(--mars); border-color: var(--mars); color: #000; } }
+.replay { display: block; max-width: 100%; max-height: 84vh; margin: 0 auto 8px; }

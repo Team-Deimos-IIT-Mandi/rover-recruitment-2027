@@ -4,43 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The way home, Team Deimos</title>
-<meta name="description" content="The way home: three official ROS 2 missions continuing the story (JAXA Kibo-RPC, ISRO IRoC-U, NASA Lunabotics).">
+<meta name="description" content="Three optional ROS 2 challenges: a leaking relay in orbit, a canyon for two robots, and a shelter on the Moon.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html" aria-current=page>Missions</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html" aria-current=page>The way home</a><a href="rules.html">Rules</a></header>
 <main>
-<div class="shot opening" style="--x: 50%">
+<div class="shot opening" data-clip="missions" style="--x: 30%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/missions-tall.webp"><img src="film/missions.webp" alt="" width="1600" height="670"></picture></div>
 <div class="page over"><div class="name"><h1>The way home</h1>
-<p class="say earth"><b>Earth</b> <span>Winter is over. The launch window opens in three days.</span></p>
-<p class="say rover"><b>Rover</b> <span>I can see the sky again—and something up there isn&rsquo;t answering.</span></p></div></div></div>
-<div class="page story"><p>You made it through the winter. You found your way out of the icy cave, and outside the Martian sun is finally rising again.</p>
-<p>The launch window to bring your rover&rsquo;s mission home opens in three days—but surviving the frost was only half the journey. First, the orbital relay station carrying your uplink has sprung a leak. Next, the cave opened into a fractured canyon with no GPS where your rover needs eyes in the sky to reach the extraction pad. And finally, before your crew can dock at the lunar staging base ahead of an incoming solar flare, the shelter there has to be buried under lunar regolith.</p>
-<p>These three chapters—inspired by <strong>JAXA Kibo-RPC</strong>, <strong>ISRO IRoC-U</strong>, and <strong>NASA Lunabotics</strong>—form the final leg of the story. Like <a href="winter.html">the long winter</a>, they are optional and <strong>require ROS 2 Humble or newer</strong>.</p></div>
-<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#three-missions-one-rescue">Three missions</a><a href="#how-they-are-judged">How they are judged</a><a href="#good-to-know">Good to know</a></nav><h2 id="three-missions-one-rescue">Three missions, one rescue</h2>
-<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Chapter</th><th role="columnheader">Your mission</th><th role="columnheader">Inspired by</th></tr></thead>
+<p class="say rover"><b>Rover</b> <span>Winter is over. Can I come home now?</span></p>
+<p class="say earth"><b>Earth</b> <span>Yes. But it&rsquo;s a long way.</span></p></div></div></div>
+<div class="page story"><p>&ldquo;Winter is over. Can I come home now?&rdquo; That&rsquo;s the first thing your rover says when it rolls out of the cave.</p>
+<p>Yes, it can. But it&rsquo;s a long way. First it has to call us, and the relay in orbit doesn&rsquo;t answer. Then it has to
+reach a ship on the other side of a canyon. And every ship from Mars stops at the Moon, where somebody will need its
+help.</p>
+<p>These three chapters are the hardest ones we have. Your program is on its own in all of them: nobody steers, nobody
+helps, and the clock is running. <strong>You don&rsquo;t have to do any of them.</strong> You can join our team without them.</p></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#three-chapters-and-you-pick-one">Three chapters</a><a href="#what-we-give-points-for">What we give points for</a><a href="#good-to-know">Good to know</a></nav><h2 id="three-chapters-and-you-pick-one">Three chapters, and you pick one</h2>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Chapter</th><th role="columnheader">Your challenge</th><th role="columnheader">What&rsquo;s hard about it</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell">10. The relay in orbit</td><td role="cell"><a href="kibo-inspection.html">Kibo inspection</a>: thread Keep-Out Zones, read AR bays, and hit the leak so the Mars uplink wakes up.</td><td role="cell" data-label="Inspired by">JAXA Kibo-RPC</td></tr>
-<tr role="row"><td role="cell">11. The sky above the canyon</td><td role="cell"><a href="iroc-swarm.html">Canyon swarm</a>: guide a GPS-denied scout and your rover out of the canyon, find flat ground, and recharge.</td><td role="cell" data-label="Inspired by">ISRO IRoC-U</td></tr>
-<tr role="row"><td role="cell">12. Before the solar flare</td><td role="cell"><a href="lunabotics-dig.html">The lunar dig</a>: cross craters, dig without tripping breakers on buried rocks, and bury the shelter under load.</td><td role="cell" data-label="Inspired by">NASA Lunabotics</td></tr>
+<tr role="row"><td role="cell">10. The relay in orbit</td><td role="cell"><a href="kibo-inspection.html">Find the leak</a>: a flying robot repairs a station that&rsquo;s losing its cooling.</td><td role="cell" data-label="What&rsquo;s hard about it">You float, your position drifts, and most leaks aren&rsquo;t real.</td></tr>
+<tr role="row"><td role="cell">11. The sky above the canyon</td><td role="cell"><a href="iroc-swarm.html">Two in the canyon</a>: a helicopter and a rover find the way out of a labyrinth together.</td><td role="cell" data-label="What&rsquo;s hard about it">Two robots, two networks, and a radio that loses packets.</td></tr>
+<tr role="row"><td role="cell">12. Before the solar flare</td><td role="cell"><a href="lunabotics-dig.html">A blanket of dust</a>: your rover covers a shelter on the Moon before a solar flare arrives.</td><td role="cell" data-label="What&rsquo;s hard about it">The ground isn&rsquo;t what the photo shows, and the forecast changes.</td></tr>
 </tbody></table></div>
-<h2 id="how-they-are-judged">How they are judged</h2>
-<p>Each mission runs your <code>launch.py</code> inside our isolated <code>ros:humble</code> container across unseen layouts (<code>10</code> points for the secret test, plus <code>10</code> points for your <code>EXPERIMENT.md</code> with the script that measured your numbers).</p>
+<p><strong>Pick the one you like best and really get into it.</strong> Together with <a href="winter.html">the long winter</a> that&rsquo;s
+seven optional chapters, and only your best one counts. You can use the same ten days for it, but please start with
+the first five chapters. An optional chapter only counts if you&rsquo;ve attempted those.</p>
+<p>You need ROS 2 Humble or newer for all three, on Ubuntu or in Docker. A few hundred lines of Python are enough, and
+you don&rsquo;t need a graphics card.</p>
+<h2 id="what-we-give-points-for">What we give points for</h2>
+<p>You can get up to 20 extra points, on top of the 100:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Points</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>our secret test. We run your program six times, and the page of each chapter tells you how we count</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>your experiment</strong>: one page about something you wanted to know, how you measured it, and what came out</td>
+</tr>
+</tbody>
+</table></div>
+<p>What we mean by an experiment is explained in <a href="winter.html">the long winter</a>. It&rsquo;s the same here.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>You may write your nodes in <strong>Python (<code>rclpy</code>)</strong> or <strong>C++ (<code>rclcpp</code>)</strong>—only <code>launch.py</code> is started with <code>ros2 launch</code> and <code>use_sim_time:=true</code>.</li>
-<li>Keep your nodes inside standard <code>ros:humble</code> (<code>rclpy</code>, <code>numpy</code>, <code>tf2_ros</code>, <code>sensor_msgs</code>, <code>geometry_msgs</code>, <code>nav_msgs</code>, <code>std_msgs</code>). No internet access or extra packages are available in the judge container.</li>
-<li>Put your chosen mission inside a <code>missions/</code> folder in your zip file alongside <code>EXPERIMENT.md</code>, as explained in <a href="rules.html">the rules</a>.</li>
+<li><strong>In every secret run, something goes wrong that you&rsquo;ve never seen in practice.</strong> We won&rsquo;t tell you what. A
+  program that only follows a plan will have a hard time. One that checks whether its plan still works won&rsquo;t.</li>
+<li>None of our starters gets a point. That&rsquo;s on purpose. They show you how to talk to the robot, and everything else is
+  up to you.</li>
+<li>Don&rsquo;t expect 100 points. We&rsquo;ve solved all three ourselves, and in our secret test we get around 60 to 80 on
+  average. Now and then a run goes completely wrong for us too.</li>
+<li>After every run you get a <code>replay.html</code>. Open it before you change anything. You&rsquo;ll see most mistakes within
+  seconds.</li>
+<li>Our test runs your program in the plain <code>ros:humble</code> image, without internet and without other packages. So you
+  have rclpy, rclcpp and NumPy.</li>
+<li>You work on your own here too, you may use any AI, and we&rsquo;d like to see all your prompts. The
+  <a href="rules.html">rules</a> are the same.</li>
+<li>Put your work into a folder <code>missions</code> in your zip file, next to the five others, and your experiment into
+  <code>EXPERIMENT.md</code>.</li>
 </ul></article><aside>
-<a class="button" href="files/official-missions.zip" download>Download all three</a><span>Or jump straight into Chapter 10 below.</span></aside></div>
-<div class="next"><p>Your rover survived the winter. Now bring it home.</p><a class="button" href="kibo-inspection.html">Chapter 10: The relay in orbit</a></div></div>
+<a class="button" href="files/the-way-home.zip" download>Download all three</a><span>Or get just one of them on its own page.</span></aside></div>
+<div class="next"><p>Your rover is waiting for an answer.</p><a class="button" href="kibo-inspection.html">First chapter: The relay in orbit</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html" aria-current=page>Missions</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html" aria-current=page>The way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
 </body>
 </html>
