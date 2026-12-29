@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The relay in orbit (Kibo inspection (JAXA Kibo-RPC)), Team Deimos</title>
+<meta name="description" content="Chapter 10 (Kibo inspection (JAXA Kibo-RPC)), an official ROS 2 mission challenge by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" style="--x: 60%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/kibo-inspection-tall.webp"><img src="film/kibo-inspection.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The relay in orbit</h1><p class="which">Challenge 10: Kibo inspection (JAXA Kibo-RPC)</p>
+<p class="say rover"><b>Rover</b> <span>The sun is up, and I can see the relay station overhead—but the link is dead.</span></p>
+<p class="say earth"><b>Earth</b> <span>Its hull is leaking. Borrow the inspector drone up there, stay clear of the Keep-Out Zones, and bring our relay back.</span></p></div></div></div>
+<nav class="route page loose three" aria-label="Chapters"><ol><li><a href="kibo-inspection.html" aria-current=page><b>10</b> <span>The relay in orbit</span></a></li><li><a href="iroc-swarm.html"><b>11</b> <span>The sky above the canyon</span></a></li><li><a href="lunabotics-dig.html"><b>12</b> <span>Before the solar flare</span></a></li></ol></nav>
+<div class="page story"><p>Outside the cave, the sun is rising again—and your rover turns its antenna toward the sky. Nothing answers.</p>
+<p>The orbital relay station that carries your Mars uplink has sprung a pressure leak in one of its experiment bays. Before the return window closes, the station&rsquo;s free-flying camera drone boots up the ROS 2 navigation brain that just carried your rover through a Martian winter. You have three minutes on the clock: thread past the <strong>Keep-Out Zones</strong>, read the bay panels with your onboard camera, spot the real leak among decoys, aim the laser squarely at its centre, and reach the crew hatch so the relay can lock onto Mars again.</p></div>
+<div class="demo"><div class="page"><h2>Guide the free-flyer around the Keep-Out Zones and line up the laser on the leak.</h2>
+<div class="pair">
+  <canvas id="station" class="cave" style="background:#10141b" role="img" aria-label="Top view of the station corridor with Keep-Out Zones and three bays"></canvas>
+  <div>
+    <div class="keys"><button class="button light" data-k="0,0,1">Yaw left</button><button class="button" data-k="1,0,0">Forward</button><button class="button light" data-k="0,0,-1">Yaw right</button><button class="button light" data-k="0,1,0">Left</button><button class="button light" data-k="-1,0,0">Back</button><button class="button light" data-k="0,-1,0">Right</button></div>
+    <p class="answer" id="answer" role="status">Hold a button to fire thrusters. Avoid the orange Keep-Out Zones and aim straight at the glowing leak.</p>
+    <p class="buttons"><button class="button" id="fire">Fire laser</button> <button class="button light" id="reset">New layout</button></p>
+  </div>
+</div>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), cv = get("station"), g = cv.getContext("2d");
+  let pos, vel, ang, wish = [0, 0, 0], koz, leak, hits, old = 0, shot = null;
+  function init() {
+    pos = [0.6, 0]; vel = [0, 0]; ang = 0; hits = 0; shot = null;
+    koz = [[1.5, -1.4, 2.2, 0.25], [3.0, -0.3, 3.7, 1.4], [4.5, -1.4, 5.2, 0.3], [5.8, -0.2, 6.5, 1.4]];
+    const side = Math.random() < 0.5 ? 1 : -1;
+    leak = [2.6 + Math.floor(Math.random() * 3) * 1.4, side * 1.42];
+    get("answer").textContent = "Fly around the orange Keep-Out Zones, face the glowing leak, and fire.";
+  }
+  function hitKoz(x, y) {
+    if (x < 0.25 || x > 7.75 || Math.abs(y) > 1.25) return true;
+    return koz.some(([x0, y0, x1, y1]) => {
+      const cx = Math.max(x0, Math.min(x, x1)), cy = Math.max(y0, Math.min(y, y1));
+      return Math.hypot(x - cx, y - cy) < 0.24;
+    });
+  }
+  function step(dt) {
+    const c = Math.cos(ang), s = Math.sin(ang);
+    const wx = c * wish[0] - s * wish[1], wy = s * wish[0] + c * wish[1];
+    vel[0] += (wx * 1.2 - vel[0]) * Math.min(1, dt * 2.6);
+    vel[1] += (wy * 1.2 - vel[1]) * Math.min(1, dt * 2.6);
+    ang += wish[2] * 1.8 * dt;
+    const nx = pos[0] + vel[0] * dt, ny = pos[1] + vel[1] * dt;
+    if (hitKoz(nx, ny)) { vel[0] *= -0.3; vel[1] *= -0.3; hits += 1; get("answer").textContent = "Entered a Keep-Out Zone! In the real station your thrusters stall and cost 12 points."; }
+    else { pos = [nx, ny]; }
+  }
+  function draw() {
+    const by = window.devicePixelRatio || 1, w = cv.clientWidth;
+    if (cv.width !== Math.round(w * by)) { cv.width = Math.round(w * by); cv.height = Math.round(w * by * 2 / 3); }
+    const k = cv.width / 8; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    g.setTransform(k, 0, 0, -k, 0, cv.height / 2);
+    koz.forEach(([x0, y0, x1, y1]) => { g.fillStyle = "rgba(255,138,92,.28)"; g.strokeStyle = "#ff8a5c"; g.lineWidth = .025; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeRect(x0, y0, x1 - x0, y1 - y0); });
+    g.fillStyle = "#ff8a5c"; g.beginPath(); g.arc(leak[0], leak[1], .14, 0, 7); g.fill();
+    g.fillStyle = "#ffe678"; g.beginPath(); g.arc(leak[0], leak[1], .06, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(7.4, 0, .18, 0, 7); g.fill();
+    if (shot) { g.beginPath(); g.moveTo(pos[0], pos[1]); g.lineTo(shot[0], shot[1]); g.strokeStyle = "#8fd"; g.lineWidth = .04; g.stroke(); }
+    g.translate(pos[0], pos[1]); g.rotate(ang); g.fillStyle = "#fff"; g.fillRect(-.22, -.18, .44, .36); g.fillStyle = "#ff8a5c"; g.fillRect(.12, -.07, .12, .14);
+  }
+  document.querySelectorAll(".keys .button").forEach((b) => {
+    const go = (e) => { e.preventDefault(); wish = b.dataset.k.split(",").map(Number); }, stop = () => { wish = [0, 0, 0]; };
+    b.onpointerdown = go; b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+    b.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") go(e); }; b.onkeyup = b.onblur = stop;
+  });
+  get("fire").onclick = () => {
+    const dx = leak[0] - pos[0], dy = leak[1] - pos[1], dist = Math.hypot(dx, dy);
+    const fx = Math.cos(ang), fy = Math.sin(ang);
+    const aim = Math.acos(Math.max(-1, Math.min(1, (dx * fx + dy * fy) / Math.max(dist, 1e-6)))) * 57.3;
+    shot = [pos[0] + fx * 1.4, pos[1] + fy * 1.4];
+    get("answer").textContent = dist < 1.5 && aim < 18 ? `Direct hit! Distance ${dist.toFixed(2)} m, aim error ${aim.toFixed(1)}°. Now fly to the white hatch.` : `Missed (${dist.toFixed(2)} m away, ${aim.toFixed(0)}° off). Line up closer and check your camera.`;
+  };
+  get("reset").onclick = init;
+  function tick(clock) { const dt = Math.min(50, clock - old) / 1000; old = clock; step(dt); draw(); requestAnimationFrame(tick); }
+  init(); requestAnimationFrame(tick);
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#start">Start</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#topics">Topics</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="start">Start</h2>
+<p>You need ROS 2 Humble or newer. On Ubuntu, open a terminal here and run</p>
+<pre><code>python3 station.py rover/launch.py
+</code></pre>
+<p>Without Ubuntu, start the container in this folder (<code>%cd%</code> instead of <code>$PWD</code> on Windows):</p>
+<pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
+python3 station.py rover/launch.py
+</code></pre>
+<p>Then open <code>replay.html</code> in your browser. Our starter flies straight down the middle, bumps straight through the Keep-Out Zones, and fires blindly without looking at the camera.</p>
+<h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
+<p><code>station.py</code> is the orbital module: the thruster physics, the Keep-Out Zones, and the wall camera. It talks to your nodes only through topics. In <code>rover/</code> you&rsquo;ll find two small nodes and <code>launch.py</code>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pilot.py</code></td>
+<td>plans a path through the module and drives the thrusters</td>
+</tr>
+<tr>
+<td><code>vision.py</code></td>
+<td>looks at <code>/camera/image_raw</code> to spot the leak and how far off-centre it is</td>
+</tr>
+</tbody>
+</table></div>
+<p>You may rewrite them, add more nodes, or switch to C++. We only start <code>launch.py</code> with <code>ros2 launch</code> and <code>use_sim_time:=true</code>. Remember that <code>ros:humble</code> has <code>rclpy</code>, <code>numpy</code>, and <code>tf2_ros</code>, but not OpenCV or Pillow.</p>
+<h2 id="topics">Topics</h2>
+<p>The module is a 3D box: <code>x</code> from <code>0</code> to <code>10</code> m, <code>y</code> from <code>-1.6</code> to <code>1.6</code> m, <code>z</code> from <code>-1.5</code> to <code>1.5</code> m. You start at the dock <code>(0.6, 0, 0)</code> facing <code>+x</code>, and end at the crew hatch <code>(9.2, 0, 0)</code>.</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell" data-label="Type">Clock</td><td role="cell" data-label="What it is">station time, running faster than real time</td></tr>
+<tr role="row"><td role="cell"><code>/pose</code></td><td role="cell" data-label="Type">PoseStamped</td><td role="cell" data-label="What it is">your 3D position and quaternion orientation, with small sensor noise and drift</td></tr>
+<tr role="row"><td role="cell"><code>/camera/image_raw</code></td><td role="cell" data-label="Type">Image</td><td role="cell" data-label="What it is"><code>96 x 96</code> RGB camera view (<code>rgb8</code>) looking forward along your <code>+x</code> body axis</td></tr>
+<tr role="row"><td role="cell"><code>/koz</code></td><td role="cell" data-label="Type">String</td><td role="cell" data-label="What it is">JSON (<code>TRANSIENT_LOCAL</code>) with <code>boxes</code>, <code>bays</code>, <code>dock</code>, and <code>goal</code></td></tr>
+<tr role="row"><td role="cell"><code>/cmd_vel</code></td><td role="cell" data-label="Type">Twist</td><td role="cell" data-label="What it is"><strong>from you</strong>: body-frame linear velocity (<code>&lt;= 0.7</code> m/s) and angular rate (<code>&lt;= 1.2</code> rad/s)</td></tr>
+<tr role="row"><td role="cell"><code>/laser_fire</code></td><td role="cell" data-label="Type">String</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>"&lt;bay_id&gt;:&lt;target&gt;"</code> (<code>leak</code>, <code>crate</code>, <code>valve</code>, <code>none</code>) when aimed</td></tr>
+<tr role="row"><td role="cell"><code>/mission_done</code></td><td role="cell" data-label="Type">String</td><td role="cell" data-label="What it is"><strong>from you</strong>: publish anything here once you reach the crew hatch</td></tr>
+</tbody></table></div>
+<h2 id="how-we-count">How we count</h2>
+<p>A run brings up to 100 points:</p>
+<ul>
+<li><strong>35 points</strong> for finding the right bay and firing at the true <code>leak</code> target</li>
+<li><strong>25 points</strong> for how close your laser hits the leak&rsquo;s true centre (position and aim angle)</li>
+<li><strong>25 points</strong> for reaching the crew hatch and reporting <code>/mission_done</code></li>
+<li><strong>15 points</strong> for finishing fast within the 180-second budget</li>
+<li><strong>-12 points</strong> every time your body (<code>r = 0.25</code> m) enters a Keep-Out Zone or wall</li>
+</ul>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>Your thrusters have inertia (<code>tau ~ 0.35 s</code>) and microgravity drift. Planning a path that grazes a Keep-Out Zone corner will clip it.</li>
+<li><code>/pose</code> has a small wandering bias. The camera sees the wall directly—use it to centre your aim before firing.</li>
+<li>Watch out for quaternion signs: <code>q</code> and <code>-q</code> are the same orientation, so taking <code>q_goal - q_now</code> without checking the dot product spins you the wrong way around.</li>
+<li>Try <code>python3 station.py rover/launch.py --hard</code> too: in the secret test the bays are darker, tilted, and tighter.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your folder with <code>launch.py</code> and everything it starts, plus your <code>EXPERIMENT.md</code> and prompts as explained in <a href="rules.html">the rules</a>. We run your nodes in <code>ros:humble</code> across eight unseen module layouts.</p></article><aside><a class="button" href="files/kibo-inspection.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Our secret orbital station runs in ROS 2</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret ROS 2 test, and 10 for an experiment of your own. <a href="missions.html#how-they-are-judged">See how it works</a></dd></dl></aside></div>
+<div class="next"><p>The relay wakes up. Now look up: your own scout is dropping into the canyon.</p><a class="button" href="iroc-swarm.html">Next chapter: The sky above the canyon</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

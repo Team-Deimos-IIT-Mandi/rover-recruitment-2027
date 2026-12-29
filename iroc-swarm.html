@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sky above the canyon (Canyon swarm (ISRO IRoC-U)), Team Deimos</title>
+<meta name="description" content="Chapter 11 (Canyon swarm (ISRO IRoC-U)), an official ROS 2 mission challenge by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" style="--x: 55%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/iroc-swarm-tall.webp"><img src="film/iroc-swarm.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>The sky above the canyon</h1><p class="which">Challenge 11: Canyon swarm (ISRO IRoC-U)</p>
+<p class="say rover"><b>Rover</b> <span>The link is back—and something just dropped out of the clouds above the canyon.</span></p>
+<p class="say earth"><b>Earth</b> <span>Your eyes in the air. Neither of you has GPS—guide each other out, and don&rsquo;t let its battery die before it lands back on your deck.</span></p></div></div></div>
+<nav class="route page loose three" aria-label="Chapters"><ol><li><a href="kibo-inspection.html"><b>10</b> <span>The relay in orbit</span></a></li><li><a href="iroc-swarm.html" aria-current=page><b>11</b> <span>The sky above the canyon</span></a></li><li><a href="lunabotics-dig.html"><b>12</b> <span>Before the solar flare</span></a></li></ol></nav>
+<div class="page story"><p>The orbital relay wakes up—and Earth drops a small aerial scout from the resupply pod to pull your rover out of the canyon where the cave let out.</p>
+<p>Ahead lie steep boulder-strewn walls, four extraction beacons, and still no GPS at all. The scout can fly over rocks and spot safe flat landing pads and beacons from above, while your rover carries the solar battery that keeps it alive on the ground.</p>
+<p>Your ROS 2 nodes control <strong>both</strong> machines—but they may only talk through a short-range, 64-byte radio topic. Map all four beacons, touch down safely on a flat pad, and meet back up for an autonomous power transfer before the scout&rsquo;s battery dies.</p></div>
+<div class="demo"><div class="page"><h2>Sweep the canyon with your scout and pick a flat landing pad—steep slopes fool simple sensors.</h2>
+<div class="pair">
+  <canvas id="canyon" class="cave" style="background:#5a2d1b" role="img" aria-label="Canyon map with scout, rover, slopes, landing pads, and beacons"></canvas>
+  <div>
+    <div class="keys"><button class="button light" data-k="0,0">Hover</button><button class="button" data-k="0,1">North</button><button class="button light" data-k="0,0"> </button><button class="button light" data-k="-1,0">West</button><button class="button light" data-k="0,-1">South</button><button class="button light" data-k="1,0">East</button></div>
+    <p class="answer" id="answer" role="status">Fly over the gray landing pads or cyan beacons. Watch the battery—you have to land back on the white rover to charge.</p>
+    <p class="buttons"><button class="button" id="land">Touch down here</button> <button class="button light" id="reset">Reset</button></p>
+  </div>
+</div>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), cv = get("canyon"), g = cv.getContext("2d");
+  const sat = new Image(); sat.src = "images/iroc-swarm.webp";
+  let sx, sy, bat, wish = [0, 0], pads, slopes, targets, old = 0;
+  function init() {
+    sx = 0; sy = 0; bat = 100;
+    pads = [[-8, 5], [9, -4], [-4, -7]];
+    slopes = [[5, 5], [-9, -3], [2, -7]];
+    targets = [[11, 7], [-11, 6], [-10, -7], [10, -7]];
+    get("answer").textContent = "Fly around to find the 4 cyan beacons, pick a flat gray pad to land, and recharge on the rover at (0, 0).";
+  }
+  function step(dt) {
+    if (bat > 0) {
+      sx = Math.max(-14, Math.min(14, sx + wish[0] * 4.5 * dt));
+      sy = Math.max(-9, Math.min(9, sy + wish[1] * 4.5 * dt));
+      bat = Math.max(0, bat - (Math.hypot(...wish) > 0 ? 3.2 : 1.1) * dt);
+    }
+    if (Math.hypot(sx, sy) < 1.1) bat = Math.min(100, bat + 18 * dt);
+  }
+  function draw() {
+    const by = window.devicePixelRatio || 1, w = cv.clientWidth;
+    if (cv.width !== Math.round(w * by)) { cv.width = Math.round(w * by); cv.height = Math.round(w * by * 2 / 3); }
+    const k = cv.width / 30; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    if (sat.complete && sat.naturalWidth) { g.globalAlpha = 0.68; g.drawImage(sat, 0, 0, cv.width, cv.height); g.globalAlpha = 1; }
+    g.setTransform(k, 0, 0, -k, cv.width / 2, cv.height / 2);
+    const disc = (x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); };
+    slopes.forEach(([x, y]) => disc(x, y, 2.0, "rgba(180,90,45,.6)"));
+    pads.forEach(([x, y]) => disc(x, y, 1.5, "#b5b8b6"));
+    targets.forEach(([x, y]) => disc(x, y, 0.5, "#3cd7e1"));
+    g.fillStyle = "#fff"; g.fillRect(-.5, -.35, 1.0, .7);
+    g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = .06; g.strokeRect(sx - 2.5, sy - 2.5, 5, 5);
+    disc(sx, sy, 0.42, "#ff8a5c");
+  }
+  document.querySelectorAll(".keys .button").forEach((b) => {
+    const go = (e) => { e.preventDefault(); wish = b.dataset.k.split(",").map(Number); }, stop = () => { wish = [0, 0]; };
+    b.onpointerdown = go; b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+  });
+  get("land").onclick = () => {
+    const onRover = Math.hypot(sx, sy) < 1.1;
+    const onPad = pads.some(([x, y]) => Math.hypot(sx - x, sy - y) < 1.5);
+    const onSlope = slopes.some(([x, y]) => Math.hypot(sx - x, sy - y) < 2.0);
+    get("answer").textContent = onRover ? `Docked on the rover! Charging... battery ${bat.toFixed(0)}%.` : onPad ? `Safe touchdown on a flat pad! Battery left: ${bat.toFixed(0)}%.` : onSlope ? "Tipped over on a steep slope! Brightness alone wasn't flat." : `Rough canyon floor (${bat.toFixed(0)}% battery). Look for a flat pad.`;
+  };
+  get("reset").onclick = init;
+  function tick(clock) { const dt = Math.min(50, clock - old) / 1000; old = clock; step(dt); draw(); requestAnimationFrame(tick); }
+  init(); requestAnimationFrame(tick);
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#start">Start</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#topics">Topics</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="start">Start</h2>
+<p>You need ROS 2 Humble or newer (on Ubuntu or inside <code>ros:humble</code>):</p>
+<pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
+python3 canyon.py rover/launch.py
+</code></pre>
+<p>Open <code>replay.html</code> in your browser afterwards. Our starter flies out in a straight line until its battery dies and drops onto the first rock underneath.</p>
+<h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
+<p><code>canyon.py</code> simulates the canyon, wind, scout flight, rover driving, and the radio link. In <code>rover/</code> you&rsquo;ll find two separate nodes and <code>launch.py</code>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scout.py</code></td>
+<td>flies the aerial scout using <code>/scout/*</code> topics only</td>
+</tr>
+<tr>
+<td><code>rover.py</code></td>
+<td>drives the ground rover using <code>/rover/*</code> topics only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both nodes may talk to each other <strong>only</strong> via <code>/radio/tx</code> and <code>/radio/rx</code> (we check in the secret test that they don&rsquo;t share files or memory).</p>
+<h2 id="topics">Topics</h2>
+<p>The canyon is <code>40 x 40</code> m (<code>x, y</code> in <code>[-20, 20]</code>). Both machines start at <code>(0, 0)</code> facing <code>+x</code>.</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell">Clock</td><td role="cell" data-label="What it is">canyon time</td></tr>
+<tr role="row"><td role="cell"><code>/scout/down_cam</code></td><td role="cell">Image</td><td role="cell" data-label="What it is"><code>48 x 48</code> RGB patch (<code>6 x 6</code> m ground view below the scout)</td></tr>
+<tr role="row"><td role="cell"><code>/scout/flow</code></td><td role="cell">TwistStamped</td><td role="cell" data-label="What it is">body-frame ground velocity (<code>m/s</code>), with wind drift and noise</td></tr>
+<tr role="row"><td role="cell"><code>/scout/imu</code></td><td role="cell">Imu</td><td role="cell" data-label="What it is">scout yaw rate (<code>angular_velocity.z</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/scout/alt</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">height above ground (<code>m</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/scout/battery</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">scout battery (<code>0</code> to <code>100</code> %)</td></tr>
+<tr role="row"><td role="cell"><code>/scout/cmd_vel</code></td><td role="cell">Twist</td><td role="cell" data-label="What it is"><strong>from scout</strong>: <code>linear.{x,y,z}</code> and <code>angular.z</code></td></tr>
+<tr role="row"><td role="cell"><code>/scout/land</code></td><td role="cell">Bool</td><td role="cell" data-label="What it is"><strong>from scout</strong>: <code>true</code> to touch down here, <code>false</code> to lift off again</td></tr>
+<tr role="row"><td role="cell"><code>/rover/scan</code></td><td role="cell">LaserScan</td><td role="cell" data-label="What it is">90 beams (<code>0</code> to <code>10</code> m) around the ground rover</td></tr>
+<tr role="row"><td role="cell"><code>/rover/wheels</code></td><td role="cell">Odometry</td><td role="cell" data-label="What it is">rover speed and turning, with loose-sand slip</td></tr>
+<tr role="row"><td role="cell"><code>/rover/imu</code></td><td role="cell">Imu</td><td role="cell" data-label="What it is">rover yaw rate (<code>angular_velocity.z</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/rover/battery</code></td><td role="cell">Float32</td><td role="cell" data-label="What it is">rover main battery (<code>%</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/rover/cmd_vel</code></td><td role="cell">Twist</td><td role="cell" data-label="What it is"><strong>from rover</strong>: <code>linear.x</code> (<code>&lt;= 1.0</code> m/s) and <code>angular.z</code></td></tr>
+<tr role="row"><td role="cell"><code>/radio/tx</code> &amp; <code>/rx</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>64-byte packets</strong>, max 2 Hz, dropped beyond <code>20 m</code> (closer in <code>--hard</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/report/targets</code></td><td role="cell">String</td><td role="cell" data-label="What it is"><strong>from you</strong>: JSON list <code>[[x, y], ...]</code> of target coordinates you found</td></tr>
+</tbody></table></div>
+<h2 id="how-we-count">How we count</h2>
+<p>A mission brings up to 100 points:</p>
+<ul>
+<li><strong>40 points</strong> for target coordinates within <code>1.8 m</code> of the 4 true targets (<code>-5</code> per false extra)</li>
+<li><strong>25 points</strong> for at least one safe landing on a flat pad (<code>slope &lt; 7°</code>, clear of boulders)</li>
+<li><strong>25 points</strong> for an autonomous power transfer (landing within <code>1.0 m</code> of the rover after dropping below <code>75 %</code> and recharging <code>+15 %</code> or more)</li>
+<li><strong>10 points</strong> for finishing cleanly within <code>180</code> seconds</li>
+<li><strong>Penalties</strong>: <code>-4</code> per boulder hit by the rover, <code>-15</code> for tipping on an unsafe landing, <code>-20</code> if the scout drains to <code>0 %</code> mid-air</li>
+</ul>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>Some slopes look smooth in brightness, but shade gradients reveal steep angles. Test both texture variance and directional slope before landing!</li>
+<li>Watch the wind: <code>/scout/flow</code> drifts slightly with wind and noise. Re-anchoring to the rover when you meet resets drift.</li>
+<li>Keep radio packets tiny and compact (e.g. <code>"S:x,y"</code> or <code>"T:x,y"</code>). Anything over 64 bytes is cut off.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your folder with <code>launch.py</code> and everything it starts, plus your <code>EXPERIMENT.md</code> and prompts as explained in <a href="rules.html">the rules</a>.</p></article><aside><a class="button" href="files/iroc-swarm.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Our secret canyon maps in ROS 2</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret ROS 2 test, and 10 for an experiment of your own. <a href="missions.html#how-they-are-judged">See how it works</a></dd></dl></aside></div>
+<div class="next"><p>You made it out of the canyon. One last shield to build before the crew can dock.</p><a class="button" href="lunabotics-dig.html">Next chapter: Before the solar flare</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

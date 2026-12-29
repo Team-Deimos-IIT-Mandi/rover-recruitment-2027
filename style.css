@@ -97,10 +97,12 @@ section.shot { padding: 0; }
 /* below the winter scene */
 .after { padding: 40px 0 0; }
 .nights { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 40px; }
+.nights.three { grid-template-columns: repeat(3, 1fr); }
 .nights a { text-decoration: none; display: block; } .nights a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
 .nights img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #161616; }
 .nights h3 { font-size: 24px; margin: 16px 0 6px; } .nights p { margin: 0; max-width: 56ch; } .nights .facts { color: var(--soft); font-size: 14px; margin-top: 8px; }
 .route.loose li:not(:last-child)::after { display: none; }
+.route.loose.three ol { grid-template-columns: repeat(2, 1fr) max-content; }
 
 /* points and week */
 .points { display: grid; grid-template-columns: max-content 1fr; gap: 26px 30px; margin: 0; max-width: 900px; align-items: start; }
@@ -242,6 +244,7 @@ footer .page { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: 
   .route span { display: none; } .route a { padding: 0; } .route b { width: 44px; height: 44px; line-height: 44px; margin: 0; }
   .route li:not(:last-child)::after { left: 44px; top: 20px; } .route .been::after { top: 13px !important; }
   .route.loose ol { grid-template-columns: repeat(4, 44px); justify-content: space-between; }
+  .route.loose.three ol { grid-template-columns: repeat(3, 44px); }
   .sheet h2 { font-size: 27px; margin-top: 60px; } .sheet h3 { font-size: 19px; } .sheet li { margin: 10px 0; } .sheet ul, .sheet ol { padding-left: 1.35em; }
   .sheet pre { margin-inline: -16px; padding: 16px; font-size: 14px; } .sheet code { font-size: .94em; } .sheet pre code { font-size: 1em; }
   .jump { padding-inline: 16px; }

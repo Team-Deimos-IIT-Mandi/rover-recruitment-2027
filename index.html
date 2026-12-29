@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
 <main>
 <div class="landing">
   <div class="mars" role="img" aria-label="Our rover on Mars at night, drawn with letters. Its arm is raised."><pre class="sky">
@@ -931,6 +931,65 @@
   <p class="buttons"><a class="button" href="winter.html">How the winter works</a></p>
 </div></section>
 
+<section class="shot" id="the-way-home" style="--x: 50%">
+  <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/missions-tall.webp"><img src="film/missions.webp" alt="" width="1600" height="670" loading="lazy"></picture></div>
+  <div class="page over">
+    <div class="name">
+      <h2>Outside the cave, the sun is rising again.</h2>
+      <p class="say earth"><b>Earth</b> <span>Winter is over. The launch window opens in three days.</span></p>
+      <p class="say rover"><b>Rover</b> <span>I can see the sky again—and something up there isn&rsquo;t answering.</span></p>
+    </div>
+    <div class="tell">
+      <p>Your rover survived the frost, the dark, a broken wheel, and the cave. Now spring reaches Mars, and with it one last chance to bring everything home. Three real space missions—inspired by JAXA Kibo-RPC, ISRO IRoC-U, and NASA Lunabotics—all run on ROS 2 and form the final leg of the rescue.</p>
+    </div>
+  </div>
+</section>
+<ol class="film">
+<li class="shot" id="the-relay-in-orbit" style="--x: 60%">
+  <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/kibo-inspection-tall.webp"><img src="film/kibo-inspection.webp" alt="" width="1600" height="670" loading="lazy"></picture></div>
+  <div class="page over">
+    <div class="name">
+      <h3>The relay in orbit</h3>
+      <p class="say rover"><b>Rover</b> <span>The sun is up, and I can see the relay station overhead—but the link is dead.</span></p>
+      <p class="say earth"><b>Earth</b> <span>Its hull is leaking. Borrow the inspector drone up there, stay clear of the Keep-Out Zones, and bring our relay back.</span></p>
+    </div>
+    <div class="tell">
+      <p>Before your rover can call home, the orbital transfer station carrying the Mars uplink has to be saved. Thread a free-flying inspector past Keep-Out Zones, read AR bay plates through a noisy camera, pinpoint the leak with its laser, and restore the link in three minutes.</p>
+      <p class="go"><a class="button" href="kibo-inspection.html">Mission 10: Kibo inspection (JAXA Kibo-RPC)</a> <span>Runs in ROS 2 Humble inside our isolated container.</span></p>
+    </div>
+  </div>
+</li>
+<li class="shot" id="the-sky-above-the-canyon" style="--x: 55%">
+  <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/iroc-swarm-tall.webp"><img src="film/iroc-swarm.webp" alt="" width="1600" height="670" loading="lazy"></picture></div>
+  <div class="page over">
+    <div class="name">
+      <h3>The sky above the canyon</h3>
+      <p class="say rover"><b>Rover</b> <span>The link is back—and something just dropped out of the clouds above the canyon.</span></p>
+      <p class="say earth"><b>Earth</b> <span>Your eyes in the air. Neither of you has GPS—guide each other out, and don&rsquo;t let its battery die before it lands back on your deck.</span></p>
+    </div>
+    <div class="tell">
+      <p>The winter cave opened into a fractured Martian canyon with no GPS and steep false ridges. An aerial scout joins your rover to map the extraction beacons and find flat ground—speaking only in tiny 64-byte radio packets until it must return to your rover to recharge.</p>
+      <p class="go"><a class="button" href="iroc-swarm.html">Mission 11: Canyon swarm (ISRO IRoC-U)</a> <span>Two separate ROS 2 nodes in ROS 2 Humble.</span></p>
+    </div>
+  </div>
+</li>
+<li class="shot" id="before-the-solar-flare" style="--x: 50%">
+  <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/lunabotics-dig-tall.webp"><img src="film/lunabotics-dig.webp" alt="" width="1600" height="670" loading="lazy"></picture></div>
+  <div class="page over">
+    <div class="name">
+      <h3>Before the solar flare</h3>
+      <p class="say earth"><b>Earth</b> <span>A solar flare is hours out. The lunar staging shelter has to be buried before your crew can dock.</span></p>
+      <p class="say rover"><b>Rover</b> <span>Every scoop pulls me deeper into the dust—let&rsquo;s finish the shield.</span></p>
+    </div>
+    <div class="tell">
+      <p>Out of the canyon, one last hurdle stands between the rescue crew and home. Space-weather satellites spot an incoming solar flare, and the lunar south pole staging shelter still needs its regolith shield. Drive a heavy digger across craters, dodge buried rocks that trip motor breakers, and haul loaded trips under wheel slip.</p>
+      <p class="go"><a class="button" href="lunabotics-dig.html">Mission 12: The lunar dig (NASA Lunabotics)</a> <span>Runs in ROS 2 Humble with full load-slip dynamics.</span></p>
+    </div>
+  </div>
+</li>
+</ol>
+<div class="page after"><p class="buttons"><a class="button" href="missions.html">How the way home works (ROS 2 missions)</a></p></div>
+
 <section id="ai"><div class="page">
   <h2>Please do use AI</h2>
   <div class="two">
@@ -950,7 +1009,7 @@
     <dt>10</dt><dd><i style="width:25%"></i>Our secret tests. Up to 2 for each challenge.</dd>
   </dl>
   <p class="text">You don&rsquo;t need any experience with robots. And if your program loses but you can tell us exactly why, that&rsquo;s worth more to us than a winner you can&rsquo;t explain.</p>
-  <p class="text">Did you also do a chapter of the long winter? It can bring you up to 20 points on top.</p>
+  <p class="text">Did you also do a chapter of the long winter or one of the ROS 2 missions on the way home? It can bring you up to 20 points on top.</p>
 </div></section>
 
 <section id="days"><div class="page">
@@ -997,6 +1056,6 @@
 <script src="demos/film.js"></script>
 
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
 </body>
 </html>

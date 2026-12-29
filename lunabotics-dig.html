@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the solar flare (The lunar dig (NASA Lunabotics)), Team Deimos</title>
+<meta name="description" content="Chapter 12 (The lunar dig (NASA Lunabotics)), an official ROS 2 mission challenge by Team Deimos of IIT Mandi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" style="--x: 50%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/lunabotics-dig-tall.webp"><img src="film/lunabotics-dig.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>Before the solar flare</h1><p class="which">Challenge 12: The lunar dig (NASA Lunabotics)</p>
+<p class="say earth"><b>Earth</b> <span>A solar flare is hours out. The lunar staging shelter has to be buried before your crew can dock.</span></p>
+<p class="say rover"><b>Rover</b> <span>Every scoop pulls me deeper into the dust—let&rsquo;s finish the shield.</span></p></div></div></div>
+<nav class="route page loose three" aria-label="Chapters"><ol><li><a href="kibo-inspection.html"><b>10</b> <span>The relay in orbit</span></a></li><li><a href="iroc-swarm.html"><b>11</b> <span>The sky above the canyon</span></a></li><li><a href="lunabotics-dig.html" aria-current=page><b>12</b> <span>Before the solar flare</span></a></li></ol></nav>
+<div class="page story"><p>You made it out of the canyon—just as space-weather satellites spot a massive solar flare hours away.</p>
+<p>Before the return crew can dock at the lunar south pole staging base, its shelter still needs a protective regolith shield. Your rover&rsquo;s ROS 2 stack is uploaded to the heavy lunar excavator on site: cross a field of boulders and craters, dig dense lunar soil without burning out the motor breakers on buried rocks, haul the heavy load back through loose dust, and dump it into the hopper before your Watt-hours run out.</p>
+<p>Every scoop makes your rover heavier, and the dust slips more under your wheels the fuller your hopper gets. Seal the shelter in time.</p></div>
+<div class="demo"><div class="page"><h2>Dig lunar regolith, watch for buried rocks, and haul the load back to the hopper.</h2>
+<div class="pair">
+  <canvas id="moon" class="cave" style="background:#26272b" role="img" aria-label="Lunar excavation yard with craters, boulders, dig zone, and hopper"></canvas>
+  <div>
+    <div class="keys"><button class="button light" data-k="0,1">Turn left</button><button class="button" data-k="1,0">Forward</button><button class="button light" data-k="0,-1">Turn right</button><button class="button light" id="dig">Lower blade</button><button class="button light" data-k="-1,0">Reverse</button><button class="button" id="dump">Dump</button></div>
+    <p class="answer" id="answer" role="status">Drive right into the orange dig zone, lower the blade, and haul back to the green hopper. Notice how heavy loads slip!</p>
+  </div>
+</div>
+<script>
+"use strict";
+(() => {
+  const get = (id) => document.getElementById(id), cv = get("moon"), g = cv.getContext("2d");
+  const sat = new Image(); sat.src = "images/lunabotics-dig.webp";
+  let x = -9, y = 0, h = 0, kg = 0, dumped = 0, digging = false, wish = [0, 0], old = 0;
+  const craters = [[-3, 2.5, 1.1], [0.5, -2.2, 1.2]], rocks = [[-4.5, -1.8, .55], [-1, 1.4, .6], [2, .6, .5]], buried = [[7, 2], [8.5, -2.5]];
+  function step(dt) {
+    const slip = Math.max(0.4, 1 - 0.022 * kg - (digging ? 0.2 : 0));
+    h += wish[1] * 1.8 * (1 - 0.01 * kg) * dt;
+    x = Math.max(-11.4, Math.min(11.4, x + wish[0] * 3.2 * slip * Math.cos(h) * dt));
+    y = Math.max(-7.4, Math.min(7.4, y + wish[0] * 3.2 * slip * Math.sin(h) * dt));
+    if (digging && x > 4.5 && x < 10.5 && Math.abs(wish[0]) > 0) {
+      const hitRock = buried.some(([rx, ry]) => Math.hypot(x - rx, y - ry) < 1.0);
+      kg = Math.min(25, kg + (hitRock ? 1.5 : 6.0) * dt);
+      if (hitRock) get("answer").textContent = "Buried rock! Current spiked—lift your blade before the breaker trips.";
+    }
+  }
+  function draw() {
+    const by = window.devicePixelRatio || 1, w = cv.clientWidth;
+    if (cv.width !== Math.round(w * by)) { cv.width = Math.round(w * by); cv.height = Math.round(w * by * 2 / 3); }
+    const k = cv.width / 24; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    if (sat.complete && sat.naturalWidth) { g.globalAlpha = 0.55; g.drawImage(sat, 0, 0, cv.width, cv.height); g.globalAlpha = 1; }
+    g.setTransform(k, 0, 0, -k, cv.width / 2, cv.height / 2);
+    g.fillStyle = "rgba(255,138,92,.14)"; g.fillRect(4.5, -5.5, 6, 11);
+    g.strokeStyle = "#ff8a5c"; g.lineWidth = .05; g.strokeRect(4.5, -5.5, 6, 11);
+    const disc = (a, b, r, c) => { g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = c; g.fill(); };
+    craters.forEach(([a, b, r]) => disc(a, b, r, "#141518"));
+    rocks.forEach(([a, b, r]) => disc(a, b, r, "#7b808a"));
+    disc(-9.5, 0, 1.1, "#4a9");
+    g.translate(x, y); g.rotate(h); g.fillStyle = "#fff"; g.fillRect(-.45, -.3, .9, .6);
+    g.fillStyle = digging ? "#ff8a5c" : "#888"; g.fillRect(.25, -.2, .2, .4);
+  }
+  document.querySelectorAll(".keys [data-k]").forEach((b) => {
+    const go = (e) => { e.preventDefault(); wish = b.dataset.k.split(",").map(Number); }, stop = () => { wish = [0, 0]; };
+    b.onpointerdown = go; b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+  });
+  get("dig").onclick = () => { digging = !digging; get("dig").textContent = digging ? "Raise blade" : "Lower blade"; get("dig").setAttribute("aria-pressed", digging); };
+  get("dump").onclick = () => {
+    if (Math.hypot(x + 9.5, y) < 1.3 && kg > 0) { dumped += kg; kg = 0; get("answer").textContent = `Dumped! Shield total: ${dumped.toFixed(1)} kg.`; }
+    else get("answer").textContent = `Hopper holds ${kg.toFixed(1)} kg (dumped ${dumped.toFixed(1)} kg). Park on the green hopper first.`;
+  };
+  function tick(clock) { const dt = Math.min(50, clock - old) / 1000; old = clock; step(dt); draw(); requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+})();
+</script>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#start">Start</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#topics">Topics</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="start">Start</h2>
+<p>You need ROS 2 Humble or newer (on Ubuntu or inside <code>ros:humble</code>):</p>
+<pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
+python3 lunaryard.py rover/launch.py
+</code></pre>
+<p>Open <code>replay.html</code> in your browser afterwards. Our starter plunges straight ahead with its blade all the way down, hits the first boulder, and never brings back a single kilogram.</p>
+<h2 id="whats-in-the-folder">What&rsquo;s in the folder</h2>
+<p><code>lunaryard.py</code> simulates the lunar yard, craters, buried rocks, load-dependent wheel slip, and battery budget. In <code>rover/</code> you&rsquo;ll find <code>digger.py</code> and <code>launch.py</code>. You can add more nodes or write in C++—only <code>launch.py</code> is started.</p>
+<h2 id="topics">Topics</h2>
+<p>The yard runs from <code>x = -12</code> to <code>12</code> m and <code>y = -8</code> to <code>8</code> m. You start at the hopper <code>(-9.5, 0)</code> facing <code>+x</code>.</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Topic</th><th role="columnheader">Type</th><th role="columnheader">What it is</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>/clock</code></td><td role="cell" data-label="Type">Clock</td><td role="cell" data-label="What it is">yard time (<code>180</code> seconds max)</td></tr>
+<tr role="row"><td role="cell"><code>/scan</code></td><td role="cell" data-label="Type">LaserScan</td><td role="cell" data-label="What it is"><code>120</code> beams around the rover (<code>10</code> m range), seeing boulders and crater rims</td></tr>
+<tr role="row"><td role="cell"><code>/wheels</code></td><td role="cell" data-label="Type">Odometry</td><td role="cell" data-label="What it is">wheel speed and turn rate (overestimates speed when loaded or digging in dust)</td></tr>
+<tr role="row"><td role="cell"><code>/imu</code></td><td role="cell" data-label="Type">Imu</td><td role="cell" data-label="What it is">yaw rate (<code>angular_velocity.z</code>) and vibration/tilt (<code>linear_acceleration</code>)</td></tr>
+<tr role="row"><td role="cell"><code>/arm/status</code></td><td role="cell" data-label="Type">Vector3</td><td role="cell" data-label="What it is"><code>[dig_depth, motor_current_amps, hopper_kg]</code> (<code>max 25</code> kg)</td></tr>
+<tr role="row"><td role="cell"><code>/power</code></td><td role="cell" data-label="Type">Vector3</td><td role="cell" data-label="What it is"><code>[bus_voltage, wh_used, breaker_lockout_sec]</code> (<code>budget 120</code> Wh)</td></tr>
+<tr role="row"><td role="cell"><code>/goal_zones</code></td><td role="cell" data-label="Type">String</td><td role="cell" data-label="What it is">JSON (<code>TRANSIENT_LOCAL</code>) with <code>hopper</code>, <code>dig_zone</code>, <code>wh_budget</code></td></tr>
+<tr role="row"><td role="cell"><code>/cmd_vel</code></td><td role="cell" data-label="Type">Twist</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>linear.x</code> (<code>&lt;= 0.9</code> m/s) and <code>angular.z</code> (<code>&lt;= 1.3</code> rad/s)</td></tr>
+<tr role="row"><td role="cell"><code>/dig_depth</code></td><td role="cell" data-label="Type">Float32</td><td role="cell" data-label="What it is"><strong>from you</strong>: blade depth from <code>0.0</code> (raised) to <code>1.0</code> (deep dig)</td></tr>
+<tr role="row"><td role="cell"><code>/dump</code></td><td role="cell" data-label="Type">Bool</td><td role="cell" data-label="What it is"><strong>from you</strong>: <code>true</code> to empty the hopper when parked at the dump bin</td></tr>
+</tbody></table></div>
+<h2 id="how-we-count">How we count</h2>
+<p>A run brings up to 100 points:</p>
+<ul>
+<li><strong>75 points</strong> for regolith deposited into the hopper (<code>45 kg</code> earns the full <code>75</code> points)</li>
+<li><strong>15 points</strong> for saving battery Watt-hours (once at least <code>10 kg</code> is delivered)</li>
+<li><strong>10 points</strong> for a clean run with zero collisions, crater tips, or breaker trips</li>
+<li><strong>Penalties</strong>: <code>-5</code> per boulder hit, <code>-10</code> per crater rim fall, <code>-8</code> per motor breaker trip (<code>&gt; 40 A</code> for <code>0.6 s</code> locks the rover for <code>10 s</code>)</li>
+</ul>
+<h2 id="a-few-tips">A few tips</h2>
+<ul>
+<li>Your wheel encoders don&rsquo;t know how full your hopper is. Compensate for load-dependent slip, or use landmarks and your gyro when returning to the hopper.</li>
+<li>Buried rocks hide under the regolith in the dig zone. Watch <code>/arm/status.y</code> (motor current) and lift the blade at once when it spikes.</li>
+<li>Try <code>python3 lunaryard.py rover/launch.py --hard</code>: deeper dust, more craters, and harder subsurface rocks.</li>
+</ul>
+<h2 id="what-you-hand-in">What you hand in</h2>
+<p>Your folder with <code>launch.py</code> and everything it starts, plus your <code>EXPERIMENT.md</code> and prompts as explained in <a href="rules.html">the rules</a>.</p></article><aside><a class="button" href="files/lunabotics-dig.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Our secret lunar yard runs in ROS 2</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret ROS 2 test, and 10 for an experiment of your own. <a href="missions.html#how-they-are-judged">See how it works</a></dd></dl></aside></div>
+<div class="next"><p>The shelter is sealed, and the rescue ship docks. Welcome home.</p><a class="button" href="rules.html#what-you-hand-in">Hand in your work</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="winter.html">Winter</a><a href="missions.html">Missions</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span></span></div></footer>
+</body>
+</html>

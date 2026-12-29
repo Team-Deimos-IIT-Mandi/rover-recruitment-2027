@@ -59,6 +59,7 @@
   const button = document.createElement("button"); button.type = "button"; button.className = "sound";
   const label = () => { button.textContent = sound.on ? "Turn sound off" : "Turn sound on"; button.setAttribute("aria-pressed", sound.on); };
   async function get(name) {
+    if (!name) return null;
     if (!sound.voices[name]) sound.voices[name] = fetch(`sound/${name}.mp3`).then((a) => a.arrayBuffer()).then((b) => new Promise((ok, no) => sound.box.decodeAudioData(b, ok, no))).then((b) => (sound.voices[name].ready = b)).catch(() => { delete sound.voices[name]; return null; });   // next time again
     return sound.voices[name];
   }
@@ -87,7 +88,7 @@
     sound.on = true; label(); const s = scenes.find((x) => x.on);
     bed(s ? s.bed : first);
     for (const x of scenes) x.said = false;                  // now everybody may say it aloud
-    if (s) Promise.all(s.lines.map((p) => get(p.dataset.voice))).then(() => { if (s.on && sound.on) talk(s); });
+    if (s) Promise.all(s.lines.filter((p) => p.dataset.voice).map((p) => get(p.dataset.voice))).then(() => { if (s.on && sound.on) talk(s); });
   }
   function wake() {                                          // on the first page browsers wait for a click, so we ask until it plays
     if (!sound.wanted || document.hidden || (sound.on && sound.box.state === "running")) return;
