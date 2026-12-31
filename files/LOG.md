@@ -50,7 +50,7 @@ Just write as you'd tell a friend. Short sentences are fine, and half a page for
 - Where was the AI wrong (number of the prompt), how did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
-## The long winter (only if you did one of its chapters)
+## The long winter or the way home (only if you did one of these chapters)
 
 - Which chapter, and why this one?
 - What was my experiment? (The page itself goes into `EXPERIMENT.md`.)

@@ -36,7 +36,7 @@ AI tools I used: ...
 | --- | --- | --- | --- |
 | 1 | | | |
 
-## The long winter (only if you did one of its chapters)
+## The long winter or the way home (only if you did one of these chapters)
 
 | No. | Tool | My prompt, word for word | What I did with the answer |
 | --- | --- | --- | --- |
