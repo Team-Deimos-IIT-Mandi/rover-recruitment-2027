@@ -61,7 +61,7 @@ on Earth nobody knows yet where it&rsquo;s standing. How do you show us what it 
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>You decide what&rsquo;s worth sending. Just to give you a feeling for it: this sentence alone already takes up 81 bytes.</p>
 <p>Write two functions in <code>codec.py</code>:</p>
 <ul>
@@ -86,6 +86,44 @@ python try_it.py
 makes everything tiny, so you can hardly recognise anything. That&rsquo;s where you come in.</p>
 <p>In <code>photos/</code> you&rsquo;ll find two albums, with the right answers in <code>answers.json</code>. We took the secret album in the
 same area, but from other places.</p>
+<h2 id="your-first-30-minutes">Your first 30 minutes</h2>
+<p><strong>This is the only one of the five challenges that needs a library</strong>, and you don&rsquo;t have to learn all of it. Nobody here
+knows Pillow by heart. Six commands are enough to begin with:</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">What you want</th><th role="columnheader">How Pillow does it</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">open a photo</td><td role="cell"><code>photo = Image.open('photo.jpg')</code></td></tr>
+<tr role="row"><td role="cell">make it smaller</td><td role="cell"><code>small = photo.resize((24, 18))</code></td></tr>
+<tr role="row"><td role="cell">read one pixel</td><td role="cell"><code>red, green, blue = small.getpixel((4, 6))</code></td></tr>
+<tr role="row"><td role="cell">make a new picture</td><td role="cell"><code>picture = Image.new('RGB', (1280, 720), 'white')</code></td></tr>
+<tr role="row"><td role="cell">draw on it</td><td role="cell"><code>pen = ImageDraw.Draw(picture)</code>, and then <code>pen.rectangle(...)</code> or <code>pen.ellipse(...)</code></td></tr>
+<tr role="row"><td role="cell">save it</td><td role="cell"><code>picture.save('picture.png')</code></td></tr>
+</tbody></table></div>
+<p><code>pillow_basics.py</code> does all six, one after the other. Run it, change a number and look at what happens.</p>
+<div class="try" data-try="pillow"></div>
+
+<p><strong>Don&rsquo;t want to learn even that?</strong> Then use our <code>easy_picture.py</code>. It has six simple functions such as <code>colour_at(picture, x, y)</code>
+and <code>draw_circle(picture, x, y, size, colour)</code>, and Pillow stays hidden inside. Everybody may use it, and it doesn&rsquo;t cost
+you any points.</p>
+<p>Now to the challenge itself:</p>
+<ol>
+<li>
+<p>Start our halfway example:</p>
+<pre><code>python try_it.py --codec codec_boxes.py
+</code></pre>
+<p>It doesn&rsquo;t send a photo. It cuts the photo into boxes, looks for dark ones (rocks) and for blue, green and red ones
+(things), and sends only their numbers.</p>
+<div class="try" data-try="codec"></div>
+</li>
+<li>
+<p>Look at <code>result.html</code>. What&rsquo;s wrong? You&rsquo;ll often see a long black stripe at the top of the ground. There&rsquo;s no rock, the
+   ground is just dark there. And in photo 3 of the first album, a green flag arrives in blue.</p>
+</li>
+<li>In <code>codec_boxes.py</code>, find <code>if red &lt; 105</code>. That&rsquo;s how dark a rock has to be. Change the number to 95, run it again and
+   compare. Which stripes are gone, and did you lose a rock?</li>
+<li>Write two sentences into your <a href="files/LOG.md">LOG.md</a>: what you changed, and the number before and after. <strong>That&rsquo;s already an attempt.</strong></li>
+</ol>
+<p><strong>And then?</strong> It only uses about 220 of your 1000 bytes. It doesn&rsquo;t say yet whether a thing is a flag, a crate, a barrel or
+a solar panel. How could you see that from its boxes? When you&rsquo;re happy with it, call it <code>codec.py</code> and hand it in together with <code>easy_picture.py</code>.</p>
 <h2 id="a-few-tips">A few tips</h2>
 <ul>
 <li>An AI will probably suggest a better picture format. Go ahead and try it, and then look closely at what
@@ -103,6 +141,7 @@ same area, but from other places.</p>
 <div class="next"><p>Now we can see which way is clear. Time to start the engines.</p><a class="button" href="delay-drive.html">Next chapter: The first drive</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
+<script src="demos/run.js"></script>
 </main>
 <footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>

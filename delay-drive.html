@@ -50,7 +50,7 @@ would in a video game, you&rsquo;ll hit a rock that you won&rsquo;t even see unt
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#some-ideas-to-get-you-going">Some ideas to get you going</a><a href="#a-few-tips">A few tips</a><a href="#how-we-test-it-with-you">How we test it with you</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#some-ideas-to-get-you-going">Some ideas to get you going</a><a href="#a-few-tips">A few tips</a><a href="#how-we-test-it-with-you">How we test it with you</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="your-task">Your task</h2>
 <p>Build a cockpit that lets people drive fast anyway. The rover itself stays as it is.</p>
 <h2 id="start">Start</h2>
 <p>Open <code>index.html</code> in Chrome, Edge or Firefox, press Start and drive with the arrow keys. Please suffer through one
@@ -61,6 +61,30 @@ round before you build anything. It really helps to feel the problem first.</p>
 explains everything the rover tells you. Whenever you&rsquo;ve changed something, reload the page to see it.</p>
 <p>Every course has a name, and the same name always gives you the same rocks. So type <code>practice</code>, <code>monday</code> or
 whatever you like into the field.</p>
+<h2 id="your-first-30-minutes">Your first 30 minutes</h2>
+<p>You don&rsquo;t need any library for this, and only a little JavaScript.</p>
+<ol>
+<li>Drive one round and write down your result.</li>
+<li>The picture says &ldquo;You&rsquo;d driven about 5 of 40 m by then&rdquo;. But where are you <strong>now</strong>? If you&rsquo;ve held the arrow key all the
+   time, you&rsquo;ve driven on for 5 seconds with 1.5 metres per second.</li>
+<li>
+<p>Open <code>cockpit.js</code>. Near the end you&rsquo;ll find <code>info.textContent = ...</code>, which goes over two lines. Put this right below it,
+   before the next <code>}</code>:</p>
+<pre><code>let now = picture.x;
+if (pressed.ArrowUp) {
+  now = now + 1.5 * 5;
+}
+info.textContent += " Now you're at about " + now.toFixed(1) + " m.";
+</code></pre>
+</li>
+<li>
+<p>Reload the page and drive. Below the picture you now see how far you really are.</p>
+</li>
+<li>Write two sentences into your <a href="files/LOG.md">LOG.md</a>: what you changed, and the number before and after. <strong>That&rsquo;s already an attempt.</strong></li>
+</ol>
+<p><strong>And then?</strong> Our line is only right if you&rsquo;ve held the key for five whole seconds. Remember every command and when you sent
+it, then you can do better. After that, don&rsquo;t write the place down but <strong>draw</strong> it: a small map with the rocks and your
+rover on it helps more than anything else.</p>
 <h2 id="some-ideas-to-get-you-going">Some ideas to get you going</h2>
 <p>You don&rsquo;t have to use any of these. They&rsquo;re just questions that we&rsquo;d ask ourselves:</p>
 <ul>

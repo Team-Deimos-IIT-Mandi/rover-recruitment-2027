@@ -52,7 +52,7 @@ won&rsquo;t know where it is any more.</p></div>
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#part-1-catch-the-liar-kaggle">Part 1</a><a href="#part-2-the-duel-detectorpy-against-liarpy">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#part-1-catch-the-liar-kaggle">Part 1</a><a href="#part-2-the-duel-detectorpy-against-liarpy">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>Every second your program gets one reading from each sensor, and it has to tell us who&rsquo;s lying. Then you find out
 how good your detector really is: you switch sides and build a liar that fools the detectors of the other
 participants.</p>
@@ -65,6 +65,25 @@ leaderboard. Download <code>test.csv</code> from the Kaggle competition and run<
 <pre><code>python lying.py submit test.csv
 </code></pre>
 <p>Then upload <code>submission.csv</code> to Kaggle. You&rsquo;ll be near the bottom for now, but you&rsquo;re in!</p>
+<h2 id="your-first-30-minutes">Your first 30 minutes</h2>
+<p>You don&rsquo;t need any library for this, just plain Python.</p>
+<ol>
+<li>Run <code>python lying.py score</code>. It says <code>average: 74.5</code>, and that your program often <strong>blames an honest one</strong>.</li>
+<li>Why? Look at the table in part 1: in dust, an honest camera shows too little. So your program blames the camera, but the
+   dust is guilty.</li>
+<li>
+<p>Open <code>detector.py</code> and put these three lines right below the line that starts with <code>middle =</code>:</p>
+<pre><code>        if around['dust'] &gt; 0.3:  # dusty: we don't judge the camera now
+            values = dict(values)
+            values['camera'] = middle
+</code></pre>
+<p>Copy the spaces in front as well: the <code>if</code> starts exactly below <code>middle</code>. The second line makes a copy, so that we don&rsquo;t change the real values.
+4. Run <code>python lying.py score</code> again. You should get <code>77.3</code>.
+5. Write two sentences into your <a href="files/LOG.md">LOG.md</a>: what you changed, and the number before and after. <strong>That&rsquo;s already an attempt.</strong></p>
+</li>
+</ol>
+<p><strong>And then?</strong> The table says something about the wheels as well: in loose sand they show too much, and then the motors need
+more <code>current</code>. Do the same for them. From how many amperes on? Try it. We got to 82 in this way.</p>
 <h2 id="part-1-catch-the-liar-kaggle">Part 1: catch the liar (Kaggle)</h2>
 <p>We have 40 drives for you. For every second, tell us who&rsquo;s lying: <code>gps</code>, for example, or <code>none</code> if they&rsquo;re all
 honest. Your score is the share of seconds that you get right. To learn from, you get 12 drives with the truth

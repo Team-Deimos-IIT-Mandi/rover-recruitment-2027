@@ -75,7 +75,7 @@ the same thing doesn&rsquo;t happen to yours.</p></div>
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#whats-in-the-table">What&rsquo;s in the table</a><a href="#part-1-solve-the-crashes-kaggle">Part 1</a><a href="#part-2-tell-the-story-of-your-rover">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#whats-in-the-table">What&rsquo;s in the table</a><a href="#part-1-solve-the-crashes-kaggle">Part 1</a><a href="#part-2-tell-the-story-of-your-rover">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>For each of these rovers you get the log of its last drive, which is a table with one line for every second. Find
 out <strong>what happened, when it began, and what only looks guilty.</strong> We&rsquo;ve already solved 80 crashes for you to
 learn from. The other 200 are waiting for you on Kaggle.</p>
@@ -93,6 +93,35 @@ learn from. The other 200 are waiting for you on Kaggle.</p>
 crashes from the big files as curves, run</p>
 <pre><code>python look.py test_logs.csv B007
 </code></pre>
+<h2 id="your-first-30-minutes">Your first 30 minutes</h2>
+<p>You don&rsquo;t need any library for this, just plain Python. You need <code>train_logs.csv</code> and <code>train_answers.csv</code> from Kaggle
+(tab &ldquo;Data&rdquo;) in this folder. They&rsquo;re the 80 crashes that we&rsquo;ve already solved.</p>
+<ol>
+<li>
+<p>See how good the first guess is:</p>
+<pre><code>python check.py train_logs.csv train_answers.csv
+</code></pre>
+<p>It says <code>24 of 100</code>. Look at the table below it: it gets every battery right, but it also says &ldquo;battery&rdquo; for almost
+everything else.
+2. What does a broken battery really look like? Look at one: <code>python look.py train_logs.csv A...</code>, with a number from
+   <code>train_answers.csv</code> that says <code>battery</code>. In all the healthy rovers, the voltage stays above 22. In these it doesn&rsquo;t.
+3. Open <code>first_guess.py</code> and replace the last two lines of <code>solve</code> with these. Copy the spaces in front as well:</p>
+<pre><code>    cause = 'wheel' if max(amperes) &gt; 10 else 'sand'  # sand is the most common one
+    begin = float(log[-1]['time']) - 25
+    for row in log:
+        if row['voltage'] and float(row['voltage']) &lt; 22:  # the first time that it's too low
+            return 'battery', float(row['time'])
+    return cause, begin
+</code></pre>
+</li>
+<li>
+<p>Run <code>check.py</code> again. You should get <code>44 of 100</code>, and all nine batteries are right, even their beginning.</p>
+</li>
+<li>Run <code>python first_guess.py test_logs.csv</code> and upload the new <code>submission.csv</code>. Then have a look at the leaderboard.</li>
+<li>Write two sentences into your <a href="files/LOG.md">LOG.md</a>: what you changed, and the number before and after. <strong>That&rsquo;s already an attempt.</strong></li>
+</ol>
+<p><strong>And then?</strong> Take the next word from the table in part 1. What does a computer look like that gets too hot? And which curve
+shows a rover that falls over? One <code>if</code> after the other, and <code>check.py</code> tells you each time if it helped.</p>
 <h2 id="whats-in-the-table">What&rsquo;s in the table</h2>
 <div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Column</th><th role="columnheader">Meaning</th></tr></thead>
 <tbody role="rowgroup">

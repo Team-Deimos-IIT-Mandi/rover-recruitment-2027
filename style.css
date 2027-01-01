@@ -297,3 +297,17 @@ footer .page { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: 
 @media (max-width: 560px) { .map { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line); margin-left: 7px; } .map li { border-top: 0; padding: 0 0 18px 24px; } .map li::before { top: 5px; left: -8px; } }
 .sheet img { margin: 16px 0; border: 1px solid var(--line); }
 .video { font-weight: 700; } .video::before { content: "\25B6"; display: inline-block; margin-right: 8px; color: var(--mars); text-decoration: none; } .sheet iframe { width: 100%; aspect-ratio: 16 / 9; margin: 14px 0 6px; border: 1px solid var(--line); background: #000; }
+
+/* Python right on the page (demos/run.js) */
+.try { margin: 24px 0; border: 2px solid var(--line); background: #000; } .try:empty, .try [hidden] { display: none; }
+.try .head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 2px solid var(--line); background: var(--shade); } .try .head b { margin-right: auto; overflow-wrap: anywhere; } .try .button, .guess .button { padding: 7px 14px; }
+.try .edit { display: grid; grid-template-columns: auto minmax(0, 1fr); max-height: 560px; }
+.try .edit pre, .try .edit textarea { margin: 0; padding: 14px 12px; border: 0; background: none; font: 14px/1.6 "JetBrains Mono", Consolas, Menlo, monospace; font-variant-ligatures: none; tab-size: 4; }
+.try .edit pre { overflow: hidden; height: 0; min-height: 100%; box-sizing: border-box; color: #8a8a8a; text-align: right; user-select: none; -webkit-user-select: none; border-right: 1px solid var(--line); } .try .edit mark { background: var(--mars); color: #000; }
+.try textarea { display: block; width: 100%; box-sizing: border-box; max-height: 560px; resize: none; color: var(--ink); white-space: pre; overflow: auto; } .try textarea:focus-visible { outline-offset: -3px; }
+.try .state { margin: 0; padding: 0 14px; color: var(--soft); } .try .state:not(:empty) { padding: 10px 14px; border-top: 1px solid var(--line); } .try .link { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.try .said { margin: 0; padding: 12px 14px; border: 0; border-top: 1px solid var(--line); background: var(--shade); max-height: 300px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.verdict { margin: 14px 0; padding: 12px 14px; border-left: 6px solid var(--mars); background: var(--shade); } .verdict.yes { border-color: #7fd08a; } .try .verdict { margin: 0; border-top: 1px solid var(--line); }
+.try .shown:not(:empty) { padding: 14px; border-top: 1px solid var(--line); display: grid; gap: 14px; } .try .shown img { display: block; width: 100%; height: auto; margin: 0; } .try .shown iframe { display: block; width: 100%; height: auto; aspect-ratio: 1.9; min-height: 230px; border: 0; background: #000; } .try .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guess { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; } .guess input { font: inherit; width: 11em; padding: 7px 10px; color: var(--ink); background: #000; border: 2px solid var(--line); border-radius: 0; } .guess .good { color: #7fd08a; font-weight: 700; }
+@media (max-width: 560px) { .try .edit pre, .try .edit textarea { padding: 12px 8px; } .try textarea { font-size: 16px !important; } .try .edit pre { font-size: 16px; } }

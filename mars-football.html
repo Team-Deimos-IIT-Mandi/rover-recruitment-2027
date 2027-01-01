@@ -27,7 +27,7 @@ a ball. You can guess what happens next.</p></div>
 <p>Red is where you start. Your job is to beat blue. <a href="demos/football-match.html">Open the match in the whole window</a></p>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-program">Your program</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#your-program">Your program</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>Two rovers play against two rovers for three minutes, and nobody steers them. That&rsquo;s your program&rsquo;s job. <strong>Both of
 your rovers run the same program, but they can&rsquo;t read each other&rsquo;s thoughts:</strong> in the whole match they may say
 only ten words to each other.</p>
@@ -40,6 +40,28 @@ python football.py my_rover.py rivals/keeper.py --level hard
 easily.</p>
 <p>We play the league on the level <strong>hard</strong>. There the camera only looks forwards, the wheels slip, and the GPS is
 off by half a metre. We&rsquo;d start on easy, though, to get to know the game first.</p>
+<h2 id="your-first-30-minutes">Your first 30 minutes</h2>
+<p>You don&rsquo;t need any library for this, just plain Python.</p>
+<ol>
+<li>Start the match above and watch the replay. Both of your rovers run after the ball, and nobody guards your goal.</li>
+<li>Make a copy of <code>my_rover.py</code> and call it <code>old_rover.py</code>.</li>
+<li>
+<p>Open <code>my_rover.py</code>. Put this right above the line <code>if ball is None:</code>. It keeps rover 2 near your goal until the ball comes close:</p>
+<pre><code>    if see['number'] == 2 and (ball is None or ball['distance'] &gt; 2):
+        distance, angle = direction_to(me, -5, 0)  # a point in front of our goal
+        if distance &gt; 0.5:
+            return {'forward': 1.0, 'turn': limit(angle / 40)}
+</code></pre>
+<p>Copy the spaces in front as well. The first <code>if</code> has to start exactly above the next one.
+4. Now measure it. Open a terminal in the folder <code>training</code> and let both play twenty matches:</p>
+<pre><code>python compare.py old_rover.py my_rover.py
+</code></pre>
+<p>With us, the old one had 16 goals and let in 67. The new one had 21 and let in only 53.
+5. Write two sentences into your <a href="files/LOG.md">LOG.md</a>: what you changed, and the number before and after. <strong>That&rsquo;s already an attempt.</strong></p>
+</li>
+</ol>
+<p><strong>And then?</strong> Change the <code>2</code> or the <code>-5</code> and measure again. Who should go to the ball if both of you are close to it?
+And once that works on easy, try <code>--level hard</code>.</p>
 <h2 id="your-program">Your program</h2>
 <p>We call <code>think(see)</code> in your <code>my_rover.py</code> ten times per second. This is what you get from us:</p>
 <div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader"></th><th role="columnheader"></th></tr></thead>

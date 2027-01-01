@@ -43,12 +43,26 @@ hand anything in.</strong> If a step looks too easy, just skip it.</p></div>
 <tr role="row"><td role="cell">You&rsquo;ve built a few programs of your own</td><td role="cell">Start with step 3, and take a look at step 6.</td></tr>
 <tr role="row"><td role="cell">ROS 2, robotics or machine learning</td><td role="cell">You don&rsquo;t need this. Go straight to the five chapters, and then pick an <a href="rules.html#do-you-want-more">optional one</a>.</td></tr>
 </tbody></table></div>
+<p><strong>And what do I need for the five chapters?</strong> Much less than most people think:</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Chapter</th><th role="columnheader">Language</th><th role="columnheader">Library</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">Mars Football</td><td role="cell">Python</td><td role="cell" data-label="Library">none</td></tr>
+<tr role="row"><td role="cell">The lying sensor</td><td role="cell">Python</td><td role="cell" data-label="Library">none</td></tr>
+<tr role="row"><td role="cell">Crash detective</td><td role="cell">Python</td><td role="cell" data-label="Library">none</td></tr>
+<tr role="row"><td role="cell">One-kilobyte photo</td><td role="cell">Python</td><td role="cell" data-label="Library">Pillow, and <a href="one-kilobyte-photo.html#your-first-30-minutes">six commands</a> are enough to begin with</td></tr>
+<tr role="row"><td role="cell">Drive with a delay</td><td role="cell">a little JavaScript</td><td role="cell" data-label="Library">none</td></tr>
+</tbody></table></div>
+<p>So please don&rsquo;t try to learn whole libraries first. Nobody knows them by heart, we look things up as well. NumPy, PyTorch and
+ROS 2 only come up in the optional chapters.</p>
 <p>After the training, we&rsquo;d do the chapters in this order: Mars Football, the lying sensor, crash detective,
 one-kilobyte photo, drive with a delay. That&rsquo;s from easy to hard. The story goes in another order, but that
 doesn&rsquo;t matter.</p>
 <p>And please don&rsquo;t worry about winning. Only 25 of our 100 points depend on how well your programs do. The other 75
 are for the mistakes you catch, for helping others, and for explaining your work to us.</p>
 <p>We guess that each step takes about an hour. Nobody has measured it yet, so tell us if we&rsquo;re wrong!</p>
+<p><strong>Nothing installed yet?</strong> On <a href="https://team-deimos-iit-mandi.github.io/rover-recruitment-2027/training.html">our website</a> you can do
+steps 0, 3, 4, 5 and 7 right on the page, even on a phone. It runs the program, and tells you if you&rsquo;ve solved it. For the first start it
+loads Python (about 7 MB), so you need to be online. What you write stays in your browser.</p>
 <p><strong>Do you like videos better?</strong> Most steps have one that goes with it. They aren&rsquo;t ours, and you don&rsquo;t have to watch them: everything
 you need is in the text. If you do, stop now and then and type along. You learn much more that way than by just watching.</p>
 <p>If you&rsquo;re new to Python, take one of these two first:</p>
@@ -126,6 +140,17 @@ delete one <code>)</code> and run it again. You&rsquo;ll get an error message, a
 <p>Always read it <strong>from the bottom up</strong>. Look for the line that ends the message: here it&rsquo;s <code>SyntaxError</code>, and it says that some
 brackets don&rsquo;t match. A few lines above it you&rsquo;ll find where: <code>line 24</code>. (It comes twice, because both of your rovers run the same
 program.) Then put the <code>)</code> back.</p>
+<p><strong>Something went wrong?</strong> These are the usual suspects:</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">The message</th><th role="columnheader">What to do</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>'python' is not recognized</code> or <code>command not found</code></td><td role="cell">Type <code>python3</code> or <code>py</code> instead. If that doesn&rsquo;t help, install Python again and tick &ldquo;Add Python to PATH&rdquo;.</td></tr>
+<tr role="row"><td role="cell"><code>can't open file ... No such file</code></td><td role="cell">Your terminal is in the wrong folder. Type <code>dir</code> (Windows) or <code>ls</code> (Mac, Linux): is the program in the list?</td></tr>
+<tr role="row"><td role="cell"><code>No module named 'PIL'</code></td><td role="cell">Pillow is missing: <code>python -m pip install pillow</code>. It&rsquo;s called Pillow, but programs call it PIL.</td></tr>
+<tr role="row"><td role="cell"><code>No module named 'draw'</code> or <code>'rover'</code></td><td role="cell">The program needs the files beside it. Run it in its own folder, and don&rsquo;t move it.</td></tr>
+<tr role="row"><td role="cell"><code>IndentationError</code></td><td role="cell">The spaces at the beginning of the line don&rsquo;t fit. Lines that belong together start at the same place.</td></tr>
+<tr role="row"><td role="cell"><code>SyntaxError</code></td><td role="cell">A bracket, a quotation mark or a <code>:</code> is missing, in this line or in the one above.</td></tr>
+<tr role="row"><td role="cell"><code>externally-managed-environment</code></td><td role="cell">On some Linux computers, pip isn&rsquo;t allowed to. Try <code>sudo apt install python3-pil</code> instead.</td></tr>
+</tbody></table></div>
 <p><strong>You&rsquo;re done when</strong> you&rsquo;ve seen a match, and an error doesn&rsquo;t scare you any more.</p>
 <h2 id="step-2-change-one-thing">Step 2: change one thing</h2>
 <p><strong>You&rsquo;ll learn:</strong> how to find out if a change really helped. <strong>It prepares you for:</strong> Mars Football.</p>
@@ -165,6 +190,8 @@ are rover 1 or 2. What could rover 2 do instead? <code>direction_to(me, -6, 0)</
 <p>Your rover has three thermometers, and one of them breaks. In the folder <code>training</code>, run</p>
 <pre><code>python step_3_sensors.py
 </code></pre>
+<div class="try" data-try="sensors"></div>
+
 <p>Open <code>curves.html</code>:</p>
 <p><img alt="Three curves that climb together. From second 62 on, the orange one stays flat" src="images/training/curves-3.webp" width="1100" height="506" loading="lazy" /></p>
 <p>Which one is broken, and from when on? Your eyes find it at once. The program doesn&rsquo;t: it
@@ -194,6 +221,8 @@ detective.</p>
 <p>Five water tanks, and each one starts to leak at some point. Run</p>
 <pre><code>python step_4_first.py
 </code></pre>
+<div class="try" data-try="tanks"></div>
+
 <p>It gets 0 of 5 right. Open <code>curves.html</code> and find out why:</p>
 <p><img alt="Five curves. Each one has a short dip first, and much later it goes down for good" src="images/training/curves-4.webp" width="1100" height="506" loading="lazy" /></p>
 <details><summary>What&rsquo;s going on?</summary><p>In each tank the water splashes once, and for one second the sensor shows much less. The program falls for it. The splash looks bad, but it does no harm.</p></details>
@@ -233,6 +262,8 @@ program on Kaggle. We do it more simply: the program runs on your computer, and 
 <pre><code>pip install pillow
 python step_5_picture.py
 </code></pre>
+<div class="try" data-try="bytes"></div>
+
 <p>If <code>pip</code> isn&rsquo;t found, type <code>python -m pip install pillow</code>. Then open <code>picture.png</code>:</p>
 <p><img alt="Three grey circles, a small red one and a yellow one on black" src="images/training/picture.webp" width="1000" height="600" loading="lazy" /></p>
 <p>That picture came out of only 20 bytes.</p>
@@ -247,6 +278,8 @@ numbers, and each number from 0 to 255 fits into one byte.</p>
 <p><strong>Now it&rsquo;s your turn.</strong> The sky is black. Send its colour too, as one more byte at the very beginning.</p>
 <details><summary>I'm stuck</summary><p>In <code>encode</code>, start with <code>numbers = [5]</code> instead of an empty list (5 is blue). In <code>decode</code>, the first byte is now <code>data[0]</code>, so use <code>COLOURS[data[0]]</code> for the new picture, and let the loop start at 1 instead of 0.</p></details>
 
+<p><strong>Do you find Pillow hard?</strong> You only need six commands of it, and we&rsquo;ve got a helper that does even those for you. Both are in
+<a href="one-kilobyte-photo.html#your-first-30-minutes">your first 30 minutes</a> with the photos.</p>
 <p>In the real challenge, <code>encode</code> gets photos and not a list of circles. So your program has to find the rocks by itself,
 and that&rsquo;s the hard part. The last two lines of <code>step_5_picture.py</code> show you where that begins: with the colour of one pixel. What makes a rock
 different from the ground?</p>
@@ -369,6 +402,8 @@ call.</p>
 written <code>step_7_turn.py</code>, and it looks perfectly fine. Run it:</p>
 <pre><code>python step_7_turn.py
 </code></pre>
+<div class="try" data-try="turn"></div>
+
 <p>Everything&rsquo;s right! Really? It&rsquo;s only right in the three tests that we&rsquo;ve written down.</p>
 <p>Look at this compass:</p>
 <p><img alt="A compass. From 350 to 10 it is a small turn of 20 to the left, but the program goes almost all the way around to the right" src="images/training/draw-turn.webp" width="1000" height="400" loading="lazy" /></p>
@@ -390,6 +425,15 @@ written <code>step_7_turn.py</code>, and it looks perfectly fine. Run it:</p>
 
 <p><strong>You&rsquo;re done when</strong> you&rsquo;ve caught one mistake and can prove it with a test.</p>
 <h2 id="youre-ready">You&rsquo;re ready</h2>
+<p><strong>What now?</strong> Each of the five chapters has a part called &ldquo;Your first 30 minutes&rdquo;. It takes you from our program to your first own
+improvement, with a number that shows it. Do these five first, one after the other, and you&rsquo;ve attempted all five chapters:</p>
+<ol>
+<li><a href="mars-football.html#your-first-30-minutes">Mars Football</a>: a goalkeeper</li>
+<li><a href="lying-sensor.html#your-first-30-minutes">The lying sensor</a>: don&rsquo;t blame the camera for the dust</li>
+<li><a href="crash-detective.html#your-first-30-minutes">Crash detective</a>: find every broken battery</li>
+<li><a href="one-kilobyte-photo.html#your-first-30-minutes">One-kilobyte photo</a>: send rocks instead of photos</li>
+<li><a href="delay-drive.html#your-first-30-minutes">Drive with a delay</a>: where am I now?</li>
+</ol>
 <p>You can now run a program, change it, measure it, read data, draw, upload to Kaggle, read some JavaScript and catch a mistake. That&rsquo;s
 really all you need to <strong>attempt</strong> all five chapters. An attempt means: you changed something, you tested it, and you tell
 us honestly what came out. You&rsquo;ve just done that several times.</p>
@@ -400,6 +444,7 @@ error. Somebody else is probably stuck at the same place.</p></article><aside>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 <script src="demos/training.js"></script>
+<script src="demos/run.js"></script>
 </main>
 <footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html" aria-current=page>Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>
