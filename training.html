@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training on Earth, Team Deimos</title>
+<meta name="description" content="Eight small steps from basic Python to your first attempt at all five challenges.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5441c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html" aria-current=page>Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></header>
+<main>
+<div class="shot opening" data-clip="training" data-bed="evening" data-noise="yard" style="--x: 85%">
+<div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/training-tall.webp"><img src="film/training.webp" alt="" width="1600" height="670"></picture></div>
+<div class="page over"><div class="name"><h1>Training on Earth</h1>
+<p class="say earth" data-voice="ready"><b>Earth</b> <span>Every mission starts on Earth. So does yours.</span></p>
+<p class="say rover" data-voice="teach"><b>Rover</b> <span>That red dot is Mars. Teach me everything, before we fly.</span></p></div></div></div>
+<div class="page story"><p>Your rover is still on its way to Mars. That gives you some time to practise, and we&rsquo;d like to help you with it.</p>
+<p>This is for you if you know a bit of Python, but have never done anything like our five chapters. In eight small
+steps we&rsquo;ll show you the tools that you need for them. <strong>It&rsquo;s optional, there are no points for it, and you don&rsquo;t
+hand anything in.</strong> If a step looks too easy, just skip it.</p></div>
+<div class="demo"><div class="page"><h2>Your way to Mars</h2>
+<ol class="map">
+  <li><a href="#step-0-check-yourself"><b>0</b> <span>Check yourself</span></a><p>Five tiny questions</p></li>
+  <li><a href="#step-1-get-it-running"><b>1</b> <span>Get it running</span></a><p>For all chapters</p></li>
+  <li><a href="#step-2-change-one-thing"><b>2</b> <span>Change one thing</span></a><p>For Mars Football</p></li>
+  <li><a href="#step-3-look-at-data"><b>3</b> <span>Look at data</span></a><p>For the lying sensor</p></li>
+  <li><a href="#step-4-what-came-first"><b>4</b> <span>What came first?</span></a><p>For crash detective</p></li>
+  <li><a href="#step-5-pictures-are-numbers"><b>5</b> <span>Pictures are numbers</span></a><p>For the one-kilobyte photo</p></li>
+  <li><a href="#step-6-just-enough-javascript"><b>6</b> <span>A little JavaScript</span></a><p>For drive with a delay</p></li>
+  <li><a href="#step-7-work-with-an-ai-and-catch-it"><b>7</b> <span>Catch an AI</span></a><p>For our call with you</p></li>
+</ol>
+<p class="answer" id="progress" role="status"></p>
+</div></div>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#where-do-you-start">Where do you start?</a><a href="#step-0-check-yourself">Step 0</a><a href="#step-1-get-it-running">Step 1</a><a href="#step-2-change-one-thing">Step 2</a><a href="#step-3-look-at-data">Step 3</a><a href="#step-4-what-came-first">Step 4</a><a href="#step-5-pictures-are-numbers">Step 5</a><a href="#step-6-just-enough-javascript">Step 6</a><a href="#free-ai-tools">Free AI tools</a><a href="#step-7-work-with-an-ai-and-catch-it">Step 7</a><a href="#youre-ready">You&rsquo;re ready</a></nav><h2 id="where-do-you-start">Where do you start?</h2>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">What you know</th><th role="columnheader">Your way</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">No Python yet</td><td role="cell">Do the first half of a free beginners&rsquo; course, up to functions. <a href="https://www.kaggle.com/learn/python">Kaggle&rsquo;s own one</a> is short. Then come back to step 0.</td></tr>
+<tr role="row"><td role="cell"><code>if</code>, loops, lists and functions</td><td role="cell">Start with step 0 and go through all the steps.</td></tr>
+<tr role="row"><td role="cell">You&rsquo;ve built a few programs of your own</td><td role="cell">Start with step 3, and take a look at step 6.</td></tr>
+<tr role="row"><td role="cell">ROS 2, robotics or machine learning</td><td role="cell">You don&rsquo;t need this. Go straight to the five chapters, and then pick an <a href="rules.html#do-you-want-more">optional one</a>.</td></tr>
+</tbody></table></div>
+<p>After the training, we&rsquo;d do the chapters in this order: Mars Football, the lying sensor, crash detective,
+one-kilobyte photo, drive with a delay. That&rsquo;s from easy to hard. The story goes in another order, but that
+doesn&rsquo;t matter.</p>
+<p>And please don&rsquo;t worry about winning. Only 25 of our 100 points depend on how well your programs do. The other 75
+are for the mistakes you catch, for helping others, and for explaining your work to us.</p>
+<p>We guess that each step takes about an hour. Nobody has measured it yet, so tell us if we&rsquo;re wrong!</p>
+<p><strong>Do you like videos better?</strong> Most steps have one that goes with it. They aren&rsquo;t ours, and you don&rsquo;t have to watch them: everything
+you need is in the text. If you do, stop now and then and type along. You learn much more that way than by just watching.</p>
+<p>If you&rsquo;re new to Python, take one of these two first:</p>
+<ul>
+<li><strong>Watch:</strong> <a href="https://youtu.be/K5KVEU3aaeQ">Python Full Course for Beginners</a> (Programming with Mosh, English, 2 hours). It ends with functions, but it has no
+  chapters about lists and dictionaries. Do those two in <a href="https://www.kaggle.com/learn/python">Kaggle&rsquo;s course</a>.</li>
+<li><strong>Watch:</strong> <a href="https://youtu.be/UrsmFxEIp5k">Python Tutorial For Beginners in Hindi</a> (CodeWithHarry, Hindi, 11 hours). Chapters 0 to 8 are enough for us.
+  That&rsquo;s about the first half, and it has lists, dictionaries and many exercises.</li>
+</ul>
+<h2 id="step-0-check-yourself">Step 0: check yourself</h2>
+<p>Read these five pieces of Python and say what they print, <strong>without running them</strong>. Then open the answer.</p>
+<p><strong>1.</strong> What does this print?</p>
+<pre><code>speed = 3
+if speed &gt; 5:
+    print('fast')
+else:
+    print('slow')
+</code></pre>
+<details><summary>Answer</summary><p><code>slow</code>, because 3 is not more than 5.</p></details>
+
+<p><strong>2.</strong> And this?</p>
+<pre><code>total = 0
+for number in [1, 2, 3]:
+    total = total + number
+print(total)
+</code></pre>
+<details><summary>Answer</summary><p><code>6</code>. The loop goes through the list and adds one number after the other.</p></details>
+
+<p><strong>3.</strong> And this? Careful!</p>
+<pre><code>rocks = ['big', 'small', 'round']
+print(rocks[1])
+</code></pre>
+<details><summary>Answer</summary><p><code>small</code>. Python starts counting at 0, so <code>rocks[0]</code> is the first one.</p></details>
+
+<p><strong>4.</strong> What does a function give back?</p>
+<pre><code>def double(x):
+    return 2 * x
+
+print(double(double(5)))
+</code></pre>
+<details><summary>Answer</summary><p><code>20</code>. The inner one makes 10 out of 5, and the outer one makes 20 out of that.</p></details>
+
+<p><strong>5.</strong> This is a dictionary. We use them everywhere.</p>
+<pre><code>ball = {'distance': 2.5, 'angle': -10}
+if ball['angle'] &lt; 0:
+    print('right')
+</code></pre>
+<details><summary>Answer</summary><p><code>right</code>. You ask a dictionary for a value by its name.</p></details>
+
+<p><strong>Three or more right?</strong> You know enough, go on with step 1. <strong>Fewer?</strong> That&rsquo;s no problem at all. Do a few lessons of
+the <a href="https://www.kaggle.com/learn/python">course</a> first. You&rsquo;ve got time.</p>
+<h2 id="step-1-get-it-running">Step 1: get it running</h2>
+<p><strong>You&rsquo;ll learn:</strong> how to start a program, and what to do with an error.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/6i3e-j3wSf0?t=81">Python Tutorial for Beginners with VS Code</a> (Dave Gray, 13 minutes). It shows how to install Python and an editor, and how
+to use the terminal.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/Qmj5UQRkL4s">Python&rsquo;s tracebacks explained</a> (Python Morsels, 3 minutes). It&rsquo;s about reading errors from the bottom up.</p>
+<ol>
+<li>Install Python 3.8 or newer from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick &ldquo;Add Python to PATH&rdquo; while you do it.</li>
+<li>Download all our files and <strong>unpack the zip</strong>. Programs don&rsquo;t run properly from inside a zip.</li>
+<li>Open a terminal in the folder <code>mars-football</code>. On Windows, open the folder, click into the address bar, type <code>cmd</code>
+   and press Enter. On a Mac or on Linux, type <code>cd</code>, pull the folder into the terminal and press Enter.</li>
+<li>Type this:<pre><code>python football.py my_rover.py rivals/sleepy.py
+</code></pre>
+</li>
+</ol>
+<p><strong>You should see</strong> a result like this one. Your numbers will be different, because every match is.</p>
+<p><img alt="The terminal says: my_rover 10 : 2 sleepy, and where the replay is" src="images/training/draw-first.webp" width="1000" height="144" loading="lazy" /></p>
+<p>Open <code>replay.html</code> with a double click, and watch your first
+match.</p>
+<p><img alt="A football field on Mars. The red rovers have just scored, it says 1 : 0" src="images/training/match.webp" width="1100" height="804" loading="lazy" /></p>
+<p>Did it say that there&rsquo;s no <code>python</code>? Then try <code>python3</code> or <code>py</code>.</p>
+<p><strong>Now break it on purpose.</strong> Open <code>my_rover.py</code> in an editor (<a href="https://code.visualstudio.com/">VS Code</a> is free),
+delete one <code>)</code> and run it again. You&rsquo;ll get an error message, and it looks like this:</p>
+<p><img alt="An error message. It names the file, line 24, and a SyntaxError" src="images/training/error.webp" width="1100" height="243" loading="lazy" /></p>
+<p>Always read it <strong>from the bottom up</strong>. Look for the line that ends the message: here it&rsquo;s <code>SyntaxError</code>, and it says that some
+brackets don&rsquo;t match. A few lines above it you&rsquo;ll find where: <code>line 24</code>. (It comes twice, because both of your rovers run the same
+program.) Then put the <code>)</code> back.</p>
+<p><strong>You&rsquo;re done when</strong> you&rsquo;ve seen a match, and an error doesn&rsquo;t scare you any more.</p>
+<h2 id="step-2-change-one-thing">Step 2: change one thing</h2>
+<p><strong>You&rsquo;ll learn:</strong> how to find out if a change really helped. <strong>It prepares you for:</strong> Mars Football.</p>
+<ol>
+<li>In the folder <code>mars-football</code>, make a copy of <code>my_rover.py</code> and call it <code>old_rover.py</code>.</li>
+<li>Open <code>my_rover.py</code> and read <code>think</code>. It&rsquo;s short: see nothing, turn. See the ball, drive there. Is the goal in front of
+   you? Kick.</li>
+<li>
+<p>Find this line:</p>
+<pre><code>if abs(angle) &lt; 20 and abs(ball['angle']) &lt; 30:
+</code></pre>
+<p>So the rover only kicks if the goal is less than 20 degrees away from straight ahead. Turn the <code>20</code> into <code>45</code>.</p>
+<p><img alt="The program my_rover.py. Line 20 is marked, the one with the number 20" src="images/training/draw-change.webp" width="1000" height="278" loading="lazy" /></p>
+<p>This is what it means. The rover now also kicks when the goal is further to the side:</p>
+<p><img alt="Two rovers from above. With 20 degrees it looks through a narrow cone, with 45 degrees through a wide one" src="images/training/draw-angle.webp" width="1000" height="535" loading="lazy" /></p>
+</li>
+<li>
+<p>Open a terminal in the folder <code>training</code> and let both programs play twenty matches against the keeper:</p>
+<pre><code>python compare.py old_rover.py my_rover.py
+</code></pre>
+</li>
+</ol>
+<p><strong>You should see</strong> something like this, after half a minute or so:</p>
+<pre><code>.................... old_rover.py: 16 goals for us, 67 against us, 0 of 20 matches won
+.................... my_rover.py: 34 goals for us, 79 against us, 3 of 20 matches won
+</code></pre>
+<p>The new one scores about twice as many goals. But look at the goals <strong>against</strong> us: they went up as
+well. So is it better? It depends on what you want. And from a single match you&rsquo;d never have noticed.</p>
+<p><strong>Now it&rsquo;s your turn.</strong> Both of your rovers run to the ball, and nobody guards the goal. <code>see['number']</code> tells you if you
+are rover 1 or 2. What could rover 2 do instead? <code>direction_to(me, -6, 0)</code> tells you the way to your own goal.</p>
+<details><summary>I'm stuck</summary><p>Say it in plain English first: &ldquo;If I&rsquo;m rover 2, and the ball is far away, then I drive to my own goal.&rdquo; Every &ldquo;if&rdquo; in that sentence is an <code>if</code> in Python. Put it above the line <code>if ball is None</code>, and don&rsquo;t forget that <code>ball</code> can be <code>None</code>. We tried that as well, and our first version made it worse. That&rsquo;s normal. Change a number and measure again.</p></details>
+
+<p><strong>You&rsquo;re done when</strong> you&rsquo;ve tried an idea of your own and you know, from twenty matches, if it helped.</p>
+<h2 id="step-3-look-at-data">Step 3: look at data</h2>
+<p><strong>You&rsquo;ll learn:</strong> how to read a file, draw it, and find the odd one out. <strong>It prepares you for:</strong> the lying sensor.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/q5uM4VKywbA">CSV Module: How to Read, Parse, and Write CSV Files</a> (Corey Schafer, 16 minutes). You only need the part about reading.</p>
+<p>Your rover has three thermometers, and one of them breaks. In the folder <code>training</code>, run</p>
+<pre><code>python step_3_sensors.py
+</code></pre>
+<p>Open <code>curves.html</code>:</p>
+<p><img alt="Three curves that climb together. From second 62 on, the orange one stays flat" src="images/training/curves-3.webp" width="1100" height="506" loading="lazy" /></p>
+<p>Which one is broken, and from when on? Your eyes find it at once. The program doesn&rsquo;t: it
+complains about all three.</p>
+<ol>
+<li>Open <code>step_3_sensors.py</code>. At the top there&rsquo;s <code>LIMIT = 0.5</code>, so it complains about anything that&rsquo;s half a degree off.
+   But honest thermometers aren&rsquo;t exact either. Try 1, 2 and 3.</li>
+<li>
+<p>It gets better, but now it blames the honest ones near the end. Why? Because we compare with the <strong>average</strong>, and the
+   broken one is part of the average and pulls it away. Take the middle one of the three values instead:</p>
+<pre><code>typical = sorted(values.values())[1]  # the middle one
+</code></pre>
+<p>Here&rsquo;s second 110. The broken one pulls the average down, but not the middle one:</p>
+<p><img alt="Three temperatures on a line. The broken one is at 27 degrees, the honest ones at 33.5 and 34. The average is at 31.5, the middle one at 33.5" src="images/training/draw-middle.webp" width="1000" height="310" loading="lazy" /></p>
+</li>
+</ol>
+<p><strong>You should see</strong>, with a limit of 2, that it only blames <code>middle</code>, and never an honest one.</p>
+<p><img alt="The terminal lists seconds 69, 75, 77 and so on, always with: middle looks wrong" src="images/training/draw-found.webp" width="1000" height="284" loading="lazy" /></p>
+<p><strong>Now it&rsquo;s your turn.</strong> The thermometer really broke in second 62, but the program notices it only in second 69. What
+happens with a smaller limit? And what does a broken thermometer do that an honest one never does for long?</p>
+<details><summary>I'm stuck</summary><p>With a smaller limit you&rsquo;re faster, but you blame honest ones more often. You can&rsquo;t have both, and that&rsquo;s exactly what makes the lying sensor interesting. For the second question, look at the list <code>middle</code>: from second 62 on, it&rsquo;s the same number again and again. Compare <code>middle[second]</code> with <code>middle[second - 1]</code>, and count.</p></details>
+
+<p><strong>You&rsquo;re done when</strong> you can explain to a friend why the middle one is better than the average.</p>
+<h2 id="step-4-what-came-first">Step 4: what came first?</h2>
+<p><strong>You&rsquo;ll learn:</strong> how to find the moment when something began, and how Kaggle works. <strong>It prepares you for:</strong> crash
+detective.</p>
+<p>Five water tanks, and each one starts to leak at some point. Run</p>
+<pre><code>python step_4_first.py
+</code></pre>
+<p>It gets 0 of 5 right. Open <code>curves.html</code> and find out why:</p>
+<p><img alt="Five curves. Each one has a short dip first, and much later it goes down for good" src="images/training/curves-4.webp" width="1100" height="506" loading="lazy" /></p>
+<details><summary>What&rsquo;s going on?</summary><p>In each tank the water splashes once, and for one second the sensor shows much less. The program falls for it. The splash looks bad, but it does no harm.</p></details>
+
+<p>Let&rsquo;s look at one tank from close up:</p>
+<p><img alt="The curve of tank T1. In second 12 it drops and comes back. In second 31 it drops and never comes back" src="images/training/draw-splash.webp" width="1000" height="390" loading="lazy" /></p>
+<p>A splash is over after a second, and a leak isn&rsquo;t. So let&rsquo;s also check that three seconds later the water is <strong>still</strong> gone.
+Change the line with the <code>if</code> to</p>
+<pre><code>if levels[s - 1] - levels[s] &gt; 0.7 and levels[s - 1] - levels[s + 3] &gt; 2:
+</code></pre>
+<p><strong>You should see</strong> <code>5 of 5 right</code>.</p>
+<p><strong>Now onto Kaggle.</strong> You need a free account for this.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/GJBOMWpLpTQ">How to Enter a Kaggle Competition</a> (Kaggle, 7 minutes). It&rsquo;s from 2019, so the buttons look different today, and it writes the
+program on Kaggle. We do it more simply: the program runs on your computer, and you only upload the result.</p>
+<ol>
+<li>
+<p>Open our <a href="https://www.kaggle.com/competitions/deimos-crash-detective-2027">crash detective competition</a>, click on
+   &ldquo;Join Competition&rdquo; at the top right, and download the files from the tab &ldquo;Data&rdquo;.</p>
+<p><img alt="Our competition on Kaggle, with the button Join Competition and the tab Data" src="images/training/kaggle.webp" width="1100" height="573" loading="lazy" /></p>
+</li>
+<li>
+<p>Put <code>test_logs.csv</code> into the folder <code>crash-detective</code>, open a terminal there and run</p>
+<pre><code>python first_guess.py test_logs.csv
+</code></pre>
+</li>
+<li>
+<p>Upload <code>submission.csv</code> on Kaggle with &ldquo;Submit Prediction&rdquo;. You&rsquo;re on the leaderboard!</p>
+</li>
+<li>In <code>first_guess.py</code>, the program guesses that every crash began 35 seconds before the end. Turn the <code>35</code> into <code>25</code>, run it again
+   and upload it again. In the 80 crashes that we&rsquo;ve solved for you, that gets 29 beginnings right instead of 23. Does it help
+   here too?</li>
+</ol>
+<p><strong>You&rsquo;re done when</strong> your name is on the leaderboard. It doesn&rsquo;t matter where.</p>
+<h2 id="step-5-pictures-are-numbers">Step 5: pictures are numbers</h2>
+<p><strong>You&rsquo;ll learn:</strong> what a byte is, and how to draw with a program. <strong>It prepares you for:</strong> the one-kilobyte photo.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/06OHflWNCOE">Digital Images</a> (Computerphile, 8 minutes). It&rsquo;s about how a computer stores a picture.</p>
+<pre><code>pip install pillow
+python step_5_picture.py
+</code></pre>
+<p>If <code>pip</code> isn&rsquo;t found, type <code>python -m pip install pillow</code>. Then open <code>picture.png</code>:</p>
+<p><img alt="Three grey circles, a small red one and a yellow one on black" src="images/training/picture.webp" width="1000" height="600" loading="lazy" /></p>
+<p>That picture came out of only 20 bytes.</p>
+<p>How does that work? We don&rsquo;t send the picture. We send a list of circles, and the other side draws them. Each circle is four
+numbers, and each number from 0 to 255 fits into one byte.</p>
+<p><img alt="The bytes 40, 80, 25, 2 become a grey circle, and 125, 30, 8, 3 become a small red one" src="images/training/draw-bytes.webp" width="1000" height="330" loading="lazy" /></p>
+<ol>
+<li>Change the numbers in <code>circles</code> and draw something of your own.</li>
+<li>Turn one of the numbers into <code>300</code> and read the error, from the bottom up. Why does it say that?</li>
+<li>Add two more circles. How many bytes is it now?</li>
+</ol>
+<p><strong>Now it&rsquo;s your turn.</strong> The sky is black. Send its colour too, as one more byte at the very beginning.</p>
+<details><summary>I'm stuck</summary><p>In <code>encode</code>, start with <code>numbers = [5]</code> instead of an empty list (5 is blue). In <code>decode</code>, the first byte is now <code>data[0]</code>, so use <code>COLOURS[data[0]]</code> for the new picture, and let the loop start at 1 instead of 0.</p></details>
+
+<p>In the real challenge, <code>encode</code> gets photos and not a list of circles. So your program has to find the rocks by itself,
+and that&rsquo;s the hard part. The last two lines of <code>step_5_picture.py</code> show you where that begins: with the colour of one pixel. What makes a rock
+different from the ground?</p>
+<p><strong>You&rsquo;re done when</strong> you&rsquo;ve drawn your own picture and know how many bytes it took.</p>
+<h2 id="step-6-just-enough-javascript">Step 6: just enough JavaScript</h2>
+<p><strong>You&rsquo;ll learn:</strong> to read and change a little JavaScript. <strong>It prepares you for:</strong> drive with a delay.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/W6NZfCO5SIk?t=971">JavaScript Course for Beginners</a> (Programming with Mosh, 48 minutes). The link starts at minute 16, with variables. From there
+it&rsquo;s half an hour up to the functions.</p>
+<p>A web page can&rsquo;t run Python, so the cockpit is written in JavaScript. It looks strange at first, but you already know
+most of it:</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Python</th><th role="columnheader">JavaScript</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><code>speed = 3</code></td><td role="cell"><code>let speed = 3;</code></td></tr>
+<tr role="row"><td role="cell"><code>if speed &gt; 5:</code></td><td role="cell"><code>if (speed &gt; 5) {</code> and a <code>}</code> at the end</td></tr>
+<tr role="row"><td role="cell"><code>for rock in rocks:</code></td><td role="cell"><code>for (const rock of rocks) {</code> and a <code>}</code> at the end</td></tr>
+<tr role="row"><td role="cell"><code>def double(x):</code></td><td role="cell"><code>function double(x) {</code> and a <code>}</code> at the end</td></tr>
+<tr role="row"><td role="cell"><code>rock['distance']</code></td><td role="cell"><code>rock.distance</code></td></tr>
+<tr role="row"><td role="cell"><code>print(speed)</code></td><td role="cell"><code>console.log(speed);</code></td></tr>
+<tr role="row"><td role="cell"><code>and</code>, <code>not</code></td><td role="cell"><code>&amp;&amp;</code>, <code>!</code></td></tr>
+<tr role="row"><td role="cell"><code>==</code></td><td role="cell"><code>===</code></td></tr>
+<tr role="row"><td role="cell"><code>None</code></td><td role="cell"><code>null</code></td></tr>
+<tr role="row"><td role="cell"><code>str(round(x, 1))</code></td><td role="cell"><code>x.toFixed(1)</code></td></tr>
+</tbody></table></div>
+<p>(There&rsquo;s also <code>or</code>. In JavaScript you write two upright lines for it: <code>&#124;&#124;</code>.)</p>
+<ol>
+<li>Go to the folder <code>delay-drive</code> and open <code>index.html</code> in your browser. Press Start and drive for a minute.</li>
+<li>Press F12 and click on &ldquo;Console&rdquo;. That&rsquo;s where errors show up, and everything you print with <code>console.log</code>. On a Mac, it&rsquo;s
+   Cmd + Option + J in Chrome.</li>
+<li>
+<p>Open <code>cockpit.js</code> in your editor. Near the end you&rsquo;ll find <code>info.textContent = ...</code>, which goes over two lines. Put this right
+   below it, before the next <code>}</code>:</p>
+<pre><code>let nearest = 99;
+for (const rock of picture.rocks) {
+  if (rock.distance &lt; nearest) {
+    nearest = rock.distance;
+  }
+}
+info.textContent += " The nearest rock was " + nearest.toFixed(1) + " m away.";
+</code></pre>
+<p>It should look like this then:</p>
+<p><img alt="The program cockpit.js. The seven new lines are marked, between the line with 40 m by then and a closing bracket" src="images/training/draw-paste.webp" width="1000" height="436" loading="lazy" /></p>
+</li>
+<li>
+<p>Save it, reload the page and press Start.</p>
+</li>
+</ol>
+<p><strong>You should see</strong> the distance to the nearest rock below the picture. (If there&rsquo;s no rock in sight, it says 99.)</p>
+<p><img alt="The cockpit. Below the picture it says: The nearest rock was 3.3 m away" src="images/training/cockpit.webp" width="1100" height="787" loading="lazy" /></p>
+<p><strong>Now it&rsquo;s your turn.</strong> Show the word <code>STOP!</code> if the nearest rock is less than 4 metres away. Then think about this: the
+picture is five seconds old, and your rover drives up to 1.5 metres per second. Are 4 metres enough?</p>
+<details><summary>I'm stuck</summary><p>Write <code>if (nearest &lt; 4) { info.textContent += " STOP!"; }</code> below your last line. And no, 4 metres aren't enough: in five seconds you drive up to 7.5 metres.</p></details>
+
+<p><strong>You&rsquo;re done when</strong> your own warning shows up while you drive.</p>
+<h2 id="free-ai-tools">Free AI tools</h2>
+<p>You can do step 7 with any chat in your browser: copy your program in, ask, and copy the answer out. That&rsquo;s fine for a
+start. But there are also <strong>AI agents</strong>. An agent works right inside your folder: it reads your files, changes them, runs them and
+looks at the result. Here are two that are free to start with. You only need one of them.</p>
+<div class="wide"><table class="cards" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader"></th><th role="columnheader"><a href="https://opencode.ai">OpenCode</a></th><th role="columnheader"><a href="https://kilo.ai">Kilo Code</a></th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">Where you use it</td><td role="cell">in the terminal</td><td role="cell" data-label="Kilo Code">in VS Code, or in the terminal</td></tr>
+<tr role="row"><td role="cell">Good for you if</td><td role="cell">you like the terminal by now</td><td role="cell" data-label="Kilo Code">you&rsquo;d rather click</td></tr>
+<tr role="row"><td role="cell">Free models</td><td role="cell">Type <code>/models</code> and look for &ldquo;Free&rdquo;</td><td role="cell" data-label="Kilo Code">Choose &ldquo;Auto Free&rdquo;, or type &ldquo;free&rdquo; in the list of models</td></tr>
+<tr role="row"><td role="cell">Only thinks, changes nothing</td><td role="cell"><code>Plan</code></td><td role="cell" data-label="Kilo Code"><code>Ask</code></td></tr>
+<tr role="row"><td role="cell">Changes your files</td><td role="cell"><code>Build</code></td><td role="cell" data-label="Kilo Code"><code>Code</code></td></tr>
+<tr role="row"><td role="cell">Switch between the two</td><td role="cell">Shift + Tab</td><td role="cell" data-label="Kilo Code">Tab in the terminal, a menu below the chat in VS Code</td></tr>
+</tbody></table></div>
+<p>In the terminal, both of them worked for us without an account and without a credit card. If one of them asks for a card, you don&rsquo;t have
+to give it: pick a free model instead. We tried all this on 1 January 2027. Free models come and go, and sometimes they&rsquo;re slow or
+busy, so things may look a bit different for you.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/Uxff04u9K_8">OpenCode Tutorial for Beginners</a> (CodeFlow Daily, 15 minutes). Installing it, <code>Plan</code> and <code>Build</code>, and how to stay safe.</p>
+<p><strong>Watch:</strong> <a href="https://youtu.be/RVsMCTfD7hQ">Kilo Code Setup in VS Code: Free Models</a> (KGP Talkie, 9 minutes). Installing it, choosing a free model, and <code>Ask</code> and <code>Code</code>.</p>
+<p><strong>Install OpenCode</strong></p>
+<ul>
+<li>Windows: <code>winget install --id Anomaly.OpenCode --exact</code></li>
+<li>Mac or Linux: <code>curl -fsSL https://opencode.ai/v2/install | bash</code></li>
+</ul>
+<p><strong>Install Kilo Code</strong></p>
+<ul>
+<li>In VS Code: open the extensions (Ctrl + Shift + X), search for &ldquo;Kilo Code&rdquo; and install it. It may ask you to sign in with a free account.</li>
+<li>In the terminal: <code>npm install -g @kilocode/cli</code>. You need <a href="https://nodejs.org">Node.js</a> for that.</li>
+</ul>
+<p><strong>Your first talk with it</strong></p>
+<ol>
+<li><strong>Make a copy of your folder first.</strong> You&rsquo;ll see why in a moment.</li>
+<li>Open a terminal in the folder <code>training</code> and type <code>opencode</code> or <code>kilo</code>. In VS Code, open the folder with &ldquo;File&rdquo;, &ldquo;Open Folder&rdquo;.</li>
+<li>
+<p>Switch to <code>Plan</code> or <code>Ask</code>. It says below the text field which one is on.</p>
+<p><img alt="OpenCode has just started. Below the text field it says Plan" src="images/training/opencode-start.webp" width="1071" height="355" loading="lazy" /></p>
+</li>
+<li>
+<p>Ask it to explain something first. This is what we asked Kilo about the program of step 7, and what it said:</p>
+<pre><code>In step_7_turn.py, how_far should give the shortest turn from now to goal.
+From 350 to 10 it gives -340, but it should be 20.
+Explain what is wrong. Do not change anything yet.
+</code></pre>
+<p><img alt="Kilo explains the mistake in how_far, and ends with: No changes made" src="images/training/kilo-explains.webp" width="1100" height="662" loading="lazy" /></p>
+</li>
+<li>
+<p>Did you understand it? Then switch to <code>Build</code> or <code>Code</code>, and let it repair the program. Ask for <strong>one small thing</strong> at a time. Here&rsquo;s
+   OpenCode after that:</p>
+<p><img alt="OpenCode says what it has repaired, and shows four tests that are all right" src="images/training/opencode-repair.webp" width="1100" height="662" loading="lazy" /></p>
+</li>
+</ol>
+<p><strong>Five things we learned while trying them</strong></p>
+<ul>
+<li><strong>Don&rsquo;t trust &ldquo;undo&rdquo;.</strong> Both have <code>/undo</code>. In a folder without Git, like the one from our zip, both of them told us &ldquo;1 message reverted&rdquo;,
+  <strong>but the file stayed changed</strong>. That&rsquo;s why you need your copy. If you know <a href="https://git-scm.com">Git</a>, use it: with it, <code>/undo</code> in
+  OpenCode really brought our file back.</li>
+<li><strong>Open only the folder of your challenge</strong>, never your whole computer. An agent may run commands and change files without asking you first.</li>
+<li><strong>It isn&rsquo;t private.</strong> Some of the free models keep what you write and learn from it. So no passwords, no keys and nothing personal.</li>
+<li><strong>Save your prompts.</strong> Type <code>/export</code>. Kilo writes the whole chat into a file. In OpenCode, choose &ldquo;Copy&rdquo; and paste it into a file of
+  your own. Put these files into your folder <code>prompts</code>. Before you hand them in, look through them: they can contain your user name.</li>
+<li><strong>It works fast, and you still have to understand it.</strong> In our call we&rsquo;ll ask you about your program. Before you keep a change, ask the agent: &ldquo;Explain every
+  line that you changed.&rdquo; If you still don&rsquo;t get it, don&rsquo;t keep it.</li>
+</ul>
+<h2 id="step-7-work-with-an-ai-and-catch-it">Step 7: work with an AI, and catch it</h2>
+<p><strong>You&rsquo;ll learn:</strong> to test what an AI tells you, and to write it down for us. <strong>It prepares you for:</strong> all five chapters, and for our
+call.</p>
+<p>Your rover looks in one direction and wants to look in another one. How far does it have to turn? An AI could well have
+written <code>step_7_turn.py</code>, and it looks perfectly fine. Run it:</p>
+<pre><code>python step_7_turn.py
+</code></pre>
+<p>Everything&rsquo;s right! Really? It&rsquo;s only right in the three tests that we&rsquo;ve written down.</p>
+<p>Look at this compass:</p>
+<p><img alt="A compass. From 350 to 10 it is a small turn of 20 to the left, but the program goes almost all the way around to the right" src="images/training/draw-turn.webp" width="1000" height="400" loading="lazy" /></p>
+<ol>
+<li>A compass goes from 0 to 360, and then it starts again. So from 350 to 10 it&rsquo;s only a small turn of 20 degrees. Add that to
+   the tests: <code>[350, 10, 20],</code></li>
+<li>
+<p><strong>You should see</strong> <code>-340 is WRONG</code>.</p>
+<p><img alt="The terminal. Three tests are right, and the last one says: from 350 to 10 : -340 is WRONG, it should be 20" src="images/training/draw-wrong.webp" width="1000" height="172" loading="lazy" /></p>
+<p>Your rover would turn almost all the way around, in the wrong direction.
+3. Now ask an AI of your choice to repair it, in your browser or with one of the <a href="#free-ai-tools">free tools</a> above. Tell it three things: what the function should do, what goes wrong, and
+   the example with its right answer.
+4. Don&rsquo;t believe the answer. Test it, and add two more tests that you think are nasty.
+5. Write it down, as you will on Mars. Open <a href="files/PROMPTS.md">PROMPTS.md</a> and <a href="files/LOG.md">LOG.md</a>, and look at which questions we
+   ask. Then write two sentences about what you&rsquo;ve just done: what was wrong, and how did you notice?</p>
+</li>
+</ol>
+<details><summary>I don't want to use an AI</summary><p>That&rsquo;s fine too. Put this in the function: <code>return (goal - now + 180) % 360 - 180</code>. Try it on paper with 350 and 10, and find out why it works. Mistakes that you find in your own programs count just as much for us.</p></details>
+
+<p><strong>You&rsquo;re done when</strong> you&rsquo;ve caught one mistake and can prove it with a test.</p>
+<h2 id="youre-ready">You&rsquo;re ready</h2>
+<p>You can now run a program, change it, measure it, read data, draw, upload to Kaggle, read some JavaScript and catch a mistake. That&rsquo;s
+really all you need to <strong>attempt</strong> all five chapters. An attempt means: you changed something, you tested it, and you tell
+us honestly what came out. You&rsquo;ve just done that several times.</p>
+<p>Are you stuck somewhere? Ask in <a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">our chat</a>, and tell us three things: which step it is, what you typed, and the last line of the
+error. Somebody else is probably stuck at the same place.</p></article><aside>
+<a class="button" href="files/mars-rover-challenges.zip" download>Download all files</a><span>The training is in the folder <b>training</b>. It also uses the folders of the chapters, so please take all of them.</span></aside></div>
+<div class="next"><p>Your rover is about to land.</p><a class="button" href="index.html#story">Go to the story</a></div></div>
+<script src="demos/film.js"></script>
+<script src="demos/jump.js"></script>
+<script src="demos/training.js"></script>
+</main>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html" aria-current=page>Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars, 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
+</body>
+</html>

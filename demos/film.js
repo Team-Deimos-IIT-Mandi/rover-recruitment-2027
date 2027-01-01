@@ -7,8 +7,8 @@
   const shots = [...document.querySelectorAll(".shot")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tall = matchMedia("(max-aspect-ratio: 4/5)");
   const clamp = (v) => Math.min(1, Math.max(0, v)), sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-  const SECONDS = { mars: 6.25, antenna: 4.07, show: 2.21, delay: 3.84, drive: 1.78, dust: 5.2, catch: 1.2, valley: 4.04, why: 1.3, ball: 3.75, home: 2.25, cant: .92, win1: 1.34, win2: 1.36, win3: 1.15, win4: 1.3, win5: 2.21, still: 1.13, name: 1.79 };
-  const scenes = shots.map((shot) => ({ shot, picture: shot.querySelector(".picture"), lines: [...shot.querySelectorAll(".say")], bytes: shot.querySelector(".bytes b"), clip: shot.dataset.clip, bed: shot.dataset.bed || "day", video: null, on: false, turn: 0, said: false }));
+  const SECONDS = { mars: 6.25, antenna: 4.07, show: 2.21, delay: 3.84, drive: 1.78, dust: 5.2, catch: 1.2, valley: 4.04, why: 1.3, ball: 3.75, home: 2.25, cant: .92, win1: 1.34, win2: 1.36, win3: 1.15, win4: 1.3, win5: 2.21, still: 1.13, name: 1.79, ready: 3.33, teach: 3.65 };
+  const scenes = shots.map((shot) => ({ shot, picture: shot.querySelector(".picture"), lines: [...shot.querySelectorAll(".say")], bytes: shot.querySelector(".bytes b"), clip: shot.dataset.clip, bed: shot.dataset.bed || "day", noise: shot.dataset.noise, video: null, on: false, turn: 0, said: false }));
 
   /* ---------------------------------------------------------------- pictures */
   async function load(s) {
@@ -26,7 +26,7 @@
       s.picture.querySelector("img, picture").after(v); s.video = v; if (s.on) play(s);
     } catch { s.file = ""; }
   }
-  function play(s) { if (!s.video) return; s.video.currentTime = 0; s.video.play().catch(() => {}); }  // not allowed: the still picture stays
+  function play(s) { if (!s.video) return; s.video.currentTime = 0; s.video.play().catch(() => {}); noise(s); }  // not allowed: the still picture stays
 
   /* ---------------------------------------------------------------- words */
   async function talk(s) {
@@ -52,7 +52,7 @@
   /* ---------------------------------------------------------------- sound */
   // wanted: nobody has turned it off. on: the browser really plays it.
   const sound = { wanted: true, on: false, box: null, bed: null, beds: {}, since: {}, voices: {}, out: null, now: null };
-  const LOOP = { day: 32, winter: 24 }, first = shots[0]?.dataset.bed || "day";
+  const LOOP = { day: 32, winter: 24, evening: 40 }, first = shots[0]?.dataset.bed || "day";
   const keep = (key, value) => { try { sessionStorage.setItem(key, value); } catch { /* private window */ } };
   const kept = (key) => { try { return sessionStorage.getItem(key); } catch { return null; } };
   let place = {}; try { place = JSON.parse(kept("music")) || {}; } catch { /* then from the start */ }
@@ -71,6 +71,13 @@
     sound.out.gain.cancelScheduledValues(t); sound.out.gain.setTargetAtTime(.38, t, .12); sound.out.gain.setTargetAtTime(1, t + d + .3, .5);
     return d;
   }
+  let motors = null;
+  function still() { try { motors?.stop(); } catch { /* it was over already */ } motors = null; }
+  async function noise(s) {                                  // what we hear in the clip itself, at the same moment as in the picture
+    still(); if (!s.noise || !sound.on) return;
+    const buffer = await get(s.noise), at = s.video?.currentTime ?? 0; if (!buffer || !s.on || !sound.on || !s.video || s.video.paused || at >= buffer.duration) return;
+    still(); motors = sound.box.createBufferSource(); motors.buffer = buffer; motors.connect(sound.out); motors.start(0, at);
+  }
   async function bed(name) {                                 // the music: each loop has half a second more on both sides
     if (!sound.on || sound.bed === name) return; sound.bed = name;
     const buffer = await get(name); if (!buffer && sound.bed === name) sound.bed = null; if (!buffer || !sound.on || sound.bed !== name) return;
@@ -88,6 +95,7 @@
     sound.on = true; label(); const s = scenes.find((x) => x.on);
     bed(s ? s.bed : first);
     for (const x of scenes) x.said = false;                  // now everybody may say it aloud
+    if (s?.noise) play(s);                                   // once more from the start, now that we can hear it
     if (s) Promise.all(s.lines.filter((p) => p.dataset.voice).map((p) => get(p.dataset.voice))).then(() => { if (s.on && sound.on) talk(s); });
   }
   function wake() {                                          // on the first page browsers wait for a click, so we ask until it plays
@@ -98,7 +106,7 @@
     }
     sound.box.resume().then(begin, () => {});
   }
-  function off() { sound.on = false; label(); hush(); for (const g of Object.values(sound.beds)) g.gain.value = 0; sound.bed = null; sound.box.suspend(); }
+  function off() { sound.on = false; label(); hush(); still(); for (const g of Object.values(sound.beds)) g.gain.value = 0; sound.bed = null; sound.box.suspend(); }
   if (window.AudioContext || window.webkitAudioContext) {
     button.addEventListener("click", () => { sound.wanted = !(sound.on && sound.box.state === "running"); keep("sound", sound.wanted ? "on" : "off"); if (sound.wanted) wake(); else off(); });
     label(); document.querySelector(".top")?.append(button); sound.wanted = kept("sound") !== "off";
@@ -129,7 +137,7 @@
       const on = r.top < .55 * H && r.bottom > .4 * H; if (on) current = s;
       if (on !== s.on) {
         s.on = on;
-        if (on) { play(s); talk(s); bed(s.bed); if (sound.on) s.lines.forEach((p) => get(p.dataset.voice)); } else { s.video?.pause(); s.turn += 1; if (sound.now) hush(); }
+        if (on) { play(s); talk(s); bed(s.bed); if (sound.on) s.lines.forEach((p) => get(p.dataset.voice)); } else { s.video?.pause(); s.turn += 1; if (sound.now) hush(); if (s.noise) still(); }
       }
       if (!near || calm) continue;
       const light = s.shot.classList.contains("opening") ? 1 : Math.min(clamp((H - r.top) / ((tall.matches ? .5 : .8) * H)), clamp(r.bottom / ((tall.matches ? .4 : .7) * H)));

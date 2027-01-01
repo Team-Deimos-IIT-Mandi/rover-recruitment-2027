@@ -19,35 +19,35 @@ Just write as you'd tell a friend. Short sentences are fine, and half a page for
 
 - What did I try first, and why wasn't it good enough?
 - What did I change then, and how did I test it?
-- Where was the AI wrong (number of the prompt), how did I notice, and what was right?
+- Where was the AI wrong (number of the prompt), or where was I wrong? How did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
 ## 2. The first drive (Drive with a delay)
 
 - What did I try first, and why wasn't it good enough?
 - What did I change then, and how did I test it?
-- Where was the AI wrong (number of the prompt), how did I notice, and what was right?
+- Where was the AI wrong (number of the prompt), or where was I wrong? How did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
 ## 3. Dust everywhere (The lying sensor)
 
 - What did I try first, and why wasn't it good enough?
 - What did I change then, and how did I test it?
-- Where was the AI wrong (number of the prompt), how did I notice, and what was right?
+- Where was the AI wrong (number of the prompt), or where was I wrong? How did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
 ## 4. The valley of lost rovers (Crash detective)
 
 - What did I try first, and why wasn't it good enough?
 - What did I change then, and how did I test it?
-- Where was the AI wrong (number of the prompt), how did I notice, and what was right?
+- Where was the AI wrong (number of the prompt), or where was I wrong? How did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
 ## 5. The last evening (Mars Football)
 
 - What did I try first, and why wasn't it good enough?
 - What did I change then, and how did I test it?
-- Where was the AI wrong (number of the prompt), how did I notice, and what was right?
+- Where was the AI wrong (number of the prompt), or where was I wrong? How did I notice, and what was right?
 - What did day 5 break, and what did I do about it?
 
 ## The long winter or the way home (only if you did one of these chapters)
