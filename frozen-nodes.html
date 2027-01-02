@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></header>
 <main>
 <div class="shot opening" data-clip="frozen-nodes" data-bed="winter" style="--x: 100%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/frozen-nodes-tall.webp"><img src="film/frozen-nodes.webp" alt="" width="1600" height="670"></picture></div>
@@ -69,7 +69,7 @@ and press the reset button.</p>
 })();
 </script>
 </div></div>
-<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#part-1-the-doctors-exam-kaggle">Part 1</a><a href="#part-2-the-morning">Part 2</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#part-1-the-doctors-exam-kaggle">Part 1</a><a href="#part-2-the-morning">Part 2</a><a href="#whats-in-the-folder">What&rsquo;s in the folder</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in-and-where">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>There are two parts, and what you learn in the first one makes your rover better in the second:</p>
 <ol>
 <li><strong>The doctor&rsquo;s exam.</strong> We&rsquo;ve recorded 40 frosty mornings. For every second you tell us which sensors were frozen.
@@ -189,19 +189,41 @@ A killed node isn&rsquo;t a frozen sensor, so you don&rsquo;t have to report it.
 <li>Your computer isn&rsquo;t always equally fast, so the same morning won&rsquo;t always give the same result. Never trust a single
   run.</li>
 </ul>
-<h2 id="what-you-hand-in">What you hand in</h2>
-<p>Your best submission on Kaggle, your <code>my_doctor.py</code>, and the folder with your <code>launch.py</code> and everything it starts. If you use C++, add the workspace with its sources and tell
-us how to build it.</p>
+<h2 id="what-you-hand-in-and-where">What you hand in, and where</h2>
+<p>This chapter goes to <strong>two places</strong>, both by Tuesday, 12 January 2027, 23:59 Indian time.</p>
+<p><strong>First, your answers: into <a href="https://www.kaggle.com/competitions/deimos-first-frost-2027">the competition of this chapter</a>.</strong> Upload your <code>submission.csv</code> there, up to 10 times a
+day. We see your score on Kaggle, so you don&rsquo;t have to send it to us again. Just write your Kaggle name into your <code>LOG.md</code>.</p>
+<p><strong>Second, your programs: onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page</a>.</strong> That&rsquo;s a different page on Kaggle, and it&rsquo;s the same one for all chapters:</p>
+<ol>
+<li>
+<p>Make a folder that looks like this:</p>
+<pre><code>winter/
+    EXPERIMENT.md
+    (the program for your experiment)
+    frozen-nodes/
+        my_doctor.py
+        launch.py
+        (everything that it starts)
+</code></pre>
+</li>
+<li>
+<p>Put the folder <code>winter</code> into your zip file, next to the five folders of the first chapters.</p>
+</li>
+<li>Attach the zip file to your writeup on <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page</a>.</li>
+</ol>
+<p>Is this your first time on Kaggle? We show you <a href="rules.html#what-you-hand-in">every step</a>, and what the whole zip file looks like.</p>
+<p>If you use C++, add the workspace with its sources and tell us how to build it.</p>
+<p class="buttons"><a class="button" href="https://www.kaggle.com/competitions/deimos-first-frost-2027">Upload your answers</a><a class="button" href="https://www.kaggle.com/competitions/deimos-hand-in-2027">Hand in your programs</a><a class="button light" href="rules.html#what-you-hand-in">See every step</a></p>
 <h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
 <p>Your final Kaggle score gives you up to 4 points: 55 % is worth 0, and 90 % is worth 4.</p>
 <p>The live mornings give you up to 6 more. We drive every rover through the same eight mornings, all of them with
 <code>--hard</code>, and in some of them the frost does things that you&rsquo;ve never seen, not on Kaggle either. We start
 <code>ros2 launch launch.py</code> in the container <code>ros:humble</code>, without internet. An average of 20 is worth 0 points, and 75 is
-worth 6.</p></article><aside><a class="button" href="files/frozen-nodes.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/competitions/deimos-first-frost-2027">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and eight frosty mornings on our computer</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. Only your best winter chapter counts. <a href="winter.html#what-we-give-points-for">See all points</a></dd></dl></aside></div>
+worth 6.</p></article><aside><a class="button" href="files/frozen-nodes.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/competitions/deimos-first-frost-2027">Competition on Kaggle</a><dl><dt>Where you hand it in</dt><dd>Your answers go into the competition on Kaggle. Your programs go into one zip file with the other chapters, onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>. <a href="#what-you-hand-in-and-where">Show me how</a></dd><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and eight frosty mornings on our computer</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. Only your best winter chapter counts. <a href="winter.html#what-we-give-points-for">See all points</a></dd></dl></aside></div>
 <div class="next"><p>Your rover copes with the frost. But now the sun doesn&rsquo;t rise any more.</p><a class="button" href="night-eyes.html">Next chapter: The polar night</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>
 </html>

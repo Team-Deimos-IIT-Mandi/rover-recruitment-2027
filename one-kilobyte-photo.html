@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></header>
 <main>
 <div class="shot opening" data-clip="one-kilobyte-photo" style="--x: 50%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/one-kilobyte-photo-tall.webp"><img src="film/one-kilobyte-photo.webp" alt="" width="1600" height="670"></picture></div>
@@ -61,7 +61,7 @@ on Earth nobody knows yet where it&rsquo;s standing. How do you show us what it 
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in-and-where">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>You decide what&rsquo;s worth sending. Just to give you a feeling for it: this sentence alone already takes up 81 bytes.</p>
 <p>Write two functions in <code>codec.py</code>:</p>
 <ul>
@@ -134,15 +134,31 @@ a solar panel. How could you see that from its boxes? When you&rsquo;re happy wi
 <li><code>encode</code> and <code>decode</code> may each take 2 minutes. And watch the limit: if your packet is one byte too big, nothing
   arrives at all.</li>
 </ul>
-<h2 id="what-you-hand-in">What you hand in</h2>
-<p>Your <code>codec.py</code> and every file it needs, in one folder.</p>
+<h2 id="what-you-hand-in-and-where">What you hand in, and where</h2>
+<p><strong>This chapter has no leaderboard on Kaggle, so you don&rsquo;t upload anything while you work on it.</strong> You hand in your program at
+the end, together with the other chapters:</p>
+<ol>
+<li>
+<p>Make a folder that looks like this:</p>
+<pre><code>one-kilobyte-photo/
+    codec.py
+    (every other file that it needs)
+</code></pre>
+</li>
+<li>
+<p>Put this folder into your zip file, next to the folders of the other chapters.</p>
+</li>
+<li>Attach the zip file to your writeup on <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>, by Tuesday, 12 January 2027, 23:59 Indian time.</li>
+</ol>
+<p>Is this your first time on Kaggle? We show you <a href="rules.html#what-you-hand-in">every step</a>, and what the whole zip file looks like.</p>
+<p class="buttons"><a class="button" href="https://www.kaggle.com/competitions/deimos-hand-in-2027">Hand in on Kaggle</a><a class="button light" href="rules.html#what-you-hand-in">See every step</a></p>
 <h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
-<p>We look at how many of the questions people get right with your pictures. If it&rsquo;s 80 %, you get 8 of 10 points.</p></article><aside><a class="button" href="files/one-kilobyte-photo.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>People who have never seen the photos</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake that you caught, the AI&rsquo;s or your own. <a href="index.html#points">See all points</a></dd><dt>Is this new to you?</dt><dd><a href="training.html#step-5-pictures-are-numbers">Step 5 of our training</a> gets you ready for it.</dd></dl></aside></div>
+<p>We look at how many of the questions people get right with your pictures. If it&rsquo;s 80 %, you get 8 of 10 points.</p></article><aside><a class="button" href="files/one-kilobyte-photo.zip" download>Download the files</a><dl><dt>Where you hand it in</dt><dd>Your programs go into one zip file with the other chapters, onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>. This chapter has no leaderboard. <a href="#what-you-hand-in-and-where">Show me how</a></dd><dt>Who judges it</dt><dd>People who have never seen the photos</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake that you caught, the AI&rsquo;s or your own. <a href="index.html#points">See all points</a></dd><dt>Is this new to you?</dt><dd><a href="training.html#step-5-pictures-are-numbers">Step 5 of our training</a> gets you ready for it.</dd></dl></aside></div>
 <div class="next"><p>Now we can see which way is clear. Time to start the engines.</p><a class="button" href="delay-drive.html">Next chapter: The first drive</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 <script src="demos/run.js"></script>
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>
 </html>

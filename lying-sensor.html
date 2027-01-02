@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></header>
 <main>
 <div class="shot opening" data-clip="lying-sensor" style="--x: 0%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/lying-sensor-tall.webp"><img src="film/lying-sensor.webp" alt="" width="1600" height="670"></picture></div>
@@ -52,7 +52,7 @@ won&rsquo;t know where it is any more.</p></div>
 </script>
 </div></div>
 <div class="page">
-<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#part-1-catch-the-liar-kaggle">Part 1</a><a href="#part-2-the-duel-detectorpy-against-liarpy">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
+<div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#your-task">Your task</a><a href="#start">Start</a><a href="#your-first-30-minutes">Your first 30 minutes</a><a href="#part-1-catch-the-liar-kaggle">Part 1</a><a href="#part-2-the-duel-detectorpy-against-liarpy">Part 2</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in-and-where">What you hand in</a><a href="#how-we-score-the-secret-test">How we score the secret test</a></nav><h2 id="your-task">Your task</h2>
 <p>Every second your program gets one reading from each sensor, and it has to tell us who&rsquo;s lying. Then you find out
 how good your detector really is: you switch sides and build a liar that fools the detectors of the other
 participants.</p>
@@ -144,15 +144,34 @@ you control. You return what your sensor should show, from 0 to 3 m/s.</p>
   in dust, or after a stop?</li>
 <li>In the duel, each answer may take 2 seconds, and the first one 20.</li>
 </ul>
-<h2 id="what-you-hand-in">What you hand in</h2>
-<p>Your best submission on Kaggle, and your <code>detector.py</code>, your <code>liar.py</code> and every file they need, in one folder.</p>
+<h2 id="what-you-hand-in-and-where">What you hand in, and where</h2>
+<p>This chapter goes to <strong>two places</strong>, both by Tuesday, 12 January 2027, 23:59 Indian time.</p>
+<p><strong>First, your answers: into <a href="https://www.kaggle.com/competitions/deimos-lying-sensor-2027">the competition of this chapter</a>.</strong> Upload your <code>submission.csv</code> there, up to 10 times a
+day. We see your score on Kaggle, so you don&rsquo;t have to send it to us again. Just write your Kaggle name into your <code>LOG.md</code>.</p>
+<p><strong>Second, your programs: onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page</a>.</strong> That&rsquo;s a different page on Kaggle, and it&rsquo;s the same one for all chapters:</p>
+<ol>
+<li>
+<p>Make a folder that looks like this:</p>
+<pre><code>lying-sensor/
+    detector.py
+    liar.py
+    (every other file they need)
+</code></pre>
+</li>
+<li>
+<p>Put this folder into your zip file, next to the folders of the other chapters.</p>
+</li>
+<li>Attach the zip file to your writeup on <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page</a>.</li>
+</ol>
+<p>Is this your first time on Kaggle? We show you <a href="rules.html#what-you-hand-in">every step</a>, and what the whole zip file looks like.</p>
+<p class="buttons"><a class="button" href="https://www.kaggle.com/competitions/deimos-lying-sensor-2027">Upload your answers</a><a class="button" href="https://www.kaggle.com/competitions/deimos-hand-in-2027">Hand in your programs</a><a class="button light" href="rules.html#what-you-hand-in">See every step</a></p>
 <h2 id="how-we-score-the-secret-test">How we score the secret test</h2>
 <p>Your final Kaggle score gives you up to 6 points: 70 % is worth 0, and 90 % is worth 6. The duels give you up to
-4 more. There your detector meets the liars of others, and your liar meets their detectors.</p></article><aside><a class="button" href="files/lying-sensor.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/competitions/deimos-lying-sensor-2027">Competition on Kaggle</a><dl><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and duels with the others</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake that you caught, the AI&rsquo;s or your own. <a href="index.html#points">See all points</a></dd><dt>Is this new to you?</dt><dd><a href="training.html#step-3-look-at-data">Step 3 of our training</a> gets you ready for it.</dd></dl></aside></div>
+4 more. There your detector meets the liars of others, and your liar meets their detectors.</p></article><aside><a class="button" href="files/lying-sensor.zip" download>Download the files</a><a class="button light" href="https://www.kaggle.com/competitions/deimos-lying-sensor-2027">Competition on Kaggle</a><dl><dt>Where you hand it in</dt><dd>Your answers go into the competition on Kaggle. Your programs go into one zip file with the other chapters, onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>. <a href="#what-you-hand-in-and-where">Show me how</a></dd><dt>Who judges it</dt><dd>The leaderboard on Kaggle, and duels with the others</dd><dt>What it&rsquo;s worth</dt><dd>9 of 100 points: 2 for our secret test, 3 for how you deal with day 5, and 4 for a mistake that you caught, the AI&rsquo;s or your own. <a href="index.html#points">See all points</a></dd><dt>Is this new to you?</dt><dd><a href="training.html#step-3-look-at-data">Step 3 of our training</a> gets you ready for it.</dd></dl></aside></div>
 <div class="next"><p>Your rover knows whom to trust, and it climbs over the next hill.</p><a class="button" href="crash-detective.html">Next chapter: The valley of lost rovers</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>
 </html>

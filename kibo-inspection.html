@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="front">
-<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></header>
+<header class="page top"><a class="home" href="index.html">Team Deimos</a><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></header>
 <main>
 <div class="shot opening" data-clip="kibo-inspection" style="--x: 10%">
 <div class="picture"><picture><source media="(max-aspect-ratio: 4/5)" srcset="film/kibo-inspection-tall.webp"><img src="film/kibo-inspection.webp" alt="" width="1600" height="670"></picture></div>
@@ -83,7 +83,7 @@ get("play").onclick = () => { running = !running; get("play").textContent = runn
 get("time").oninput = () => { now = Number(get("time").value); draw(); };
 draw(); requestAnimationFrame(tick);
 })();</script></div></div>
-<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#start">Start</a><a href="#what-you-have-to-do">What you have to do</a><a href="#what-your-robot-has">What your robot has</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in">What you hand in</a></nav><h2 id="start">Start</h2>
+<div class="page"><div class="body"><article class="sheet"><nav class="jump" aria-label="On this page"><a href="#start">Start</a><a href="#what-you-have-to-do">What you have to do</a><a href="#what-your-robot-has">What your robot has</a><a href="#how-we-count">How we count</a><a href="#a-few-tips">A few tips</a><a href="#what-you-hand-in-and-where">What you hand in</a></nav><h2 id="start">Start</h2>
 <p>You need ROS 2 Humble or newer, on Ubuntu or in Docker:</p>
 <pre><code>docker run --rm -it -v "$PWD":/work -w /work ros:humble bash
 python3 station.py rover/launch.py
@@ -176,14 +176,33 @@ let your robot check whether what it did really worked.</p>
 </ul>
 <p>This chapter is inspired by the <a href="https://jaxa.krpc.jp/">Kibo Robot Programming Challenge</a> of JAXA, where students
 program a real flying robot on the International Space Station. It isn&rsquo;t an official part of it.</p>
-<h2 id="what-you-hand-in">What you hand in</h2>
-<p>A folder <code>kibo-inspection</code> with your <code>launch.py</code> and everything it starts, in Python or C++. We start it with
-<code>ros2 launch</code> in the plain <code>ros:humble</code> image, so you have rclpy, rclcpp and NumPy, but nothing else and no internet.
-How your work counts is explained in <a href="rules.html">The way home</a>.</p></article><aside><a class="button" href="files/kibo-inspection.zip" download>Download the files</a><dl><dt>Who judges it</dt><dd>Six secret stations on our computer</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. <a href="missions.html#what-we-give-points-for">See how it works</a></dd></dl></aside></div>
+<h2 id="what-you-hand-in-and-where">What you hand in, and where</h2>
+<p><strong>This chapter has no leaderboard on Kaggle, so you don&rsquo;t upload anything while you work on it.</strong> You hand in your program at
+the end, together with your first five chapters:</p>
+<ol>
+<li>
+<p>Make a folder that looks like this:</p>
+<pre><code>missions/
+    EXPERIMENT.md
+    (the program for your experiment)
+    kibo-inspection/
+        launch.py
+        (everything that it starts)
+</code></pre>
+</li>
+<li>
+<p>Put the folder <code>missions</code> into your zip file, next to the five folders of the first chapters.</p>
+</li>
+<li>Attach the zip file to your writeup on <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>, by Tuesday, 12 January 2027, 23:59 Indian time.</li>
+</ol>
+<p>Is this your first time on Kaggle? We show you <a href="rules.html#what-you-hand-in">every step</a>, and what the whole zip file looks like.</p>
+<p>Your programs can be in Python or C++. We start them with <code>ros2 launch</code> in the plain <code>ros:humble</code> image, so you have rclpy,
+rclcpp and NumPy, but nothing else and no internet. How your work counts is explained in <a href="rules.html">The way home</a>.</p><p class="buttons"><a class="button" href="https://www.kaggle.com/competitions/deimos-hand-in-2027">Hand in on Kaggle</a><a class="button light" href="rules.html#what-you-hand-in">See every step</a></p>
+</article><aside><a class="button" href="files/kibo-inspection.zip" download>Download the files</a><dl><dt>Where you hand it in</dt><dd>Your programs go into one zip file with the other chapters, onto <a href="https://www.kaggle.com/competitions/deimos-hand-in-2027">our hand-in page on Kaggle</a>. This chapter has no leaderboard. <a href="#what-you-hand-in-and-where">Show me how</a></dd><dt>Who judges it</dt><dd>Six secret stations on our computer</dd><dt>What it&rsquo;s worth</dt><dd>Up to 20 extra points: 10 for our secret test, and 10 for an experiment of your own. <a href="missions.html#what-we-give-points-for">See how it works</a></dd></dl></aside></div>
 <div class="next"><p>The relay wakes up. And the first thing it shows us is a ship, on the other side of a canyon.</p><a class="button" href="iroc-swarm.html">Next chapter: The sky above the canyon</a></div></div>
 <script src="demos/film.js"></script>
 <script src="demos/jump.js"></script>
 </main>
-<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
+<footer><div class="page"><nav class="again" aria-label="Menu again"><a href="index.html#story">Story</a><a href="training.html">Training</a><a href="winter.html">Winter</a><a href="missions.html">Way home</a><a href="rules.html">Rules</a><a href="rules.html#what-you-hand-in">Hand in</a></nav><span>Team Deimos, IIT Mandi. Ten days on Mars. Hand in by 12 January 2027</span><span><a href="https://chat.whatsapp.com/Dg4KM4SrY8ICHTzRVvG76C">Ask us in our chat</a></span></div></footer>
 </body>
 </html>
